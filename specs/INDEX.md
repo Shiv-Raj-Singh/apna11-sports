@@ -67,7 +67,8 @@ Machine-readable registry: `traceability/requirements.yaml`.
 | Doc | Purpose | Status |
 |---|---|---|
 | [Test strategy](testing/test-strategy.md) | Test pyramid, quality gates, coverage targets | Proposed |
-| [Deployment strategy](operations/deployment-strategy.md) | CI/CD proposal, AWS hosting comparison | Proposed |
+| [Deployment strategy](operations/deployment-strategy.md) | ₹0 verified stack (Vercel/Render/Neon), CI/CD proposal, AWS migration path | Proposed |
+| [Match-day readiness](operations/match-day-readiness.md) | Cold-start warm-up, socket/score recovery checklist | Proposed |
 | [Disaster recovery](operations/disaster-recovery.md) | Backup/restore, RPO/RTO targets | Proposed |
 
 ## Supporting

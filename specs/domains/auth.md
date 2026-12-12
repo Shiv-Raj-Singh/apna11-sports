@@ -36,7 +36,12 @@ player and a scorer.
   password. No passwords.
 - **Business rules:**
   1. OTP is 6 digits, 10-minute validity, single-use, max 5 attempts.
-  2. OTP provider is pluggable; local dev uses a fixed code, never real SMS.
+  2. OTP **delivery** is pluggable. For the ₹0 first deployment (D-010),
+     no SMS provider is affordable — launch uses **assisted OTP**: the
+     code is generated server-side and relayed to the player via the
+     organizer's dashboard (in person or organizer's WhatsApp).
+     OTP semantics (expiry, attempts, single-use, hashed) are identical —
+     a real SMS provider is a config swap later. Pending OQ-OPS-02.
   3. First verified login creates the user account with role Player.
 - **Acceptance criteria:**
   - Given a new phone number, when the user requests OTP and enters the
@@ -75,7 +80,9 @@ See [public-experience](public-experience.md).
 ### AUTH-006 — OTP delivery failure handling
 - **Status:** Proposed | **Priority:** P1 | **Class:** Proposed
 - Provider failure returns a clear retryable error; no partial account
-  creation; failure events logged without the code itself.
+  creation; failure events logged without the code itself. In assisted-OTP
+  mode (OQ-OPS-02), the "provider" is the organizer dashboard — failure =
+  code not yet displayed; player retries the request.
 
 ### AUTH-007 — Account deactivation
 - **Status:** Proposed | **Priority:** P1 | **Class:** Proposed

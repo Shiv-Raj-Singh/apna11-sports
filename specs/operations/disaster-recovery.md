@@ -25,12 +25,13 @@ event-log design).
 
 ## Backup plan
 
-- Automated Postgres snapshots daily; retain 14 days; weekly retained 4 weeks.
-- During `Live` tournament days: increase snapshot cadence or enable WAL
-  archiving/PITR if the hosting option supports it (managed Postgres
-  preferred for exactly this reason — see deployment doc).
-- Backup restore is **tested**, not assumed — a restore drill is a
-  pre-launch checklist item (deployment checklist template).
+- On the ₹0 stack (D-010): Neon free PITR is thin (≤6 h window, 1
+  snapshot) → **scheduled `pg_dump` to personal storage** (GitHub
+  artifact / Drive) is the real backup — daily, plus immediately after
+  every match day. Restore drill is a pre-launch checklist item.
+- If/when on paid hosting: managed snapshots daily, 14-day retention,
+  PITR during live tournament days where supported.
+- Backup restore is **tested**, not assumed.
 
 ## Failure scenarios & response
 

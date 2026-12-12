@@ -73,3 +73,16 @@ Affects: RULE-002, RULE-009, POINTS-003, open-questions.md.
 Decision: player self-registration via OTP + organizer approval; English
 UI with i18n-ready architecture; Hindi Phase 2.
 Affects: AUTH-001, PLAYER-003/004, NFR-008.
+
+### D-010 — 2026-12-12 — ₹0 first deployment constraint
+
+Decision: the first deployed environment must run at ₹0 recurring cost on
+personal accounts only. No payment methods attached to any provider; all
+free-tier limits must degrade/suspend, never bill.
+Context: hosting evaluation for MVP launch.
+Rationale: pre-revenue personal project; cost safety beats headroom.
+Status: requirement confirmed (NFR-012). Provider selection
+(Vercel Hobby + Render Free + Neon Free) and assisted-OTP sign-in remain
+PROPOSALS pending verification/approval — OQ-OPS-01, OQ-OPS-02.
+Affects: NFR-012, AUTH-001, AUTH-006, deployment-strategy,
+match-day-readiness, OQ-OPS-01/02/03.

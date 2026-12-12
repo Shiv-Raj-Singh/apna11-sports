@@ -12,10 +12,10 @@ keeps status `Proposed` → submits for review.
 ## 2. Approval (PO)
 
 After review, frontmatter → `Approved`, commit `f0a1b2c` on main;
-decision logged:
+decision logged (D-0XX = placeholder for the real decision number):
 
 ```
-### D-010 — <date> — Squad size raised to 18
+### D-0XX — <date> — Squad size raised to 18
 Decision: default squadSize 15 → 18.
 Context: first tournament expects larger village squads.
 Affects: TEAM-004, playing-XI limits unchanged.
@@ -57,7 +57,7 @@ commit; cost impact nil. Approves → merge → staging smoke
 ## 7. Release
 
 PO approves production deploy. Release notes: "Squad limit now
-configurable; default 18 (D-010, TEAM-004)." Traceability updated:
+configurable; default 18 (D-0XX, TEAM-004)." Traceability updated:
 TEAM-004 → Implemented → Tested → Released, PR + release recorded.
 
 ## 8. Rollback considerations

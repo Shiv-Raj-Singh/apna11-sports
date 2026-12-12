@@ -196,6 +196,24 @@
     qaSignoff: null
     review: null
     release: null
+- id: NFR-012
+  title: Zero recurring cost for first deployment
+  spec: specs/cross-cutting/non-functional.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
 - id: LOG-001
   title: Structured logging
   spec: specs/cross-cutting/observability.md

@@ -75,3 +75,12 @@ over-build.
   replicas, socket Redis adapter, horizontal API) in
   [deployment-strategy](../operations/deployment-strategy.md). Design
   must not block that path.
+
+### NFR-012 — Zero recurring cost for first deployment
+- **Status:** Proposed | **Priority:** P0 | **Class:** Confirmed
+- The first deployed environment must run entirely on personal free
+  tiers: ₹0 recurring, no payment methods attached, no auto-upgrade or
+  billable-overage paths enabled (D-010). Degradation/suspension at
+  limits is acceptable; surprise billing is not. Verified provider limits
+  and at-limit behaviour are documented in
+  [deployment-strategy](../operations/deployment-strategy.md).

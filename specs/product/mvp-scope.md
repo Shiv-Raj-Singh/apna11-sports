@@ -37,6 +37,17 @@ live without accounts.
 - Native apps, additional sports, DLS, multi-scorer concurrency
 - Multi-ground/multi-format fixture formats beyond RR + knockout
 
+## Deployment & auth constraints
+
+- **₹0 recurring first deployment** on personal free tiers only —
+  Vercel Hobby + Render Free + Neon Free (proposed, NFR-012, D-010).
+  No payment methods attached; limits suspend, never bill.
+  See [deployment-strategy](../operations/deployment-strategy.md) and
+  [match-day-readiness](../operations/match-day-readiness.md).
+- **OTP delivery:** phone OTP stays the login model, but no ₹0 SMS
+  option exists — launch proposal is assisted OTP via the organizer
+  (AUTH-001, OQ-OPS-02). Dev OTP stays fixed-code local-only.
+
 ## MVP acceptance (product level)
 
 1. A tournament runs registration → fixtures → live scoring → final

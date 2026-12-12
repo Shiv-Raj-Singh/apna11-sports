@@ -59,8 +59,9 @@ the spec + log it in DECISION_LOG.md.
 
 | ID | Question | Proposed answer |
 |---|---|---|
-| OQ-OPS-01 | Hosting platform? | Decide at deploy; see deployment-strategy comparison |
-| OQ-OPS-02 | SMS/OTP provider + budget? | Decide before public launch; dev uses fixed OTP |
+| OQ-OPS-01 | Hosting platform? | Vercel Hobby + Render Free + Neon Free (verified ₹0 2026-12-12) — approve the proposal? |
+| OQ-OPS-02 | No ₹0 SMS OTP exists — launch alternative? | Assisted OTP via organizer dashboard (AUTH-001) — approve, or accept a paid SMS budget? |
+| OQ-OPS-03 | Player-photo storage on ₹0 stack (Render has no disk) | Cloudflare R2 free (10 GB) vs defer photos — pick |
 | OQ-RES-01 | Reconciliation sweep cadence? | Hourly + on-demand trigger |
 | OQ-RES-02 | Auto-restart policy / backoff ceiling? | Platform default; tune at deploy |
 | OQ-API-01 | Validation lib: class-validator vs zod? | zod (shareable with web) |

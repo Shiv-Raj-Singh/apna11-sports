@@ -13,8 +13,16 @@ related-specs: [SPEC-OFFLINE, SPEC-DEPLOY]
 - **One scorer per match.** No concurrent scoring, no merge.
 - **Single-instance deployment assumption.** Socket.IO without Redis
   adapter means sticky, single-process fan-out.
-- **No SMS provider chosen.** OTP is provider-pluggable; local dev uses
-  a fixed code. Real delivery needs a costed decision (OQ-OPS-02).
+- **No SMS provider chosen.** No ₹0 SMS OTP exists — proposed launch =
+  assisted OTP via organizer (AUTH-001, OQ-OPS-02); local dev uses a
+  fixed code.
+- **₹0 stack sleeps.** Render API spins down after 15 min idle (~1 min
+  cold start); Neon DB scales to zero after 5 min. Match-day warm-up
+  mitigates; see `specs/operations/match-day-readiness.md`.
+- **Free-tier ceilings:** Render 750 instance-hrs/mo + 5 GB egress;
+  Neon 1 GB storage + 100 CU-hrs; Vercel Hobby = non-commercial ToS.
+- **No persistent disk on free API host** — photo storage needs external
+  free object storage or deferral (OQ-OPS-03).
 - **English only.** i18n-ready, Hindi untranslated.
 - **Stats MVP is basic.** Rankings/POTM formulas deferred.
 - **No DR drill run yet.** Backups are designed, not yet exercised.

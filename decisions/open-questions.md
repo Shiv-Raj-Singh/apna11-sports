@@ -66,3 +66,11 @@ the spec + log it in DECISION_LOG.md.
 | OQ-RES-02 | Auto-restart policy / backoff ceiling? | Platform default; tune at deploy |
 | OQ-API-01 | Validation lib: class-validator vs zod? | zod (shareable with web) |
 | OQ-TOURNAMENT-01 | Entry-fee fields now? | Simple paid/unpaid flag |
+
+## Fees & pricing
+
+| ID | Question | Proposed answer |
+|---|---|---|
+| OQ-FEE-01 | Which actions are actually paid, final prices? | placeholders in FEE-002; decide before enabling collection |
+| OQ-FEE-02 | Fee recipient — platform vs organizer share? | decide with first paid feature |
+| OQ-FEE-03 | `feeStatus=pending` blocking or advisory? | advisory — never block scoring for a fee |

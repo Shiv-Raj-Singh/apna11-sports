@@ -103,3 +103,12 @@ Still proposed (unanswered): balls/over=6, players=11, max bowler overs,
 wide=1+rebowl, powerplay=none, tie/washout policy (OQ-RULE-02),
 typical overs default for tournament setup.
 Affects: RULE-002, RULE-004, OQ-RULE-01.
+
+### D-012 — 2026-12-12 — Pricing layer now, gateway later
+
+Decision (PO): include a configurable fee/pricing layer in the data model
+with deliberately cheap placeholder prices (₹1/₹2/₹3) so a future payment
+gateway is a provider swap, not a rebuild. Collection stays OFF in MVP;
+feeStatus is manual (notApplicable/waived/paid). Public viewing is
+permanently free.
+Affects: FEE-001..006, future-modules payments row, OQ-FEE-01/02/03.

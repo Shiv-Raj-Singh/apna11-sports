@@ -47,6 +47,9 @@ live without accounts.
 - **OTP delivery:** phone OTP stays the login model, but no ₹0 SMS
   option exists — launch proposal is assisted OTP via the organizer
   (AUTH-001, OQ-OPS-02). Dev OTP stays fixed-code local-only.
+- **Pricing layer in, collection off:** configurable fee catalog with
+  ₹1/₹2/₹3 placeholders lands in the data model now (D-012, FEE-*) —
+  gateway integration stays a future module; public viewing always free.
 
 ## MVP acceptance (product level)
 

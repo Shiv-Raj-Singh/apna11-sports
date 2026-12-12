@@ -15,7 +15,7 @@ not a spec.
 
 | Module | Notes | Trigger to specify |
 |---|---|---|
-| Payments & registration fees | Entry fees, donations, sponsorship, expense tracking, prize distribution | First tournament wanting paid entry |
+| Payments & gateway integration | Real collection behind FEE-005 provider interface; fees catalog already exists (see fees-pricing.md); also donations, sponsorship, expenses, prizes | First tournament wanting real paid entry |
 | Push notifications | Score alerts, results, announcements | Phase 2 |
 | WhatsApp integration | Announcements + score push where the audience already lives | Phase 2/3 |
 | YouTube live streaming | Match page embeds | Phase 3+ |

@@ -1456,6 +1456,114 @@
     qaSignoff: null
     review: null
     release: null
+- id: FEE-001
+  title: Configurable fee catalog
+  spec: specs/domains/fees-pricing.md
+  status: Proposed |
+  priority: P1
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: FEE-002
+  title: Placeholder pricing (launch catalog)
+  spec: specs/domains/fees-pricing.md
+  status: Proposed |
+  priority: P1
+  class: Proposed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: FEE-003
+  title: Collection disabled in MVP
+  spec: specs/domains/fees-pricing.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: FEE-004
+  title: Payment-record model (gateway-ready)
+  spec: specs/domains/fees-pricing.md
+  status: Proposed |
+  priority: P1
+  class: Proposed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: FEE-005
+  title: Gateway integration point
+  spec: specs/domains/fees-pricing.md
+  status: Proposed |
+  priority: P2
+  class: Future Enhancement
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: FEE-006
+  title: Free-tier boundary
+  spec: specs/domains/fees-pricing.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
 - id: FIXTURE-001
   title: Supported formats (MVP)
   spec: specs/domains/fixtures.md

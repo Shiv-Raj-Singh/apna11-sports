@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { applyDelivery } from "./engine";
-import { replayMatch, previewUndo } from "./replay";
+import { previewUndo } from "./replay";
 import { matchCard } from "./derive";
 import { newMatch, ball, profile, ctx } from "./fixtures";
 

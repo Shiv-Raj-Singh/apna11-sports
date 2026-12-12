@@ -202,12 +202,21 @@ export class MatchLifecycleService {
     // scorecard is a derived view — attached only once play has begun
     const hasDeliveries = await this.prisma.delivery.findFirst({ where: { matchId }, select: { id: true } });
     const card = hasDeliveries ? await this.scoring.publicCard(m) : null;
+    // whitelisted names for scorecard/commentary rendering (PUBLIC-002/006)
+    const profiles = xi.length
+      ? await this.prisma.playerProfile.findMany({
+          where: { id: { in: xi.map((x) => x.playerId) } },
+          include: { user: { select: { name: true } } },
+        })
+      : [];
+    const names = Object.fromEntries(profiles.map((p) => [p.id, p.user.name]));
     return {
       ...publicMatch(m),
       toss: m.tossWinnerId ? { winnerId: m.tossWinnerId, decision: m.tossDecision } : null,
       xiCount: xi.length,
       version: m.version,
       card,
+      names,
     };
   }
 }

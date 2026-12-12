@@ -475,6 +475,31 @@ export class ScoringService {
     const state = await this.deriveState(match);
     return matchCard(state);
   }
+
+  /** PUBLIC-003: reverse-chronological ball feed — auto text + scorer notes. */
+  async commentary(matchId: string) {
+    const m = await this.mustMatch(matchId);
+    if (m.publishedAt === null) throw Errors.notFound("match");
+    const rows = await this.prisma.delivery.findMany({
+      where: { matchId, undoneBy: null },
+      orderBy: { seq: "desc" },
+      take: 80,
+    });
+    const names = await this.playerNames(m);
+    return rows.map((r) => ({
+      seq: r.seq,
+      innings: r.innings,
+      over: r.over,
+      ball: r.ball,
+      runs: r.runs,
+      extras: r.extras,
+      wicket: r.wicket,
+      freeHit: r.freeHit,
+      note: r.note,
+      text: describeDelivery(rowToEngine(r), names),
+      at: r.createdAt,
+    }));
+  }
 }
 
 function publicDelivery(d: Delivery) {

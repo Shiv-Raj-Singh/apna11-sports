@@ -135,6 +135,12 @@ export class ScoringController {
     return { ok: true, data: await this.svc.undo(requireUserId(req), id, dto.expectedVersion) };
   }
 
+  /** PUBLIC-003: public ball-by-ball feed — no auth (P1). */
+  @Get(":id/commentary")
+  async commentary(@Param("id") id: string) {
+    return { ok: true, data: await this.svc.commentary(id) };
+  }
+
   @Get(":id/state")
   @UseGuards(JwtAuthGuard)
   async state(@Req() req: AuthedRequest, @Param("id") id: string) {

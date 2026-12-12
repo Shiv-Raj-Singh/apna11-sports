@@ -2683,10 +2683,14 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
-    endpoints: []
+    files:
+    - apps/web/app/page.tsx
+    endpoints:
+    - "GET /tournaments"
+    - "GET /tournaments/{id}/fixtures"
     entities: []
-    unitTests: []
+    unitTests:
+    - apps/web/app/lib/format.test.ts
     integrationTests: []
     e2eTests: []
     prs: []
@@ -2701,10 +2705,15 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
-    endpoints: []
+    files:
+    - apps/web/app/m/[id]/MatchView.tsx
+    - apps/web/app/lib/live.ts
+    endpoints:
+    - "GET /matches/{id}"
+    - "WS /public match:{id}:update"
     entities: []
-    unitTests: []
+    unitTests:
+    - apps/web/app/lib/format.test.ts
     integrationTests: []
     e2eTests: []
     prs: []
@@ -2719,10 +2728,15 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
-    endpoints: []
+    files:
+    - apps/web/app/components/CommentaryFeed.tsx
+    - apps/web/app/components/Scorecard.tsx
+    - apps/api/src/matches/commentary.ts
+    endpoints:
+    - "GET /matches/{id}/commentary"
     entities: []
-    unitTests: []
+    unitTests:
+    - apps/web/app/lib/format.test.ts
     integrationTests: []
     e2eTests: []
     prs: []
@@ -2737,10 +2751,15 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
-    endpoints: []
+    files:
+    - apps/web/app/t/[id]/page.tsx
+    - apps/web/app/components/MatchRow.tsx
+    - apps/web/app/lib/format.ts
+    endpoints:
+    - "GET /tournaments/{id}/fixtures"
     entities: []
-    unitTests: []
+    unitTests:
+    - apps/web/app/lib/format.test.ts
     integrationTests: []
     e2eTests: []
     prs: []
@@ -2755,10 +2774,16 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
-    endpoints: []
+    files:
+    - apps/web/app/t/[id]/page.tsx
+    - apps/web/app/lib/format.ts
+    endpoints:
+    - "GET /tournaments/{id}/fixtures"
+    - "GET /tournaments/{id}/teams"
+    - "GET /tournaments/{id}"
     entities: []
-    unitTests: []
+    unitTests:
+    - apps/web/app/lib/format.test.ts
     integrationTests: []
     e2eTests: []
     prs: []
@@ -2773,8 +2798,12 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
-    endpoints: []
+    files:
+    - apps/web/app/p/[id]/page.tsx
+    - apps/web/app/team/[id]/page.tsx
+    endpoints:
+    - "GET /players/{id}"
+    - "GET /teams/{id}"
     entities: []
     unitTests: []
     integrationTests: []
@@ -2809,8 +2838,11 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
-    endpoints: []
+    files:
+    - apps/web/app/layout.tsx
+    - apps/web/app/m/[id]/page.tsx
+    endpoints:
+
     entities: []
     unitTests: []
     integrationTests: []

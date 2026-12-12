@@ -5,7 +5,32 @@
   },
   "home": {
     "heading": "Apna11 Sports",
+    "liveHeading": "Live now",
     "sub": "Live scores, tournaments and players — free for every village.",
-    "status": "Under construction — MVP in progress"
+    "empty": "No tournaments yet — check back soon.",
+    "noFixtures": "Fixtures not published yet.",
+    "allResults": "All results"
+  },
+  "match": {
+    "scorecard": "Scorecard",
+    "commentary": "Commentary",
+    "live": "Live",
+    "fallback": "Updating every 15s",
+    "needMore": "need {runs} more",
+    "target": "target {target}"
+  },
+  "tournament": {
+    "announcements": "Announcements",
+    "fixtures": "Fixtures",
+    "teams": "Teams"
+  },
+  "team": {
+    "squad": "Squad"
+  },
+  "player": {
+    "village": "Village",
+    "batting": "Batting",
+    "bowling": "Bowling",
+    "category": "Category"
   }
 }

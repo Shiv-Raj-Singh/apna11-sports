@@ -99,6 +99,21 @@ export default async function HomePage() {
         )}
       </section>
 
+      {/* live now — first thing a fan needs */}
+      {liveCount > 0 && (
+        <section className="space-y-4">
+          <SectionHead
+            kicker={tr("landing.liveKicker")}
+            title={tr("landing.liveHeading")}
+          />
+          <div className="space-y-2">
+            {sections.flatMap((s) =>
+              s.live.map((m) => <MatchRow key={m.id} m={m} sources={s.sources} />),
+            )}
+          </div>
+        </section>
+      )}
+
       {/* feature grid */}
       <section className="space-y-6">
         <SectionHead

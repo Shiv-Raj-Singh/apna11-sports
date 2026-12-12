@@ -98,7 +98,37 @@ export const auth = {
   playerHistory: () => call<PlayerHistory>("/players/me/history"),
   savePlayerProfile: (p: Record<string, string | undefined>) =>
     call<PlayerProfile>("/players/me/profile", { method: "PATCH", body: JSON.stringify(p) }),
+  register: (tournamentId: string) =>
+    call("/players/me/registrations", { method: "POST", body: JSON.stringify({ tournamentId }) }),
   logout: () => call("/auth/logout", { method: "POST" }),
+};
+
+/* ---- organizer console (tournament-scoped admin actions) ---- */
+
+export interface QueueRow {
+  id: string;
+  playerId: string;
+  status: string;
+  reason?: string | null;
+  availability?: string | null;
+  player: { village: string | null; category: string | null; user: { name: string } };
+}
+
+export const manage = {
+  registrationQueue: (tournamentId: string) =>
+    call<QueueRow[]>(`/tournaments/${tournamentId}/registrations?status=pending`),
+  decideRegistration: (tournamentId: string, registrationId: string, approve: boolean) =>
+    call(`/tournaments/${tournamentId}/registrations/${registrationId}/${approve ? "approve" : "reject"}`, {
+      method: "POST", body: JSON.stringify({}),
+    }),
+  generateFixtures: (tournamentId: string, format: string) =>
+    call(`/tournaments/${tournamentId}/fixtures/generate`, { method: "POST", body: JSON.stringify({ format }) }),
+  publishFixtures: (tournamentId: string) =>
+    call(`/tournaments/${tournamentId}/fixtures/publish`, { method: "POST", body: JSON.stringify({}) }),
+  assignScorer: (matchId: string, userId: string) =>
+    call(`/matches/${matchId}/scorer`, { method: "PUT", body: JSON.stringify({ userId }) }),
+  currentScorer: (matchId: string) =>
+    call<{ scorerId: string | null }>(`/matches/${matchId}/scorer`),
 };
 
 /* ---- scorer write-path (SCORE-001..013, MATCH-001..007) ---- */

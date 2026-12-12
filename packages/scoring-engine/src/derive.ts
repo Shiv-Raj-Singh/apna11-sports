@@ -36,7 +36,7 @@ export interface InningsCard {
     economy: number;
   }[];
   extras: ExtrasView;
-  fallOfWickets: { score: number; playerId: string }[];
+  fallOfWickets: { score: number; playerId: string; over: string }[];
   currentPartnership: { runs: number; balls: number } | null;
 }
 
@@ -66,7 +66,7 @@ export function inningsCard(inn: InningsState, ballsPerOver: number): InningsCar
       const score = inn.deliveries
         .slice(0, idx + 1)
         .reduce((s, x) => s + x.runsOffBat + (x.extras?.runs ?? 0), 0);
-      return { score, playerId: d.wicket?.outPlayerId ?? "" };
+      return { score, playerId: d.wicket?.outPlayerId ?? "", over: `${d.over + 1}.${d.ball}` };
     });
 
   const last = inn.partnerships[inn.partnerships.length - 1];

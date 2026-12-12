@@ -60,6 +60,30 @@ export function scoreLine(m: PublicMatch): string | null {
   return `${code} ${inn.runs}/${inn.wickets} (${inn.overs})`;
 }
 
+/** Chase context for a live card, e.g. "need 34 off 26 · target 120". */
+export function chaseLine(m: PublicMatch): string | null {
+  const inn = m.card?.innings.at(-1);
+  const ballsLeft = m.card?.current?.ballsRemaining;
+  if (!inn || inn.target == null || ballsLeft == null) return null;
+  return `need ${Math.max(0, inn.target - inn.runs)} off ${ballsLeft} · target ${inn.target}`;
+}
+
+/** Stored margins predate plural-safe text — normalize "1 runs" etc. at render. */
+function normalizeMargin(margin: string): string {
+  return margin.replace(/\b1 runs\b/, "1 run").replace(/\b1 wickets\b/, "1 wicket");
+}
+
+/** "Bithoor Blasters won by 25 runs" — winner name + margin, falling back gracefully. */
+export function resultLabel(m: PublicMatch): string | null {
+  const r = m.result;
+  if (!r?.margin) return null;
+  const margin = normalizeMargin(r.margin);
+  const winner = r.winnerId
+    ? [m.teamA, m.teamB].find((t) => t.id === r.winnerId)?.name
+    : undefined;
+  return winner ? `${winner} ${margin}` : margin;
+}
+
 export function statusLabel(m: PublicMatch): string {
   switch (m.status) {
     case "live": return "LIVE";
@@ -67,7 +91,7 @@ export function statusLabel(m: PublicMatch): string {
     case "toss": return "TOSS";
     case "scheduled": return when(m.startsAt);
     case "resultApproved":
-    case "completed": return m.result?.margin ?? "Completed";
+    case "completed": return resultLabel(m) ?? "Completed";
     case "abandoned": return "Abandoned";
     case "noResult": return "No result";
     default: return m.status;

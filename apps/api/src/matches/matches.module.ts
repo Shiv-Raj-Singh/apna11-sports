@@ -11,7 +11,7 @@ import { RealtimeModule } from "../realtime/realtime.module";
 import { StatsModule } from "../stats/stats.module";
 
 @Module({
-  imports: [AuthModule, FixturesModule, RealtimeModule, forwardRef(() => StatsModule)],
+  imports: [AuthModule, forwardRef(() => FixturesModule), RealtimeModule, forwardRef(() => StatsModule)],
   controllers: [ScorerAssignmentController, MatchLifecycleController, ScoringController],
   providers: [ScorerAssignmentService, MatchLifecycleService, ScoringService],
   exports: [ScoringService, MatchLifecycleService],

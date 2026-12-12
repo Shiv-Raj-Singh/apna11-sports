@@ -1,9 +1,10 @@
-import { Injectable } from "@nestjs/common";
+import { forwardRef, Inject, Injectable } from "@nestjs/common";
 import { PrismaService } from "../prisma/prisma.service";
 import { PermissionService, assertPermission } from "../auth/permissions";
 import { AuditService } from "../audit/audit.service";
 import { Errors } from "../common/domain-error";
 import { assertTournamentPublished } from "../common/public-guard";
+import { ScoringService } from "../matches/scoring.service";
 import {
   detectConflicts, hybrid, knockoutBracket, roundRobin, schedule,
   type Conflict, type GeneratedFixture, type SlotRef,
@@ -25,6 +26,8 @@ export class FixturesService {
     private readonly prisma: PrismaService,
     private readonly perms: PermissionService,
     private readonly audit: AuditService,
+    @Inject(forwardRef(() => ScoringService))
+    private readonly scoring?: ScoringService,
   ) {}
 
   private async assertAdmin(actorId: string, tournamentId: string) {
@@ -214,15 +217,23 @@ export class FixturesService {
     return dependents.length;
   }
 
-  /** Public fixture list — only published fixtures, with team names. */
+  /** Public fixture list — only published fixtures, with team names. Live rows carry a card so list views can show the scoreline. */
   async listPublic(tournamentId: string) {
     await assertTournamentPublished(this.prisma, tournamentId);
     const matches = await this.prisma.match.findMany({
       where: { tournamentId, publishedAt: { not: null } },
       orderBy: [{ startsAt: "asc" }, { round: "asc" }],
-      include: { teamA: true, teamB: true, venue: true, result: true },
+      include: { teamA: true, teamB: true, venue: true, result: true, rulesProfile: true },
     });
-    return matches.map(publicMatch);
+    return Promise.all(matches.map(async (m) => {
+      const pub = publicMatch(m);
+      if (!this.scoring || (m.status !== "live" && m.status !== "inningsBreak")) return pub;
+      try {
+        return { ...pub, card: await this.scoring.publicCard(m) };
+      } catch {
+        return pub;
+      }
+    }));
   }
 }
 

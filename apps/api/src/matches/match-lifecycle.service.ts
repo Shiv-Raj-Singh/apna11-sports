@@ -27,6 +27,7 @@ export class MatchLifecycleService {
     private readonly prisma: PrismaService,
     private readonly perms: PermissionService,
     private readonly audit: AuditService,
+    @Inject(forwardRef(() => FixturesService))
     private readonly fixtures: FixturesService,
     private readonly scoring: ScoringService,
     @Inject(forwardRef(() => StatsService))

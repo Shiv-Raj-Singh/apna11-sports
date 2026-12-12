@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { NavAuth } from "./components/NavAuth";
 import { ServiceWorkerRegister } from "./components/ServiceWorkerRegister";
 import { t } from "./lib/strings";
 import "./globals.css";
@@ -21,7 +22,6 @@ const NAV: { href: string; key: string }[] = [
   { href: "/how-it-works", key: "nav.howItWorks" },
   { href: "/docs", key: "nav.docs" },
   { href: "/about", key: "nav.about" },
-  { href: "/profile", key: "nav.profile" },
 ];
 
 const FOOTER_COLS: { head: string; links: { href: string; key: string }[] }[] = [
@@ -71,12 +71,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                   {t(n.key)}
                 </Link>
               ))}
-              <Link
-                href="/login"
-                className="rounded-lg bg-amber-500 px-3 py-1.5 text-sm font-semibold text-slate-950 transition hover:bg-amber-400"
-              >
-                {t("nav.signIn")}
-              </Link>
+              <NavAuth />
             </div>
           </nav>
         </header>

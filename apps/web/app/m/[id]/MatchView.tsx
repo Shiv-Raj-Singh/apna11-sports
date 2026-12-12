@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { api } from "../../lib/api";
-import { isLive, matchTitle, statusLabel, teamName } from "../../lib/format";
+import { isLive, matchTitle, resultLabel, statusLabel, teamName } from "../../lib/format";
 import { useLiveMatch } from "../../lib/live";
 import type { CommentaryRow, PartnershipInnings, PublicMatch } from "../../lib/types";
 import { CommentaryFeed } from "../../components/CommentaryFeed";
@@ -91,7 +91,7 @@ function ScoreHeader({ match, connected, live }: { match: PublicMatch; connected
           {t("match.needMore", { runs: inn.target - inn.runs })} · {t("match.target", { target: inn.target })}
         </p>
       )}
-      {match.result?.margin && <p className="mt-1 text-sm font-medium text-emerald-400">{match.result.margin}</p>}
+      {resultLabel(match) && <p className="mt-1 text-sm font-medium text-emerald-400">{resultLabel(match)}</p>}
       <PotmLine match={match} />
       {live && <LiveBadge connected={connected} />}
     </div>

@@ -5,6 +5,8 @@ import { api, ApiNotFound } from "../../lib/api";
 import type { Leaderboard, PublicMatch, StandingRow } from "../../lib/types";
 import { MatchRow } from "../../components/MatchRow";
 import { PointsTable, StatsLeaders } from "../../components/TournamentStats";
+import { ManageLink } from "./ManageLink";
+import { RegisterButton } from "./RegisterButton";
 import { t as tr } from "../../lib/strings";
 
 /** PUBLIC-004/005/007 — fixtures grouped by stage, points table, leaders, teams, announcements. */
@@ -62,6 +64,10 @@ export default async function TournamentPage({ params }: { params: Promise<{ id:
           {[t.village, t.startDate && `${t.startDate} → ${t.endDate}`].filter(Boolean).join(" · ")}
         </p>
         {t.description && <p className="mt-3 text-sm text-slate-300">{t.description}</p>}
+        <div className="mt-4 flex flex-wrap gap-2">
+          {t.status === "registration" && <RegisterButton tournamentId={t.id} />}
+          <ManageLink tournamentId={t.id} />
+        </div>
       </header>
 
       <PointsTable rows={standings} />

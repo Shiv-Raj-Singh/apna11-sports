@@ -5,7 +5,6 @@ import type { Delivery } from "@apna11/scoring-engine";
  * Names resolve via the caller-supplied map (public whitelist names).
  */
 export function describeDelivery(d: Delivery, names: Map<string, string>): string {
-  const at = `${d.innings}.${d.over + 1}.${d.ball}`;
   const who = (id: string) => names.get(id) ?? id;
   const parts: string[] = [];
 
@@ -21,5 +20,5 @@ export function describeDelivery(d: Delivery, names: Map<string, string>): strin
   if (parts.length === 0) parts.push("dot ball");
   if (d.freeHit) parts.push("(free hit)");
 
-  return `${at} ${who(d.bowlerId)} to ${who(d.strikerId)} — ${parts.join(", ")}`;
+  return `${who(d.bowlerId)} to ${who(d.strikerId)} — ${parts.join(", ")}`;
 }

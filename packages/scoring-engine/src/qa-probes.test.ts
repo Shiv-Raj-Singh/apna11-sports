@@ -58,6 +58,22 @@ describe("probe: non-striker run out while running", () => {
   });
 });
 
+describe("probe: fall of wickets card", () => {
+  it("FoW entry carries score, out player and the over it fell in", () => {
+    let s = newMatch();
+    s = applyDelivery(s, ball(0, 1, { runsOffBat: 4 }));
+    s = applyDelivery(s, ball(0, 2, { wicket: { kind: "caught", outPlayerId: "a1", fielderIds: ["b1"] } }));
+    const fow = matchCard(s).innings[0]?.fallOfWickets;
+    expect(fow).toEqual([{ score: 4, playerId: "a1", over: "1.2" }]);
+  });
+
+  it("dismissal text uses the fielder id token the API resolves to a name", () => {
+    let s = newMatch();
+    s = applyDelivery(s, ball(0, 1, { wicket: { kind: "caught", outPlayerId: "a1", fielderIds: ["b5"] } }));
+    expect(matchCard(s).innings[0]?.batsmen[0]?.dismissalText).toBe("c b5");
+  });
+});
+
 describe("probe: validation negatives", () => {
   it("dismissed batsman cannot return (except retiredHurt)", () => {
     let s = newMatch();

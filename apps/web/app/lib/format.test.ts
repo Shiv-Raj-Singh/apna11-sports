@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isDone, isLive, ordinal, scoreLine, sourceLabel, statusLabel } from "./format";
+import { chaseLine, isDone, isLive, ordinal, resultLabel, scoreLine, sourceLabel, statusLabel } from "./format";
 import type { PublicMatch } from "./types";
 
 const match = (over: Partial<PublicMatch>): PublicMatch => ({
@@ -67,6 +67,37 @@ describe("PUBLIC-002 scoreline + status labels", () => {
     expect(statusLabel(liveMatch)).toBe("LIVE");
     expect(statusLabel(match({ status: "resultApproved", result: { winnerId: "a", margin: "won by 4 wickets", status: "approved" } }))).toBe("won by 4 wickets");
     expect(statusLabel(match({ status: "abandoned" }))).toBe("Abandoned");
+  });
+});
+
+describe("result + chase labels", () => {
+  it("resultLabel names the winner before the margin", () => {
+    const m = match({
+      status: "resultApproved",
+      teamA: { id: "ta", name: "Bithoor Blasters", code: "BTB" },
+      result: { winnerId: "ta", margin: "won by 25 runs", status: "approved" },
+    });
+    expect(resultLabel(m)).toBe("Bithoor Blasters won by 25 runs");
+    expect(statusLabel(m)).toBe("Bithoor Blasters won by 25 runs");
+  });
+  it("resultLabel normalizes legacy singular margins and unknown winners", () => {
+    expect(resultLabel(match({
+      result: { winnerId: "zzz", margin: "won by 1 runs", status: "approved" },
+    }))).toBe("won by 1 run");
+    expect(resultLabel(match({ result: null }))).toBeNull();
+  });
+  it("chaseLine shows runs needed off balls remaining", () => {
+    const m = match({
+      status: "live",
+      card: {
+        phase: "second_innings",
+        innings: [{ battingTeamId: "b", runs: 80, wickets: 2, overs: "9.4", runRate: 8.3, target: 120,
+          batsmen: [], bowlers: [], extras: {}, fallOfWickets: [] }],
+        current: { inningsIndex: 1, strikerId: "p1", nonStrikerId: "p2", target: 120, requiredRunRate: 9.2, ballsRemaining: 26 },
+      },
+    });
+    expect(chaseLine(m)).toBe("need 40 off 26 · target 120");
+    expect(chaseLine(match({ status: "live" }))).toBeNull();
   });
 });
 

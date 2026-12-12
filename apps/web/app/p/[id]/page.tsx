@@ -16,9 +16,12 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 
 export default async function PlayerPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  let p;
+  let p, career;
   try {
-    p = await api.player(id);
+    [p, career] = await Promise.all([
+      api.player(id),
+      api.playerStats(id).catch(() => null),
+    ]);
   } catch (e) {
     if (e instanceof ApiNotFound) notFound();
     throw e;
@@ -51,6 +54,30 @@ export default async function PlayerPage({ params }: { params: Promise<{ id: str
             </div>
           ))}
       </dl>
+      {career && career.matches > 0 && (
+        <section>
+          <h2 className="mb-2 text-sm font-semibold uppercase tracking-wide text-slate-400">Career</h2>
+          <dl className="grid grid-cols-3 gap-3 rounded-xl border border-slate-800 bg-slate-900/50 p-4 sm:grid-cols-6">
+            {(
+              [
+                ["Matches", career.matches],
+                ["Innings", career.innings],
+                ["Runs", career.runs],
+                ["Average", career.average],
+                ["Strike rate", career.strikeRate],
+                ["Wickets", career.wickets],
+                ["Economy", career.economy],
+                ["Catches", career.catches],
+              ] as [string, number | null][]
+            ).map(([k, v]) => (
+              <div key={k}>
+                <dt className="text-xs uppercase tracking-wide text-slate-500">{k}</dt>
+                <dd className="mt-0.5 text-sm font-semibold text-slate-100">{v ?? "—"}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
     </div>
   );
 }

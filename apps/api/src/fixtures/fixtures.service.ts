@@ -254,7 +254,7 @@ export function publicMatch(m: {
   teamA: { id: string; name: string; code: string } | null;
   teamB: { id: string; name: string; code: string } | null;
   venue: { id: string; name: string; locality: string | null } | null;
-  result: { winnerId: string | null; margin: string | null; status: string } | null;
+  result: { winnerId: string | null; margin: string | null; status: string; playerOfMatchId?: string | null } | null;
 }) {
   const teamView = (t: { id: string; name: string; code: string } | null, source: string | null) =>
     t ? { id: t.id, name: t.name, code: t.code } : { tbd: true, source };
@@ -269,6 +269,8 @@ export function publicMatch(m: {
     teamA: teamView(m.teamA, m.teamASource),
     teamB: teamView(m.teamB, m.teamBSource),
     venue: m.venue ? { id: m.venue.id, name: m.venue.name, locality: m.venue.locality } : null,
-    result: m.result ? { winnerId: m.result.winnerId, margin: m.result.margin, status: m.result.status } : null,
+    result: m.result
+      ? { winnerId: m.result.winnerId, margin: m.result.margin, status: m.result.status, playerOfMatchId: m.result.playerOfMatchId ?? null }
+      : null,
   };
 }

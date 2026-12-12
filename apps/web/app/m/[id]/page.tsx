@@ -23,8 +23,12 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 export default async function MatchPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   try {
-    const [match, commentary] = await Promise.all([api.match(id), api.commentary(id)]);
-    return <MatchView initial={match} commentary={commentary} />;
+    const [match, commentary, partnerships] = await Promise.all([
+      api.match(id),
+      api.commentary(id),
+      api.partnerships(id).catch(() => []),
+    ]);
+    return <MatchView initial={match} commentary={commentary} partnerships={partnerships} />;
   } catch (e) {
     if (e instanceof ApiNotFound) notFound();
     throw e;

@@ -1,11 +1,11 @@
-import type { InningsCard, PublicMatch } from "../lib/types";
+import type { InningsCard, PartnershipInnings, PublicMatch } from "../lib/types";
 
 function n(id: string, names: Record<string, string> | undefined): string {
   return names?.[id] ?? id;
 }
 
-/** PUBLIC-003 scorecard: innings totals + batting/bowling tables. */
-export function Scorecard({ match }: { match: PublicMatch }) {
+/** PUBLIC-003 scorecard: innings totals + batting/bowling tables + STAT-005 partnerships. */
+export function Scorecard({ match, partnerships }: { match: PublicMatch; partnerships?: PartnershipInnings[] }) {
   const card = match.card;
   if (!card || card.innings.length === 0) {
     return <p className="text-sm text-slate-400">Scorecard will appear once play begins.</p>;
@@ -72,6 +72,18 @@ export function Scorecard({ match }: { match: PublicMatch }) {
               FoW:{" "}
               {inn.fallOfWickets
                 .map((f) => `${f.score} (${n(f.playerId, match.names)}, ${f.over})`)
+                .join(", ")}
+            </p>
+          )}
+          {(partnerships?.find((x) => x.innings === i + 1)?.partnerships.length ?? 0) > 0 && (
+            <p className="mt-1.5 text-xs text-slate-500">
+              Partnerships:{" "}
+              {partnerships!
+                .find((x) => x.innings === i + 1)!
+                .partnerships.map(
+                  (p) =>
+                    `${p.runs} (${p.balls}b) ${p.pair.map((x) => x.name.split(" ")[0]).join(" + ")}`,
+                )
                 .join(", ")}
             </p>
           )}

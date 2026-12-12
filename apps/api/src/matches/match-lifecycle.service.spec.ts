@@ -5,6 +5,7 @@ import { RealtimeService } from "../realtime/realtime.service";
 import { FixturesService } from "../fixtures/fixtures.service";
 import { PermissionService } from "../auth/permissions";
 import { AuditService } from "../audit/audit.service";
+import { StatsService } from "../stats/stats.service";
 import { prismaMock, type PrismaMock } from "../test/prisma-mock";
 import type { PrismaService } from "../prisma/prisma.service";
 
@@ -34,7 +35,8 @@ function setup(db: PrismaMock) {
   const prisma = db as unknown as PrismaService;
   const fixtures = new FixturesService(prisma, perms, audit);
   const scoring = new ScoringService(prisma, perms, audit, rtStub());
-  return new MatchLifecycleService(prisma, perms, audit, fixtures, scoring);
+  const stats = new StatsService(prisma, scoring);
+  return new MatchLifecycleService(prisma, perms, audit, fixtures, scoring, stats);
 }
 
 async function seed(db: PrismaMock) {
@@ -138,5 +140,19 @@ describe("MatchLifecycleService (MATCH-001/003/004/006/007)", () => {
     const svc = setup(db);
     await expectValidation(svc.transition("scorer1", "m1", "completed"), /cannot move/i);
     await expectValidation(svc.transition("scorer1", "m1", "live"), /cannot move|toss/i);
+  });
+
+  it("POTM: organizer sets an XI player, audited; non-XI rejected (STAT-008)", async () => {
+    const db = prismaMock();
+    await seed(db);
+    const svc = setup(db);
+    await db.match.update({ where: { id: "m1" }, data: { status: "completed" } });
+    await svc.computeResult("admin", "m1");
+    await expectValidation(svc.setPlayerOfMatch("admin", "m1", "p1"), /player must be in the match XI/i);
+    await db.playingXi.create({ data: { matchId: "m1", teamId: "tmA", playerId: "p1" } });
+    await svc.setPlayerOfMatch("admin", "m1", "p1");
+    expect(db.matchResult.rows[0]!.playerOfMatchId).toBe("p1");
+    expect(db.auditEvent.rows.at(-1)!.action).toBe("match.potm_set");
+    await expect(svc.setPlayerOfMatch("scorer1", "m1", "p1")).rejects.toThrow(); // no result:approve
   });
 });

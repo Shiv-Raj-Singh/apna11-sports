@@ -38,6 +38,7 @@ Machine-readable registry: `traceability/requirements.yaml`.
 | [Statistics](domains/statistics.md) | STAT | Batting/bowling/fielding, awards, rankings | Proposed |
 | [Points table](domains/points-table.md) | POINTS | Points, NRR, tie-breakers, worked examples | Proposed |
 | [Auction](domains/auction.md) | AUCTION | Optional module | Future Enhancement |
+| [Fees & pricing](domains/fees-pricing.md) | FEE | Configurable fee catalog, gateway-ready records | Proposed |
 | [Future modules](domains/future-modules.md) | — | Payments, notifications, multi-sport, etc. | Future Enhancement |
 
 ## Cross-cutting

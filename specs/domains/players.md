@@ -2,7 +2,7 @@
 spec: SPEC-PLAYER
 title: Player Management
 version: 0.1.0
-status: Proposed
+status: Approved
 owner: Shiv Raj Singh
 last-reviewed: 2026-12-12
 domains: [PLAYER]
@@ -16,7 +16,7 @@ registrations, career stats aggregated across all of them.
 ## Requirements
 
 ### PLAYER-001 — Player profile
-- **Status:** Proposed | **Priority:** P0 | **Class:** Confirmed
+- **Status:** Approved | **Priority:** P0 | **Class:** Confirmed
 - **Description:** Persistent profile: name, photo, village/locality,
   batting style (R/L), bowling style (R/L + pace/spin/none),
   player category (batsman/bowler/all-rounder/wicket-keeper),
@@ -31,13 +31,13 @@ registrations, career stats aggregated across all of them.
     retrievable in future sessions and tournaments.
 
 ### PLAYER-002 — Photograph
-- **Status:** Proposed | **Priority:** P1 | **Class:** Confirmed
+- **Status:** Approved | **Priority:** P1 | **Class:** Confirmed
 - One profile photo; compressed/resized on upload; max 5 MB input;
   used on profile, player card, scorecards. Storage approach deferred
   to deployment phase (local disk now, object storage later).
 
 ### PLAYER-003 — Tournament registration request
-- **Status:** Proposed | **Priority:** P0 | **Class:** Confirmed
+- **Status:** Approved | **Priority:** P0 | **Class:** Confirmed
 - Player applies to an open tournament during its registration window
   (TOURNAMENT-005). States: `Pending → Approved | Rejected | Withdrawn`.
 - **Acceptance criteria:**
@@ -47,32 +47,32 @@ registrations, career stats aggregated across all of them.
     is rejected with a clear message.
 
 ### PLAYER-004 — Approval / rejection
-- **Status:** Proposed | **Priority:** P0 | **Class:** Confirmed
+- **Status:** Approved | **Priority:** P0 | **Class:** Confirmed
 - Organizer approves or rejects with optional reason. Audited (AUTH-015).
   Rejection reason is visible to the player.
 
 ### PLAYER-005 — Player availability
-- **Status:** Proposed | **Priority:** P1 | **Class:** Proposed
+- **Status:** Approved | **Priority:** P1 | **Class:** Confirmed
 - Player can mark availability per tournament (available / unavailable /
   injured note). Defaults to available; captains see flags when picking XI.
 
 ### PLAYER-006 — Player history
-- **Status:** Proposed | **Priority:** P0 | **Class:** Confirmed
+- **Status:** Approved | **Priority:** P0 | **Class:** Confirmed
 - Every tournament registration, team membership, and match appearance is
   retained — the player timeline.
 
 ### PLAYER-007 — Career statistics
-- **Status:** Proposed | **Priority:** P0 | **Class:** Confirmed
+- **Status:** Approved | **Priority:** P0 | **Class:** Confirmed
 - Aggregated stats across all recorded matches (see [statistics](statistics.md)).
   Never manually editable — derived only.
 
 ### PLAYER-008 — Player card
-- **Status:** Proposed | **Priority:** P2 | **Class:** Proposed
+- **Status:** Approved | **Priority:** P2 | **Class:** Confirmed
 - Shareable public "card" view: photo, name, village, styles, key career
   numbers. Rendered for social sharing (Open Graph meta).
 
 ### PLAYER-009 — Privacy split
-- **Status:** Proposed | **Priority:** P0 | **Class:** Confirmed
+- **Status:** Approved | **Priority:** P0 | **Class:** Confirmed
 - **Public:** name, photo, village, styles, category, jersey, stats.
   **Never public:** phone number, date of birth (year only may be
   shown — Open Question OQ-PLAYER-01), auth/session data, rejection
@@ -81,7 +81,7 @@ registrations, career stats aggregated across all of them.
   (SEC-002).
 
 ### PLAYER-010 — Eligibility per tournament
-- **Status:** Proposed | **Priority:** P1 | **Class:** Proposed
+- **Status:** Approved | **Priority:** P1 | **Class:** Confirmed
 - Tournaments may define eligibility (age band, village restriction,
   category quota). MVP: organizer verifies manually at approval; rule
   fields exist on tournament for future enforcement.

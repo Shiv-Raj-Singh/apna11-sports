@@ -1,5 +1,9 @@
 # Open Questions — Consolidated PO Decision List
 
+> **2026-12-12 (D-014): PO approved the spec set — every proposed answer
+> below is CONFIRMED unless noted.** Items remain listed here as the
+> record of what was decided; truly-new questions append below.
+
 Everything needing a Product Owner decision, consolidated. Each links to
 its spec and carries our recommendation. Answering = reply + we update
 the spec + log it in DECISION_LOG.md.
@@ -8,7 +12,7 @@ the spec + log it in DECISION_LOG.md.
 
 | ID | Question | Proposed answer |
 |---|---|---|
-| OQ-RULE-01 | Confirm tennis-ball profile defaults: overs=10, players=11, max bowler overs=2, wide=1+rebowl, no-ball=1+rebowl+free-hit, byes/leg-byes on, LBW off, last-man off | As table in RULE-002 |
+| OQ-RULE-01 | RESOLVED (D-011 + D-013): all defaults confirmed, all configurable per tournament. Remaining: manual-extras entry mechanics (normal runs vs correction entry) | As table in RULE-002 |
 | OQ-RULE-02 | Tied super over → what? Abandoned match → split points or replay? | Shared result / seeding; tournament-config |
 | OQ-RULE-03 | Boundary-only scoring or also "all runs count" mode? | Support both (config flag) |
 | OQ-RULE-04 | Cheap rain target (avg run-rate) or no-result only? | No-result only for MVP |
@@ -66,3 +70,11 @@ the spec + log it in DECISION_LOG.md.
 | OQ-RES-02 | Auto-restart policy / backoff ceiling? | Platform default; tune at deploy |
 | OQ-API-01 | Validation lib: class-validator vs zod? | zod (shareable with web) |
 | OQ-TOURNAMENT-01 | Entry-fee fields now? | Simple paid/unpaid flag |
+
+## Fees & pricing
+
+| ID | Question | Proposed answer |
+|---|---|---|
+| OQ-FEE-01 | Which actions are actually paid, final prices? | placeholders in FEE-002; decide before enabling collection |
+| OQ-FEE-02 | Fee recipient — platform vs organizer share? | decide with first paid feature |
+| OQ-FEE-03 | `feeStatus=pending` blocking or advisory? | advisory — never block scoring for a fee |

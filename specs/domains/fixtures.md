@@ -2,7 +2,7 @@
 spec: SPEC-FIXTURE
 title: Fixtures & Scheduling
 version: 0.1.0
-status: Proposed
+status: Approved
 owner: Shiv Raj Singh
 last-reviewed: 2026-12-12
 domains: [FIXTURE]
@@ -13,7 +13,7 @@ domains: [FIXTURE]
 ## Requirements
 
 ### FIXTURE-001 — Supported formats (MVP)
-- **Status:** Proposed | **Priority:** P0 | **Class:** Confirmed
+- **Status:** Approved | **Priority:** P0 | **Class:** Confirmed
 - **Round robin** (single: each pair once) and **single-elimination
   knockout**. Hybrid "league then knockout" composed of a RR group stage
   + a knockout bracket seeded by table position.
@@ -21,7 +21,7 @@ domains: [FIXTURE]
   super overs are match-level not fixture-level.
 
 ### FIXTURE-002 — Automatic fixture generation
-- **Status:** Proposed | **Priority:** P0 | **Class:** Confirmed
+- **Status:** Approved | **Priority:** P0 | **Class:** Confirmed
 - **Business rules:**
   1. Generation input: approved teams, format, venue list, date window,
      matches-per-day limit.
@@ -34,23 +34,23 @@ domains: [FIXTURE]
     (subject to limits).
 
 ### FIXTURE-003 — Manual fixture editing
-- **Status:** Proposed | **Priority:** P0 | **Class:** Confirmed
+- **Status:** Approved | **Priority:** P0 | **Class:** Confirmed
 - Organizer can edit any unstarted fixture: teams (pre-start only),
   venue, start time. Audited.
 
 ### FIXTURE-004 — Match scheduling
-- **Status:** Proposed | **Priority:** P0 | **Class:** Confirmed
+- **Status:** Approved | **Priority:** P0 | **Class:** Confirmed
 - Each fixture has venue, date, start time; unscheduled fixtures allowed
   (TBD placeholders for knockout progression — winner/loser slots).
 
 ### FIXTURE-005 — Rescheduling
-- **Status:** Proposed | **Priority:** P0 | **Class:** Confirmed
+- **Status:** Approved | **Priority:** P0 | **Class:** Confirmed
 - Allowed while match not completed; change recorded with reason;
   public pages update automatically; notification = announcement
   (notifications out of MVP scope).
 
 ### FIXTURE-006 — Conflict detection
-- **Status:** Proposed | **Priority:** P0 | **Class:** Confirmed
+- **Status:** Approved | **Priority:** P0 | **Class:** Confirmed
 - On generation and on manual edit, detect: same team twice in one day
   (configurable), venue double-booking at overlapping times. Conflicts
   are warnings the organizer must acknowledge or fix — never silently
@@ -61,7 +61,7 @@ domains: [FIXTURE]
     then a conflict warning is raised.
 
 ### FIXTURE-007 — Knockout progression
-- **Status:** Proposed | **Priority:** P0 | **Class:** Confirmed
+- **Status:** Approved | **Priority:** P0 | **Class:** Confirmed
 - When a match result is approved (MATCH-007), winner/loser propagate
   into dependent bracket slots automatically.
 

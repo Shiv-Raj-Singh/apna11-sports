@@ -2,7 +2,7 @@
 spec: SPEC-META
 title: Requirements Standard
 version: 0.1.0
-status: Proposed
+status: Approved
 owner: Shiv Raj Singh
 last-reviewed: 2026-12-12
 ---
@@ -22,7 +22,7 @@ Every spec file starts with YAML frontmatter:
 spec: SPEC-AUTH                 # stable spec id, SCREAMING-KEBAB
 title: Authentication & Authorization
 version: 0.1.0                  # semver of THIS spec document
-status: Proposed                # spec-level rollup status
+status: Approved                # spec-level rollup status
 owner: Shiv Raj Singh           # accountable person
 last-reviewed: 2026-12-12
 domains: [auth]                 # requirement prefixes contained here
@@ -56,6 +56,7 @@ the prefix, never reused (deprecated IDs stay reserved).
 | UX | UI/UX requirements | `specs/cross-cutting/ui-ux.md` |
 | RES | Resilience & self-healing | `specs/cross-cutting/resilience.md` |
 | LOG | Logging & observability | `specs/cross-cutting/observability.md` |
+| FEE | Fees & pricing layer | `specs/domains/fees-pricing.md` |
 
 New prefixes require an edit to this registry and the spec index.
 

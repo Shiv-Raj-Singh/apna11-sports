@@ -2,7 +2,7 @@
 spec: SPEC-DEPLOY
 title: Deployment Strategy & CI/CD Proposal
 version: 0.2.0
-status: Proposed
+status: Approved
 owner: Shiv Raj Singh
 last-reviewed: 2026-12-12
 ---

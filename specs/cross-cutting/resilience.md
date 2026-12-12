@@ -2,7 +2,7 @@
 spec: SPEC-RESILIENCE
 title: Resilience & Self-Healing Requirements
 version: 0.1.0
-status: Proposed
+status: Approved
 owner: Shiv Raj Singh
 last-reviewed: 2026-12-12
 domains: [RES]
@@ -17,7 +17,7 @@ leave a logged record** (LOG-*). No silent failure modes.
 ## Requirements
 
 ### RES-001 — Self-recovering services
-- **Status:** Proposed | **Priority:** P0 | **Class:** Confirmed
+- **Status:** Approved | **Priority:** P0 | **Class:** Confirmed
 - Any crashed/restarted service resumes without manual intervention:
   process supervisor restarts it; state comes from the DB — in-memory
   state is never authoritative. Scoring resumes via SCORE-012 resync.
@@ -26,7 +26,7 @@ leave a logged record** (LOG-*). No silent failure modes.
     scoring continues from confirmed state with zero operator action.
 
 ### RES-002 — Bounded automatic retries
-- **Status:** Proposed | **Priority:** P0 | **Class:** Confirmed
+- **Status:** Approved | **Priority:** P0 | **Class:** Confirmed
 - Transient failures (network, DB deadlock, 5xx upstream) retry with
   exponential backoff + jitter + attempt cap; non-transient (4xx domain)
   never retry. Every retryable write is idempotent (SCORE-002 pattern —
@@ -36,14 +36,14 @@ leave a logged record** (LOG-*). No silent failure modes.
     idempotency key, then exactly one delivery exists.
 
 ### RES-003 — Graceful degradation
-- **Status:** Proposed | **Priority:** P0 | **Class:** Confirmed
+- **Status:** Approved | **Priority:** P0 | **Class:** Confirmed
 - Defined fallbacks per dependency: socket down → REST polling (realtime
   spec); OTP provider down → clear retryable error, no half-created
   accounts (AUTH-006); stats recompute fails → match still completes,
   recompute queued and retried; images fail → placeholder, page intact.
 
 ### RES-004 — Self-healing derived data
-- **Status:** Proposed | **Priority:** P0 | **Class:** Confirmed
+- **Status:** Approved | **Priority:** P0 | **Class:** Confirmed
 - Derived data (scorecards, points table, stats, leaderboards) can always
   be rebuilt from the delivery log — reconciliation job detects and
   repairs drift. Authoritative data never lives only in a derived table.
@@ -52,26 +52,26 @@ leave a logged record** (LOG-*). No silent failure modes.
     the row is regenerated from approved match data.
 
 ### RES-005 — Health surfaces
-- **Status:** Proposed | **Priority:** P0 | **Class:** Confirmed
+- **Status:** Approved | **Priority:** P0 | **Class:** Confirmed
 - `/health` (process alive) and `/ready` (DB reachable, version check)
   endpoints; deployment and monitoring depend on them
   ([observability](observability.md)).
 
 ### RES-006 — Stuck-state detection & repair
-- **Status:** Proposed | **Priority:** P1 | **Class:** Proposed
+- **Status:** Approved | **Priority:** P1 | **Class:** Confirmed
 - Scheduled sweeps find orphaned states: matches `Live` with no event
   > N hours, pending registrations past window, failed recomputes —
   auto-repair where safe, else flag to organizer/admin with a logged
   exception. Sweeps are idempotent and audited.
 
 ### RES-007 — Client-side self-healing
-- **Status:** Proposed | **Priority:** P0 | **Class:** Confirmed
+- **Status:** Approved | **Priority:** P0 | **Class:** Confirmed
 - Scorer/viewer clients self-recover: version-gap detection → resync
   snapshot (never patch-chase), pending queue auto-drain, stale-session
   re-auth flow, corrupted local state → clean reload of server truth.
 
 ### RES-008 — Self-healing events are observable
-- **Status:** Proposed | **Priority:** P0 | **Class:** Confirmed
+- **Status:** Approved | **Priority:** P0 | **Class:** Confirmed
 - Every automatic recovery action emits a structured log/audit event —
   silent self-repair is prohibited. Healing without visibility is
   indistinguishable from corruption.

@@ -86,3 +86,58 @@ Status: requirement confirmed (NFR-012). Provider selection
 PROPOSALS pending verification/approval — OQ-OPS-01, OQ-OPS-02.
 Affects: NFR-012, AUTH-001, AUTH-006, deployment-strategy,
 match-day-readiness, OQ-OPS-01/02/03.
+
+### D-011 — 2026-12-12 — Tennis-ball rules defaults (PO verbal, encoded)
+
+Decision (PO message, encoded verbatim-intent):
+- Format: tennis ball — confirmed.
+- Overs per innings: configurable per tournament — confirmed.
+- LBW: disabled — confirmed.
+- No-ball: enabled, 1 run + extra ball + free hit — confirmed.
+- Free hit: enabled — confirmed.
+- Byes / leg-byes / penalty runs: NOT automated in the engine — handled
+  manually by umpire/scorer — confirmed (interpretation of "no ni runs
+  that can be handled by umpires and scorers"; PO to confirm entry
+  mechanics: normal-runs vs manual-correction entry).
+Still proposed (unanswered): balls/over=6, players=11, max bowler overs,
+wide=1+rebowl, powerplay=none, tie/washout policy (OQ-RULE-02),
+typical overs default for tournament setup.
+Affects: RULE-002, RULE-004, OQ-RULE-01.
+
+### D-012 — 2026-12-12 — Pricing layer now, gateway later
+
+Decision (PO): include a configurable fee/pricing layer in the data model
+with deliberately cheap placeholder prices (₹1/₹2/₹3) so a future payment
+gateway is a provider swap, not a rebuild. Collection stays OFF in MVP;
+feeStatus is manual (notApplicable/waived/paid). Public viewing is
+permanently free.
+Affects: FEE-001..006, future-modules payments row, OQ-FEE-01/02/03.
+
+### D-013 — 2026-12-12 — Remaining rules defaults confirmed, all configurable
+
+Decision (PO): accept the proposed defaults — overs=10, balls/over=6,
+players=11, bowler cap=ceil(total/5), no powerplay, wide=1+rebowl — with
+the constraint that EVERY parameter is configurable per tournament/
+organizer. Default is a starting point, never a lock.
+Affects: RULE-002 (all rows now Confirmed/configurable); OQ-RULE-01
+resolved except manual-extras entry mechanics.
+
+### D-014 — 2026-12-12 — PO approves the specification set
+
+Decision: all specifications and requirements approved. Every `Proposed`
+default and open-question proposal stands as confirmed:
+- ₹0 stack (OQ-OPS-01): Vercel Hobby + Render Free + Neon Free
+- Assisted OTP via organizer (OQ-OPS-02)
+- Photo storage: Cloudflare R2 free (OQ-OPS-03)
+- Fees: placeholder catalog (OQ-FEE-01); fee recipient + blocking
+  semantics decided when collection enables (OQ-FEE-02/03 stay parked)
+- Manual extras entry: dedicated manual-correction entry with audit
+  note (keeps extras honest on the scorecard; OQ-RULE-01 final item)
+- All remaining OQs (AUTH/PLAYER/TEAM/FIXTURE/POINTS/SCORE/STAT/RES/API/
+  TOURNAMENT): proposed answers confirmed
+- Tie/washout policy (OQ-RULE-02, OQ-POINTS-01): tournament-configurable,
+  default seeding-advance for knockout washouts
+Future Enhancement items (auction, last-man, gateway, rankings) remain
+class FE — approved designs, not MVP scope.
+Affects: every requirement (155 Approved, 10 parked FE); all spec
+frontmatter → Approved.

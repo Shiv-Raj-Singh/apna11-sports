@@ -8,9 +8,12 @@ import { randomUUID } from "node:crypto";
 export class DomainErrorFilter implements ExceptionFilter {
   catch(err: DomainError, host: ArgumentsHost) {
     const res = host.switchToHttp().getResponse<Response>();
-    res.status(err.status).json({
-      ok: false,
-      error: { code: err.code, message: err.message, traceId: randomUUID() },
-    });
+    const error: Record<string, unknown> = {
+      code: err.code,
+      message: err.message,
+      traceId: randomUUID(),
+    };
+    if (err.details !== undefined) error.details = err.details;
+    res.status(err.status).json({ ok: false, error });
   }
 }

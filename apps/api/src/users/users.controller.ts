@@ -1,4 +1,4 @@
-import { Body, Controller, Delete, Get, Param, Patch, Post, Req, UseGuards } from "@nestjs/common";
+import { Body, Controller, Delete, Get, HttpCode, Param, Patch, Post, Req, UseGuards } from "@nestjs/common";
 import { IsOptional, IsString, MaxLength } from "class-validator";
 import { JwtAuthGuard, requireUserId, type AuthedRequest } from "../auth/jwt-auth.guard";
 import { SessionService } from "../auth/session.service";
@@ -92,6 +92,7 @@ export class UsersController {
 
   /** AUTH-007: self-deactivation — sessions revoked, records retained. */
   @Post("me/deactivate")
+  @HttpCode(200)
   async deactivate(@Req() req: AuthedRequest) {
     await this.prisma.user.update({ where: { id: requireUserId(req) }, data: { status: "deactivated" } });
     await this.sessions.logoutAll(requireUserId(req));

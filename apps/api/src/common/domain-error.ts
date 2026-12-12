@@ -4,6 +4,7 @@ export class DomainError extends Error {
     public readonly code: string,
     message: string,
     public readonly status = 400,
+    public readonly details?: object,
   ) {
     super(message);
     this.name = "DomainError";
@@ -20,7 +21,9 @@ export const Errors = {
   sessionExpired: () => new DomainError("SESSION_EXPIRED", "Session expired — log in again", 401),
   sessionReused: () => new DomainError("SESSION_REUSED", "Session revoked — log in again", 401),
   scorerSuperseded: () =>
-    new DomainError("SCORER_SUPERSEDED", "You are no longer the active scorer for this match", 409),
+    new DomainError("SCORER_SUPERSEDED", "You are no longer the active scorer for this match", 403),
+  validationFailed: (fields: string[]) =>
+    new DomainError("VALIDATION_FAILED", "Invalid request data", 400, { fields }),
   forbidden: () => new DomainError("FORBIDDEN", "Insufficient permissions", 403),
   notFound: (what: string) => new DomainError("NOT_FOUND", `${what} not found`, 404),
 };

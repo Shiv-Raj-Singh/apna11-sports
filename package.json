@@ -14,7 +14,8 @@
     "format:check": "prettier --check \"**/*.{ts,tsx,md,json,yaml}\"",
     "db:up": "docker compose -f infrastructure/docker-compose.yml up -d",
     "db:migrate": "pnpm --filter @apna11/api exec prisma migrate dev",
-    "db:seed": "pnpm --filter @apna11/api exec prisma db seed"
+    "db:seed": "pnpm --filter @apna11/api exec prisma db seed",
+    "dev": "turbo run dev"
   },
   "devDependencies": {
     "@typescript-eslint/eslint-plugin": "^8.18.0",

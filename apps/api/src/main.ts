@@ -1,15 +1,29 @@
 import "reflect-metadata";
+import "dotenv/config";
 import { NestFactory } from "@nestjs/core";
 import { ValidationPipe } from "@nestjs/common";
 import cookieParser from "cookie-parser";
 import { AppModule } from "./app.module";
 import { DomainErrorFilter } from "./common/domain-error.filter";
+import { Errors } from "./common/domain-error";
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
   app.setGlobalPrefix("api/v1");
   app.use(cookieParser());
-  app.useGlobalPipes(new ValidationPipe({ whitelist: true, transform: true }));
+  app.useGlobalPipes(
+    new ValidationPipe({
+      whitelist: true,
+      transform: true,
+      // SPEC-ERRORS: every non-2xx uses the one error envelope
+      exceptionFactory: (errors) =>
+        Errors.validationFailed(
+          errors.flatMap((e) =>
+            Object.values(e.constraints ?? { value: `${e.property}: invalid` }),
+          ),
+        ),
+    }),
+  );
   app.useGlobalFilters(new DomainErrorFilter());
   app.enableCors({
     origin: process.env.WEB_ORIGIN ?? "http://localhost:3000",

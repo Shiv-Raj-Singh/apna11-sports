@@ -36,7 +36,7 @@ over-build.
   experience without an app store.
 
 ### NFR-005 — Availability target
-- **Status:** Approved | **Priority:** P1 | **Class:** Proposed
+- **Status:** Approved | **Priority:** P1 | **Class:** Confirmed
 - MVP: single-region, single-instance acceptable; scoring tolerates
   backend restart via client pending-queue + server persistence. Formal
   SLA deferred to hosting decision.
@@ -70,7 +70,7 @@ over-build.
   is the crown jewel — never soft-deleted.
 
 ### NFR-011 — Scalability path
-- **Status:** Approved | **Priority:** P2 | **Class:** Proposed
+- **Status:** Approved | **Priority:** P2 | **Class:** Confirmed
 - Single Node process + Postgres now; documented scaling path (read
   replicas, socket Redis adapter, horizontal API) in
   [deployment-strategy](../operations/deployment-strategy.md). Design

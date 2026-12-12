@@ -43,7 +43,7 @@ Applies to league/round-robin stages. Recomputed on result approval.
 - Displayed to 3 decimals, half-up.
 
 ### POINTS-005 — Tie-breaking order
-- **Status:** Approved | **Priority:** P0 | **Class:** Proposed
+- **Status:** Approved | **Priority:** P0 | **Class:** Confirmed
 - Default order: points → NRR → head-to-head → most wins →
   tournament-configured fallback (seed/draw of lots recorded in audit).
   **Open Question** OQ-POINTS-02: confirm order for the first tournament.

@@ -39,7 +39,7 @@ focused on a single tournament at a time (per PO decision).
   for PLAYER-003 and TEAM-002.
 
 ### TOURNAMENT-005 — Eligibility configuration
-- **Status:** Approved | **Priority:** P1 | **Class:** Proposed
+- **Status:** Approved | **Priority:** P1 | **Class:** Confirmed
 - Free-form eligibility text (MVP) + structured fields for future
   enforcement (PLAYER-010).
 

@@ -54,7 +54,7 @@ Android, unstable networks, low software literacy (see
   no autoplay media; images lazy-loaded and compressed.
 
 ### UX-004 — Navigation
-- **Status:** Approved | **Priority:** P1 | **Class:** Proposed
+- **Status:** Approved | **Priority:** P1 | **Class:** Confirmed
 - ≤3 taps from home to: live match, points table, a team's fixtures.
   Bottom-nav on mobile; back button never traps.
 
@@ -70,7 +70,7 @@ Android, unstable networks, low software literacy (see
   keyboard navigation; axe-checked in E2E (test-strategy).
 
 ### UX-007 — Loading & empty states
-- **Status:** Approved | **Priority:** P1 | **Class:** Proposed
+- **Status:** Approved | **Priority:** P1 | **Class:** Confirmed
 - Every async surface shows loading skeleton or explicit empty state —
   never a blank screen; error states offer retry.
 

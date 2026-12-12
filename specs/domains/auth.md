@@ -73,19 +73,19 @@ player and a scorer.
 See [public-experience](public-experience.md).
 
 ### AUTH-005 — Profile fields required at first login
-- **Status:** Approved | **Priority:** P1 | **Class:** Proposed
+- **Status:** Approved | **Priority:** P1 | **Class:** Confirmed
 - After first OTP login, user completes minimal profile (name, village)
   before player registration actions.
 
 ### AUTH-006 — OTP delivery failure handling
-- **Status:** Approved | **Priority:** P1 | **Class:** Proposed
+- **Status:** Approved | **Priority:** P1 | **Class:** Confirmed
 - Provider failure returns a clear retryable error; no partial account
   creation; failure events logged without the code itself. In assisted-OTP
   mode (OQ-OPS-02), the "provider" is the organizer dashboard — failure =
   code not yet displayed; player retries the request.
 
 ### AUTH-007 — Account deactivation
-- **Status:** Approved | **Priority:** P1 | **Class:** Proposed
+- **Status:** Approved | **Priority:** P1 | **Class:** Confirmed
 - User or Super Admin can deactivate; sessions revoked; historical scoring
   and stats data retained (integrity of records) but profile hidden
   publicly. **Open Question:** deletion vs anonymization policy — OQ-AUTH-02.
@@ -96,7 +96,7 @@ See [public-experience](public-experience.md).
   assignment is scoped (global / tournament / team / match / self).
 
 ### AUTH-009 — Role assignment
-- **Status:** Approved | **Priority:** P0 | **Class:** Proposed
+- **Status:** Approved | **Priority:** P0 | **Class:** Confirmed
 - Super Admin assigns Tournament Admin/Organizer. Organizer assigns
   Team Owner/Captain/Scorer/Umpire within their tournament. Every
   assignment is audited (AUTH-015).
@@ -115,7 +115,7 @@ See [public-experience](public-experience.md).
 - Scorer/Umpire rights apply to specific matches only.
 
 ### AUTH-013 — Permission model
-- **Status:** Approved | **Priority:** P0 | **Class:** Proposed
+- **Status:** Approved | **Priority:** P0 | **Class:** Confirmed
 - Authorization = union of role permissions, each constrained by scope.
   Server-side enforcement on every request; UI hides but never protects.
 - Permission granularity: `resource:action` (e.g. `delivery:create`,
@@ -141,12 +141,12 @@ See [public-experience](public-experience.md).
   target, before/after where meaningful, timestamp. Immutable log.
 
 ### AUTH-016 — Override actions
-- **Status:** Approved | **Priority:** P1 | **Class:** Proposed
+- **Status:** Approved | **Priority:** P1 | **Class:** Confirmed
 - Organizer/Admin overrides (e.g. correcting a score without scorer UI)
   are allowed but always audited and visible in match history.
 
 ### AUTH-017 — Account management
-- **Status:** Approved | **Priority:** P1 | **Class:** Proposed
+- **Status:** Approved | **Priority:** P1 | **Class:** Confirmed
 - User can view sessions, revoke sessions, update non-identity profile
   fields; phone number change requires re-verification.
 

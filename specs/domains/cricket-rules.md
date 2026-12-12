@@ -81,12 +81,12 @@ them — D-013). Defaults:
   catch/wicket" toggle (local variation). New batsman always selectable.
 
 ### RULE-007 — Free hit
-- **Status:** Approved | **Priority:** P1 | **Class:** Proposed
+- **Status:** Approved | **Priority:** P1 | **Class:** Confirmed
 - Follows no-ball when enabled; dismissals limited per profile (run out /
   stumped allowed, bowled/caught not).
 
 ### RULE-008 — Super over
-- **Status:** Approved | **Priority:** P1 | **Class:** Proposed
+- **Status:** Approved | **Priority:** P1 | **Class:** Confirmed
 - Enabled when profile says so and match is tied; configured overs/balls,
   wickets allowed. If super over also ties → profile decides
   (boundary count / shared / replay) — **Open Question** OQ-RULE-02.
@@ -101,7 +101,7 @@ them — D-013). Defaults:
 - Local rule: last batsman continues alone. Profile flag; off in MVP.
 
 ### RULE-011 — Minimum overs for a result
-- **Status:** Approved | **Priority:** P1 | **Class:** Proposed
+- **Status:** Approved | **Priority:** P1 | **Class:** Confirmed
 - For interrupted matches: configurable minimum overs for a result;
   below it → no result. No DLS target math in MVP — **Open Question**
   OQ-RULE-04 on simple run-rate target as a cheap alternative.

@@ -100,7 +100,7 @@ flowchart TD
     D1 alone, and the audit shows two reversal events.
 
 ### SCORE-010 — Correction
-- **Status:** Approved | **Priority:** P1 | **Class:** Proposed
+- **Status:** Approved | **Priority:** P1 | **Class:** Confirmed
 - Correct a non-latest delivery = undo back to it + re-score forward.
   Admin correction path exists (AUTH-016) for locked matches.
 

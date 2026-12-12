@@ -58,7 +58,7 @@ leave a logged record** (LOG-*). No silent failure modes.
   ([observability](observability.md)).
 
 ### RES-006 — Stuck-state detection & repair
-- **Status:** Approved | **Priority:** P1 | **Class:** Proposed
+- **Status:** Approved | **Priority:** P1 | **Class:** Confirmed
 - Scheduled sweeps find orphaned states: matches `Live` with no event
   > N hours, pending registrations past window, failed recomputes —
   auto-repair where safe, else flag to organizer/admin with a logged

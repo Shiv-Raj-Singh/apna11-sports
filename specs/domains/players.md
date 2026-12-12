@@ -52,7 +52,7 @@ registrations, career stats aggregated across all of them.
   Rejection reason is visible to the player.
 
 ### PLAYER-005 — Player availability
-- **Status:** Approved | **Priority:** P1 | **Class:** Proposed
+- **Status:** Approved | **Priority:** P1 | **Class:** Confirmed
 - Player can mark availability per tournament (available / unavailable /
   injured note). Defaults to available; captains see flags when picking XI.
 
@@ -67,7 +67,7 @@ registrations, career stats aggregated across all of them.
   Never manually editable — derived only.
 
 ### PLAYER-008 — Player card
-- **Status:** Approved | **Priority:** P2 | **Class:** Proposed
+- **Status:** Approved | **Priority:** P2 | **Class:** Confirmed
 - Shareable public "card" view: photo, name, village, styles, key career
   numbers. Rendered for social sharing (Open Graph meta).
 
@@ -81,7 +81,7 @@ registrations, career stats aggregated across all of them.
   (SEC-002).
 
 ### PLAYER-010 — Eligibility per tournament
-- **Status:** Approved | **Priority:** P1 | **Class:** Proposed
+- **Status:** Approved | **Priority:** P1 | **Class:** Confirmed
 - Tournaments may define eligibility (age band, village restriction,
   category quota). MVP: organizer verifies manually at approval; rule
   fields exist on tournament for future enforcement.

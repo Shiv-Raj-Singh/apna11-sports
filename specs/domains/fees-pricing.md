@@ -25,7 +25,7 @@ swap, not a rebuild. **MVP: catalog + config exist; collection is OFF.**
   2. Price changes apply to future actions only (no retroactive fees).
 
 ### FEE-002 — Placeholder pricing (launch catalog)
-- **Status:** Approved | **Priority:** P1 | **Class:** Proposed
+- **Status:** Approved | **Priority:** P1 | **Class:** Confirmed
 - Deliberately cheap placeholders (D-012) — real pricing decided later:
 
 | Feature | Default fee |
@@ -47,7 +47,7 @@ swap, not a rebuild. **MVP: catalog + config exist; collection is OFF.**
   `waived`/`paid` manually (covers cash-on-ground reality, audited).
 
 ### FEE-004 — Payment-record model (gateway-ready)
-- **Status:** Approved | **Priority:** P1 | **Class:** Proposed
+- **Status:** Approved | **Priority:** P1 | **Class:** Confirmed
 - A `payments` record per fee action: action type, actor, tournament,
   amount, status, provider, provider_ref, audit trail — the shape a
   gateway will populate later. MVP writes manual-status records only.

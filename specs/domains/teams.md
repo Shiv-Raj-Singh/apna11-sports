@@ -42,7 +42,7 @@ squad of approved players, logo.
   3. Every squad add/remove is audited.
 
 ### TEAM-005 — Player transfers
-- **Status:** Approved | **Priority:** P2 | **Class:** Proposed
+- **Status:** Approved | **Priority:** P2 | **Class:** Confirmed
 - Moving a player between squads before lock; after lock requires
   organizer override. MVP may defer to organizer-only edits —
   **Open Question** OQ-TEAM-02.

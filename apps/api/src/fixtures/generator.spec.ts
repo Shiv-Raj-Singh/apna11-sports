@@ -63,6 +63,29 @@ describe("knockoutBracket (FIXTURE-001)", () => {
     expect((r2a.a as { teamId: string }).teamId).toBe("t1");
   });
 
+  it("odd counts (3/5/7/9): n-1 matches, forward-only refs, no dead ends", () => {
+    for (const n of [3, 5, 7, 9]) {
+      const fx = knockoutBracket(ids(n));
+      expect(fx, `n=${n}`).toHaveLength(n - 1);
+      const consumed = new Set<number>();
+      fx.forEach((f, i) => {
+        for (const s of [f.a, f.b]) {
+          if (s.kind === "winner" || s.kind === "loser") {
+            expect(s.matchIndex, `n=${n} fixture ${i}`).toBeLessThan(i);
+            expect(s.matchIndex).toBeGreaterThanOrEqual(0);
+            consumed.add(s.matchIndex);
+          }
+        }
+      });
+      const deadEnds = fx.map((_, i) => i).filter((i) => !consumed.has(i) && i !== fx.length - 1);
+      expect(deadEnds, `n=${n} dead ends`).toHaveLength(0);
+      const r1Teams = fx
+        .filter((f) => f.round === 1)
+        .flatMap((f) => [f.a, f.b].map((s) => (s as { teamId?: string }).teamId).filter(Boolean));
+      expect(new Set(r1Teams).size).toBe(r1Teams.length); // no team twice in round 1
+    }
+  });
+
   it("2 seeds -> single Final", () => {
     const fx = knockoutBracket(ids(2));
     expect(fx).toHaveLength(1);

@@ -1,3 +1,4 @@
+import { t } from "../lib/strings";
 import Link from "next/link";
 import type { Leaderboard, StandingRow } from "../lib/types";
 
@@ -7,13 +8,13 @@ export function PointsTable({ rows }: { rows: StandingRow[] }) {
   const cols = ["P", "W", "L", "T", "NR", "Pts", "NRR"];
   return (
     <section>
-      <h2 className="mb-2 text-sm font-semibold uppercase tracking-wide text-slate-400">Points Table</h2>
+      <h2 className="mb-2 text-sm font-semibold uppercase tracking-wide text-slate-400">{t("tournament.pointsTable")}</h2>
       <div className="overflow-x-auto rounded-xl border border-slate-800 bg-slate-900/50">
         <table className="w-full text-sm">
           <thead>
             <tr className="border-b border-slate-800 text-left text-xs uppercase tracking-wide text-slate-500">
               <th className="px-3 py-2">#</th>
-              <th className="px-3 py-2">Team</th>
+              <th className="px-3 py-2">{t("table.team")}</th>
               {cols.map((c) => (
                 <th key={c} className="px-2 py-2 text-right">{c}</th>
               ))}
@@ -52,7 +53,7 @@ export function StatsLeaders({ leaderboard }: { leaderboard: Leaderboard | null 
   if (!leaderboard || (leaderboard.batting.length === 0 && leaderboard.bowling.length === 0)) return null;
   return (
     <section>
-      <h2 className="mb-2 text-sm font-semibold uppercase tracking-wide text-slate-400">Stats Leaders</h2>
+      <h2 className="mb-2 text-sm font-semibold uppercase tracking-wide text-slate-400">{t("tournament.statsLeaders")}</h2>
       <div className="grid gap-3 sm:grid-cols-2">
         <LeaderCard
           title="Most runs"

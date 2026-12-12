@@ -100,7 +100,7 @@ export class TournamentsService {
         announcements: { orderBy: { publishedAt: "desc" }, take: 10 },
       },
     });
-    if (!t) throw Errors.notFound("tournament");
+    if (!t || t.status === "draft") throw Errors.notFound("tournament");
     return t;
   }
 

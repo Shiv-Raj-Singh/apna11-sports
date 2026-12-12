@@ -1,8 +1,9 @@
-import { forwardRef, Inject, Injectable } from "@nestjs/common";
+import { forwardRef, Inject, Injectable, Logger } from "@nestjs/common";
 import type { InningsState, MatchState } from "@apna11/scoring-engine";
 import { PrismaService } from "../prisma/prisma.service";
 import { ScoringService } from "../matches/scoring.service";
 import { Errors } from "../common/domain-error";
+import { assertTournamentPublished } from "../common/public-guard";
 
 interface PointsCfg {
   win: number;
@@ -35,6 +36,8 @@ function nrr(runsFor: number, ballsFor: number, runsAgainst: number, ballsAgains
 /** STAT-001..008: materialized stats + standings, recomputed on result approval. */
 @Injectable()
 export class StatsService {
+  private readonly logger = new Logger(StatsService.name);
+
   constructor(
     private readonly prisma: PrismaService,
     @Inject(forwardRef(() => ScoringService))
@@ -48,24 +51,36 @@ export class StatsService {
   async recomputeMatch(matchId: string): Promise<void> {
     const m = await this.prisma.match.findUnique({ where: { id: matchId }, include: { rulesProfile: true } });
     if (!m) throw Errors.notFound("match");
-    // A match approved without ever reaching toss (abandoned pre-start)
-    // can't be replayed — it materializes zero player stats.
-    let state: MatchState | null = null;
-    try {
-      state = await this.scoring.deriveState(m);
-    } catch {
-      state = null;
-    }
     const log = await this.prisma.delivery.findMany({
       where: { matchId, undoneBy: null },
       orderBy: { seq: "asc" },
     });
+    // A match approved without ever reaching toss (abandoned pre-start)
+    // can't be replayed — it materializes zero player stats. But a match
+    // WITH a delivery log that fails replay is corrupted data — log it.
+    let state: MatchState | null = null;
+    try {
+      state = await this.scoring.deriveState(m);
+    } catch (err) {
+      if (log.length > 0) {
+        this.logger.warn(
+          JSON.stringify({ event: "stats.derive_state_failed", matchId, deliveries: log.length, err: String(err) }),
+        );
+      }
+      state = null;
+    }
     const stats = state
       ? this.matchStats(m.id, m.tournamentId, m.teamAId!, m.teamBId!, state, log)
       : [];
     await this.prisma.$transaction(async (tx) => {
       await tx.matchPlayerStat.deleteMany({ where: { matchId } });
       if (stats.length) await tx.matchPlayerStat.createMany({ data: stats });
+      // RES-004: stamp recompute time — a missing/stale stamp flags drift
+      // for the reconcile sweep to repair.
+      await tx.matchResult.updateMany({
+        where: { matchId },
+        data: { statsRecomputedAt: new Date() },
+      });
     });
     if (m.stage === "league") await this.recomputeStandings(m.tournamentId);
   }
@@ -263,6 +278,7 @@ export class StatsService {
 
   /** PUBLIC-007: standings with team names + rounded NRR. */
   async standings(tournamentId: string) {
+    await assertTournamentPublished(this.prisma, tournamentId);
     const rows = await this.prisma.tournamentStanding.findMany({ where: { tournamentId } });
     const teams = await this.prisma.team.findMany({
       where: { id: { in: rows.map((r) => r.teamId) } },
@@ -290,6 +306,7 @@ export class StatsService {
 
   /** STAT-006/007: orange/purple-cap leaderboards + fielding (PUBLIC-007). */
   async leaderboard(tournamentId: string) {
+    await assertTournamentPublished(this.prisma, tournamentId);
     const stats = await this.prisma.matchPlayerStat.findMany({ where: { tournamentId } });
     const names = await this.namesFor(stats.map((s) => s.playerId));
     const teamNames = await this.teamNamesFor(stats.map((s) => s.teamId));

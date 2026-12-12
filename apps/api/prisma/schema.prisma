@@ -356,6 +356,7 @@ model MatchResult {
   approvedBy  String?   @map("approved_by")
   approvedAt  DateTime? @map("approved_at")
   playerOfMatchId String? @map("player_of_match_id")
+  statsRecomputedAt DateTime? @map("stats_recomputed_at") // RES-004: drift detection
   createdAt   DateTime  @default(now()) @map("created_at")
 
   match    Match @relation(fields: [matchId], references: [id])

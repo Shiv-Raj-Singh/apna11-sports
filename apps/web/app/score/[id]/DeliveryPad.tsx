@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import type { Roster } from "../../lib/auth";
+import { t } from "../../lib/strings";
 
 type Extras = { type: "wide" | "noBall" | "correction"; runs: number };
 type Wicket = { kind: string; outPlayerId: string; fielderIds?: string[] };
@@ -61,6 +62,7 @@ export function DeliveryPad(p: Props) {
           <button
             key={r}
             disabled={disabled}
+            aria-label={`${r} runs`}
             onClick={() => p.onRuns(r)}
             className={`rounded-xl py-4 text-xl font-bold transition disabled:opacity-40 ${
               r === 4 || r === 6
@@ -78,27 +80,27 @@ export function DeliveryPad(p: Props) {
           onClick={() => setMode("wide")}
           className="rounded-xl bg-amber-700 py-3.5 text-sm font-semibold text-white active:bg-amber-600 disabled:opacity-40"
         >
-          Wide
+          {t("score.wide")}
         </button>
         <button
           disabled={disabled}
           onClick={() => setMode("noBall")}
           className="rounded-xl bg-amber-700 py-3.5 text-sm font-semibold text-white active:bg-amber-600 disabled:opacity-40"
         >
-          No Ball
+          {t("score.noBall")}
         </button>
         <button
           disabled={disabled}
           onClick={() => setMode("wicket")}
           className="rounded-xl bg-red-700 py-3.5 text-sm font-bold text-white active:bg-red-600 disabled:opacity-40"
         >
-          WICKET
+          {t("score.wicket").toUpperCase()}
         </button>
         <button
           onClick={p.onUndo}
           className="rounded-xl border border-slate-700 py-3.5 text-sm font-medium text-slate-300 active:bg-slate-800"
         >
-          Undo
+          {t("score.undo")}
         </button>
       </div>
       <div className="grid grid-cols-2 gap-1.5">
@@ -115,7 +117,7 @@ export function DeliveryPad(p: Props) {
           onClick={p.onResume}
           className="rounded-xl border border-slate-800 py-2 text-xs text-slate-500 hover:text-slate-300"
         >
-          Resume play
+          {t("score.resume")}
         </button>
       </div>
     </div>
@@ -174,7 +176,7 @@ function WicketPanel(p: Props & { onCancel: () => void }) {
 
   return (
     <div className="rounded-2xl border border-red-900/50 bg-slate-900/80 p-4">
-      <p className="mb-3 text-center text-sm font-bold uppercase tracking-wide text-red-400">Wicket</p>
+      <p className="mb-3 text-center text-sm font-bold uppercase tracking-wide text-red-400">{t("scorer.wicket")}</p>
       <div className="grid grid-cols-4 gap-1.5">
         {WICKET_KINDS.map(([k, label]) => (
           <button
@@ -203,7 +205,7 @@ function WicketPanel(p: Props & { onCancel: () => void }) {
         </button>
       </div>
       <div className="mt-3">
-        <p className="mb-1 text-xs text-slate-500">Runs completed before the wicket</p>
+        <p className="mb-1 text-xs text-slate-500">{t("scorer.runsBeforeWicket")}</p>
         <div className="grid grid-cols-4 gap-1.5">
           {[0, 1, 2, 3].map((r) => (
             <button
@@ -218,13 +220,13 @@ function WicketPanel(p: Props & { onCancel: () => void }) {
       </div>
       {needsFielder && (
         <label className="mt-3 block">
-          <span className="text-xs text-slate-500">Fielder</span>
+          <span className="text-xs text-slate-500">{t("scorer.fielder")}</span>
           <select
             value={fielder}
             onChange={(e) => setFielder(e.target.value)}
             className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-900 px-2 py-2 text-sm text-slate-100"
           >
-            <option value="">— none —</option>
+            <option value="">{t("scorer.none")}</option>
             {p.fielders.map((f) => (
               <option key={f.playerId} value={f.playerId}>
                 {f.name}
@@ -236,12 +238,12 @@ function WicketPanel(p: Props & { onCancel: () => void }) {
       {kind === "runOut" && (
         <label className="mt-3 flex items-center gap-2 text-sm text-slate-300">
           <input type="checkbox" checked={crossed} onChange={(e) => setCrossed(e.target.checked)} />
-          Batters crossed before the wicket
+          {t("scorer.crossed")}
         </label>
       )}
       <div className="mt-4 grid grid-cols-2 gap-2">
         <button onClick={p.onCancel} className="rounded-xl border border-slate-700 py-3 text-sm text-slate-300">
-          Cancel
+          {t("scorer.cancel")}
         </button>
         <button
           onClick={() => p.onWicket(

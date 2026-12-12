@@ -3,6 +3,7 @@ import { api } from "./lib/api";
 import { isDone, isLive } from "./lib/format";
 import type { PublicMatch, Tournament } from "./lib/types";
 import { MatchRow } from "./components/MatchRow";
+import { t as tr } from "./lib/strings";
 
 /** PUBLIC-001 — live → upcoming → results, grouped by tournament. */
 
@@ -52,10 +53,10 @@ export default async function HomePage() {
     <div className="space-y-10">
       <section>
         <h1 className="text-2xl font-bold text-slate-100">
-          {anyLive ? "Live now" : "Apna11 Sports"}
+          {anyLive ? tr("home.liveHeading") : tr("home.heading")}
         </h1>
         <p className="mt-1 text-sm text-slate-400">
-          Live scores, tournaments and players — free for every village.
+          {tr("home.sub")}
         </p>
       </section>
       {sections.map(({ tournament: t, sources, live, upcoming, results }) => (
@@ -72,18 +73,18 @@ export default async function HomePage() {
             {upcoming.map((m) => <MatchRow key={m.id} m={m} sources={sources} />)}
             {results.slice(0, 5).map((m) => <MatchRow key={m.id} m={m} sources={sources} />)}
             {live.length + upcoming.length + results.length === 0 && (
-              <p className="text-sm text-slate-500">Fixtures not published yet.</p>
+              <p className="text-sm text-slate-500">{tr("home.noFixtures")}</p>
             )}
           </div>
           {results.length > 5 && (
             <Link href={`/t/${t.id}`} className="text-xs text-slate-400 hover:text-slate-200">
-              All {results.length} results →
+              {tr("home.allResults")} ({results.length}) →
             </Link>
           )}
         </section>
       ))}
       {sections.length === 0 && (
-        <p className="text-sm text-slate-400">No tournaments yet — check back soon.</p>
+        <p className="text-sm text-slate-400">{tr("home.empty")}</p>
       )}
     </div>
   );

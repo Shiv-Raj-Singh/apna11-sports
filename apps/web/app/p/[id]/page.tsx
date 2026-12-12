@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { api, ApiNotFound } from "../../lib/api";
+import { t } from "../../lib/strings";
 
 /** PUBLIC-008 — player profile (public whitelist fields only). */
 
@@ -27,10 +28,10 @@ export default async function PlayerPage({ params }: { params: Promise<{ id: str
     throw e;
   }
   const fields: [string, string | null][] = [
-    ["Village", p.village],
-    ["Batting", p.battingStyle],
-    ["Bowling", p.bowlingStyle],
-    ["Category", p.category],
+    [t("player.village"), p.village],
+    [t("player.batting"), p.battingStyle],
+    [t("player.bowling"), p.bowlingStyle],
+    [t("player.category"), p.category],
   ];
   return (
     <div className="space-y-6">
@@ -56,18 +57,18 @@ export default async function PlayerPage({ params }: { params: Promise<{ id: str
       </dl>
       {career && career.matches > 0 && (
         <section>
-          <h2 className="mb-2 text-sm font-semibold uppercase tracking-wide text-slate-400">Career</h2>
+          <h2 className="mb-2 text-sm font-semibold uppercase tracking-wide text-slate-400">{t("player.career")}</h2>
           <dl className="grid grid-cols-3 gap-3 rounded-xl border border-slate-800 bg-slate-900/50 p-4 sm:grid-cols-6">
             {(
               [
-                ["Matches", career.matches],
-                ["Innings", career.innings],
-                ["Runs", career.runs],
-                ["Average", career.average],
-                ["Strike rate", career.strikeRate],
-                ["Wickets", career.wickets],
-                ["Economy", career.economy],
-                ["Catches", career.catches],
+                [t("player.matches"), career.matches],
+                [t("player.innings"), career.innings],
+                [t("player.runs"), career.runs],
+                [t("player.average"), career.average],
+                [t("player.strikeRate"), career.strikeRate],
+                [t("player.wickets"), career.wickets],
+                [t("player.economy"), career.economy],
+                [t("player.catches"), career.catches],
               ] as [string, number | null][]
             ).map(([k, v]) => (
               <div key={k}>

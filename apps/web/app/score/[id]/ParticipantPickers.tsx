@@ -1,6 +1,7 @@
 "use client";
 
 import type { Roster } from "../../lib/auth";
+import { t } from "../../lib/strings";
 
 interface Props {
   battingXI: Roster[];
@@ -83,7 +84,7 @@ function Picker({
           highlight ? "border-amber-500 bg-amber-500/10 text-amber-200" : "border-slate-700 bg-slate-900 text-slate-100"
         }`}
       >
-        <option value="">— pick —</option>
+        <option value="">{t("scorer.pick")}</option>
         {options.map((o) => (
           <option key={o.playerId} value={o.playerId}>
             {o.name}

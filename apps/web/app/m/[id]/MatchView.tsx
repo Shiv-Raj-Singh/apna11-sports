@@ -7,6 +7,7 @@ import { useLiveMatch } from "../../lib/live";
 import type { CommentaryRow, PartnershipInnings, PublicMatch } from "../../lib/types";
 import { CommentaryFeed } from "../../components/CommentaryFeed";
 import { Scorecard } from "../../components/Scorecard";
+import { t } from "../../lib/strings";
 
 /**
  * UX-002 score-first header: teams, current innings total, target/chase,
@@ -46,15 +47,15 @@ export function MatchView({
 
       {/* tabs */}
       <div className="mt-6 flex gap-1 rounded-lg bg-slate-900 p-1">
-        {(["scorecard", "commentary"] as const).map((t) => (
+        {(["scorecard", "commentary"] as const).map((tabKey) => (
           <button
-            key={t}
-            onClick={() => setTab(t)}
+            key={tabKey}
+            onClick={() => setTab(tabKey)}
             className={`flex-1 rounded-md py-2 text-sm font-medium capitalize transition ${
-              tab === t ? "bg-slate-700 text-slate-100" : "text-slate-400 hover:text-slate-200"
+              tab === tabKey ? "bg-slate-700 text-slate-100" : "text-slate-400 hover:text-slate-200"
             }`}
           >
-            {t}
+            {t(`match.${tabKey}`)}
           </button>
         ))}
       </div>
@@ -72,7 +73,7 @@ function ScoreHeader({ match, connected, live }: { match: PublicMatch; connected
   const battingName =
     batting === match.teamA.id ? teamName(match.teamA) : batting === match.teamB.id ? teamName(match.teamB) : "";
   return (
-    <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-5">
+    <div aria-live="polite" className="rounded-2xl border border-slate-800 bg-slate-900/60 p-5">
       <p className="text-xs uppercase tracking-wide text-slate-500">
         {[match.stageLabel, match.venue?.name].filter(Boolean).join(" · ")}
       </p>
@@ -87,23 +88,30 @@ function ScoreHeader({ match, connected, live }: { match: PublicMatch; connected
       )}
       {inn?.target != null && (
         <p className="mt-1 text-sm text-slate-300">
-          need {inn.target - inn.runs} more · target {inn.target}
+          {t("match.needMore", { runs: inn.target - inn.runs })} · {t("match.target", { target: inn.target })}
         </p>
       )}
       {match.result?.margin && <p className="mt-1 text-sm font-medium text-emerald-400">{match.result.margin}</p>}
-      {match.result?.playerOfMatchId && match.names?.[match.result.playerOfMatchId] && (
-        <p className="mt-1 text-xs text-slate-400">
-          Player of the Match · {match.names[match.result.playerOfMatchId]}
-        </p>
-      )}
-      {live && (
-        <p className="mt-2 inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wide">
-          <span className={`h-1.5 w-1.5 rounded-full ${connected ? "bg-emerald-400" : "animate-pulse bg-amber-400"}`} />
-          <span className={connected ? "text-emerald-400" : "text-amber-500"}>
-            {connected ? "Live" : "Updating every 15s"}
-          </span>
-        </p>
-      )}
+      <PotmLine match={match} />
+      {live && <LiveBadge connected={connected} />}
     </div>
+  );
+}
+
+function PotmLine({ match }: { match: PublicMatch }) {
+  const id = match.result?.playerOfMatchId;
+  const name = id ? match.names?.[id] : undefined;
+  if (!name) return null;
+  return <p className="mt-1 text-xs text-slate-400">{t("match.potm")} · {name}</p>;
+}
+
+function LiveBadge({ connected }: { connected: boolean }) {
+  return (
+    <p className="mt-2 inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wide">
+      <span className={`h-1.5 w-1.5 rounded-full ${connected ? "bg-emerald-400" : "animate-pulse bg-amber-400"}`} />
+      <span className={connected ? "text-emerald-400" : "text-amber-500"}>
+        {connected ? t("match.live") : t("match.fallback")}
+      </span>
+    </p>
   );
 }

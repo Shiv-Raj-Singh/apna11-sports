@@ -1,9 +1,10 @@
+import { t } from "../lib/strings";
 import type { CommentaryRow } from "../lib/types";
 
 /** PUBLIC-003 ball-by-ball feed, newest first (api already orders). */
 export function CommentaryFeed({ rows }: { rows: CommentaryRow[] }) {
   if (rows.length === 0) {
-    return <p className="text-sm text-slate-400">Commentary starts with the first ball.</p>;
+    return <p className="text-sm text-slate-400">{t("commentary.empty")}</p>;
   }
   let lastOver = -1;
   return (

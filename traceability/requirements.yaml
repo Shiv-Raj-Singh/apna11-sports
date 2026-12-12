@@ -7,9 +7,9 @@
   dependsOn: []
   links:
     files:
-      - "apps/api/tsconfig.json"
-      - "apps/web/tsconfig.json"
-      - "packages/scoring-engine/tsconfig.json"
+    - apps/api/tsconfig.json
+    - apps/web/tsconfig.json
+    - packages/scoring-engine/tsconfig.json
     endpoints: []
     entities: []
     unitTests: []
@@ -17,8 +17,8 @@
     e2eTests: []
     prs:
     - feat/epic-8-hardening
-    qaSignoff: "PR#15 Kavya sign-off b14d23f"
-    review: "PR#15 Vikram APPROVED b14d23f"
+    qaSignoff: PR#15 Kavya sign-off b14d23f
+    review: PR#15 Vikram APPROVED b14d23f
     release: null
 - id: NFR-002
   title: Mobile-first responsive
@@ -34,7 +34,8 @@
     unitTests: []
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-6-public
     qaSignoff: null
     review: null
     release: null
@@ -47,8 +48,8 @@
   dependsOn: []
   links:
     files:
-      - "apps/web/app/lib/api.ts"
-      - "apps/api/src/fixtures/fixtures.service.ts"
+    - apps/web/app/lib/api.ts
+    - apps/api/src/fixtures/fixtures.service.ts
     endpoints: []
     entities: []
     unitTests: []
@@ -56,8 +57,8 @@
     e2eTests: []
     prs:
     - feat/epic-8-hardening
-    qaSignoff: "PR#15 Kavya sign-off b14d23f"
-    review: "PR#15 Vikram APPROVED b14d23f"
+    qaSignoff: PR#15 Kavya sign-off b14d23f
+    review: PR#15 Vikram APPROVED b14d23f
     release: null
 - id: NFR-004
   title: Installable PWA
@@ -68,19 +69,20 @@
   dependsOn: []
   links:
     files:
-      - "apps/web/public/manifest.webmanifest"
-      - "apps/web/public/sw.js"
-      - "apps/web/app/components/ServiceWorkerRegister.tsx"
-      - "apps/web/app/offline/page.tsx"
+    - apps/web/public/manifest.webmanifest
+    - apps/web/public/sw.js
+    - apps/web/app/components/ServiceWorkerRegister.tsx
+    - apps/web/app/offline/page.tsx
     endpoints: []
     entities: []
-    unitTests: ["app/manifest.test.ts"]
+    unitTests:
+    - app/manifest.test.ts
     integrationTests: []
     e2eTests: []
     prs:
     - feat/epic-8-hardening
-    qaSignoff: "PR#15 Kavya sign-off b14d23f"
-    review: "PR#15 Vikram APPROVED b14d23f"
+    qaSignoff: PR#15 Kavya sign-off b14d23f
+    review: PR#15 Vikram APPROVED b14d23f
     release: null
 - id: NFR-005
   title: Availability target
@@ -90,7 +92,9 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files:
+    - specs/operations/deployment-strategy.md
+    - apps/api/src/health/health.controller.ts
     endpoints: []
     entities: []
     unitTests: []
@@ -108,7 +112,9 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files:
+    - eslint.config.mjs
+    - traceability/requirements.yaml
     endpoints: []
     entities: []
     unitTests: []
@@ -126,7 +132,9 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files:
+    - apps/api/src/test/prisma-mock.ts
+    - specs/testing/test-strategy.md
     endpoints: []
     entities: []
     unitTests: []
@@ -145,8 +153,8 @@
   dependsOn: []
   links:
     files:
-      - "apps/web/messages/en.json"
-      - "apps/web/app/lib/strings.ts"
+    - apps/web/messages/en.json
+    - apps/web/app/lib/strings.ts
     endpoints: []
     entities: []
     unitTests: []
@@ -154,8 +162,8 @@
     e2eTests: []
     prs:
     - feat/epic-8-hardening
-    qaSignoff: "PR#15 Kavya sign-off b14d23f"
-    review: "PR#15 Vikram APPROVED b14d23f"
+    qaSignoff: PR#15 Kavya sign-off b14d23f
+    review: PR#15 Vikram APPROVED b14d23f
     release: null
 - id: NFR-009
   title: Low-bandwidth tolerance
@@ -166,17 +174,18 @@
   dependsOn: []
   links:
     files:
-      - "apps/web/app/lib/live.ts"
-      - "apps/web/app/lib/pending-queue.ts"
+    - apps/web/app/lib/live.ts
+    - apps/web/app/lib/pending-queue.ts
     endpoints: []
     entities: []
-    unitTests: ["app/lib/pending-queue.test.ts"]
+    unitTests:
+    - app/lib/pending-queue.test.ts
     integrationTests: []
     e2eTests: []
     prs:
     - feat/epic-8-hardening
-    qaSignoff: "PR#15 Kavya sign-off b14d23f"
-    review: "PR#15 Vikram APPROVED b14d23f"
+    qaSignoff: PR#15 Kavya sign-off b14d23f
+    review: PR#15 Vikram APPROVED b14d23f
     release: null
 - id: NFR-010
   title: Data durability
@@ -187,9 +196,9 @@
   dependsOn: []
   links:
     files:
-      - "specs/operations/disaster-recovery.md"
-      - "knowledge-base/process/troubleshooting.md"
-      - "apps/api/src/scripts/reconcile.ts"
+    - specs/operations/disaster-recovery.md
+    - knowledge-base/process/troubleshooting.md
+    - apps/api/src/scripts/reconcile.ts
     endpoints: []
     entities: []
     unitTests: []
@@ -197,8 +206,8 @@
     e2eTests: []
     prs:
     - feat/epic-8-hardening
-    qaSignoff: "PR#15 Kavya sign-off b14d23f"
-    review: "PR#15 Vikram APPROVED b14d23f"
+    qaSignoff: PR#15 Kavya sign-off b14d23f
+    review: PR#15 Vikram APPROVED b14d23f
     release: null
 - id: NFR-011
   title: Scalability path
@@ -208,7 +217,9 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files:
+    - specs/operations/deployment-strategy.md
+    - apps/api/src/scripts/reconcile.ts
     endpoints: []
     entities: []
     unitTests: []
@@ -226,7 +237,8 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files:
+    - specs/operations/deployment-strategy.md
     endpoints: []
     entities: []
     unitTests: []
@@ -244,7 +256,8 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: ["apps/api/src/common/request-context.ts"]
+    files:
+    - apps/api/src/common/request-context.ts
     endpoints: []
     entities: []
     unitTests: []
@@ -252,8 +265,8 @@
     e2eTests: []
     prs:
     - feat/epic-8-hardening
-    qaSignoff: "PR#15 Kavya sign-off b14d23f"
-    review: "PR#15 Vikram APPROVED b14d23f"
+    qaSignoff: PR#15 Kavya sign-off b14d23f
+    review: PR#15 Vikram APPROVED b14d23f
     release: null
 - id: LOG-002
   title: Correlation
@@ -264,9 +277,9 @@
   dependsOn: []
   links:
     files:
-      - "apps/api/src/common/request-context.ts"
-      - "apps/api/src/common/domain-error.filter.ts"
-      - "apps/api/src/main.ts"
+    - apps/api/src/common/request-context.ts
+    - apps/api/src/common/domain-error.filter.ts
+    - apps/api/src/main.ts
     endpoints: []
     entities: []
     unitTests: []
@@ -274,8 +287,8 @@
     e2eTests: []
     prs:
     - feat/epic-8-hardening
-    qaSignoff: "PR#15 Kavya sign-off b14d23f"
-    review: "PR#15 Vikram APPROVED b14d23f"
+    qaSignoff: PR#15 Kavya sign-off b14d23f
+    review: PR#15 Vikram APPROVED b14d23f
     release: null
 - id: LOG-003
   title: Business event logging
@@ -286,9 +299,9 @@
   dependsOn: []
   links:
     files:
-      - "apps/api/src/auth/otp.service.ts"
-      - "apps/api/src/stats/stats.service.ts"
-      - "apps/api/src/matches/match-lifecycle.service.ts"
+    - apps/api/src/auth/otp.service.ts
+    - apps/api/src/stats/stats.service.ts
+    - apps/api/src/matches/match-lifecycle.service.ts
     endpoints: []
     entities: []
     unitTests: []
@@ -296,8 +309,8 @@
     e2eTests: []
     prs:
     - feat/epic-8-hardening
-    qaSignoff: "PR#15 Kavya sign-off b14d23f"
-    review: "PR#15 Vikram APPROVED b14d23f"
+    qaSignoff: PR#15 Kavya sign-off b14d23f
+    review: PR#15 Vikram APPROVED b14d23f
     release: null
 - id: LOG-004
   title: Failure & anomaly logging
@@ -308,9 +321,9 @@
   dependsOn: []
   links:
     files:
-      - "apps/api/src/stats/stats.service.ts"
-      - "apps/api/src/matches/match-lifecycle.service.ts"
-      - "apps/api/src/scripts/reconcile.ts"
+    - apps/api/src/stats/stats.service.ts
+    - apps/api/src/matches/match-lifecycle.service.ts
+    - apps/api/src/scripts/reconcile.ts
     endpoints: []
     entities: []
     unitTests: []
@@ -318,8 +331,8 @@
     e2eTests: []
     prs:
     - feat/epic-8-hardening
-    qaSignoff: "PR#15 Kavya sign-off b14d23f"
-    review: "PR#15 Vikram APPROVED b14d23f"
+    qaSignoff: PR#15 Kavya sign-off b14d23f
+    review: PR#15 Vikram APPROVED b14d23f
     release: null
 - id: LOG-005
   title: Never-logged data
@@ -330,8 +343,8 @@
   dependsOn: []
   links:
     files:
-      - "apps/api/src/auth/otp.service.ts"
-      - "apps/api/src/common/request-context.ts"
+    - apps/api/src/auth/otp.service.ts
+    - apps/api/src/common/request-context.ts
     endpoints: []
     entities: []
     unitTests: []
@@ -339,8 +352,8 @@
     e2eTests: []
     prs:
     - feat/epic-8-hardening
-    qaSignoff: "PR#15 Kavya sign-off b14d23f"
-    review: "PR#15 Vikram APPROVED b14d23f"
+    qaSignoff: PR#15 Kavya sign-off b14d23f
+    review: PR#15 Vikram APPROVED b14d23f
     release: null
 - id: LOG-006
   title: Audit separation
@@ -350,7 +363,8 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: ["apps/api/src/audit/audit.service.ts"]
+    files:
+    - apps/api/src/audit/audit.service.ts
     endpoints: []
     entities: []
     unitTests: []
@@ -358,8 +372,8 @@
     e2eTests: []
     prs:
     - feat/epic-8-hardening
-    qaSignoff: "PR#15 Kavya sign-off b14d23f"
-    review: "PR#15 Vikram APPROVED b14d23f"
+    qaSignoff: PR#15 Kavya sign-off b14d23f
+    review: PR#15 Vikram APPROVED b14d23f
     release: null
 - id: RES-001
   title: Self-recovering services
@@ -370,17 +384,18 @@
   dependsOn: []
   links:
     files:
-      - "apps/web/app/lib/pending-queue.ts"
-      - "apps/api/src/matches/scoring.service.ts"
+    - apps/web/app/lib/pending-queue.ts
+    - apps/api/src/matches/scoring.service.ts
     endpoints: []
     entities: []
-    unitTests: ["app/lib/pending-queue.test.ts"]
+    unitTests:
+    - app/lib/pending-queue.test.ts
     integrationTests: []
     e2eTests: []
     prs:
     - feat/epic-8-hardening
-    qaSignoff: "PR#15 Kavya sign-off b14d23f"
-    review: "PR#15 Vikram APPROVED b14d23f"
+    qaSignoff: PR#15 Kavya sign-off b14d23f
+    review: PR#15 Vikram APPROVED b14d23f
     release: null
 - id: RES-002
   title: Bounded automatic retries
@@ -391,17 +406,18 @@
   dependsOn: []
   links:
     files:
-      - "apps/web/app/lib/pending-queue.ts"
-      - "apps/web/app/lib/auth.ts"
+    - apps/web/app/lib/pending-queue.ts
+    - apps/web/app/lib/auth.ts
     endpoints: []
     entities: []
-    unitTests: ["app/lib/pending-queue.test.ts"]
+    unitTests:
+    - app/lib/pending-queue.test.ts
     integrationTests: []
     e2eTests: []
     prs:
     - feat/epic-8-hardening
-    qaSignoff: "PR#15 Kavya sign-off b14d23f"
-    review: "PR#15 Vikram APPROVED b14d23f"
+    qaSignoff: PR#15 Kavya sign-off b14d23f
+    review: PR#15 Vikram APPROVED b14d23f
     release: null
 - id: RES-003
   title: Graceful degradation
@@ -412,9 +428,9 @@
   dependsOn: []
   links:
     files:
-      - "apps/web/app/lib/live.ts"
-      - "apps/api/src/matches/match-lifecycle.service.ts"
-      - "apps/web/app/offline/page.tsx"
+    - apps/web/app/lib/live.ts
+    - apps/api/src/matches/match-lifecycle.service.ts
+    - apps/web/app/offline/page.tsx
     endpoints: []
     entities: []
     unitTests: []
@@ -422,8 +438,8 @@
     e2eTests: []
     prs:
     - feat/epic-8-hardening
-    qaSignoff: "PR#15 Kavya sign-off b14d23f"
-    review: "PR#15 Vikram APPROVED b14d23f"
+    qaSignoff: PR#15 Kavya sign-off b14d23f
+    review: PR#15 Vikram APPROVED b14d23f
     release: null
 - id: RES-004
   title: Self-healing derived data
@@ -434,9 +450,9 @@
   dependsOn: []
   links:
     files:
-      - "apps/api/src/scripts/reconcile.ts"
-      - "apps/api/src/stats/stats.service.ts"
-      - "apps/api/prisma/migrations/000000000007_epic8_resilience/migration.sql"
+    - apps/api/src/scripts/reconcile.ts
+    - apps/api/src/stats/stats.service.ts
+    - apps/api/prisma/migrations/000000000007_epic8_resilience/migration.sql
     endpoints: []
     entities: []
     unitTests: []
@@ -444,8 +460,8 @@
     e2eTests: []
     prs:
     - feat/epic-8-hardening
-    qaSignoff: "PR#15 Kavya sign-off b14d23f"
-    review: "PR#15 Vikram APPROVED b14d23f"
+    qaSignoff: PR#15 Kavya sign-off b14d23f
+    review: PR#15 Vikram APPROVED b14d23f
     release: null
 - id: RES-005
   title: Health surfaces
@@ -455,18 +471,20 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: ["apps/api/src/health/health.controller.ts"]
+    files:
+    - apps/api/src/health/health.controller.ts
     endpoints:
-      - "GET /api/v1/health"
-      - "GET /api/v1/ready"
+    - GET /api/v1/health
+    - GET /api/v1/ready
     entities: []
-    unitTests: ["src/health/health.controller.test.ts"]
+    unitTests:
+    - src/health/health.controller.test.ts
     integrationTests: []
     e2eTests: []
     prs:
     - feat/epic-8-hardening
-    qaSignoff: "PR#15 Kavya sign-off b14d23f"
-    review: "PR#15 Vikram APPROVED b14d23f"
+    qaSignoff: PR#15 Kavya sign-off b14d23f
+    review: PR#15 Vikram APPROVED b14d23f
     release: null
 - id: RES-006
   title: Stuck-state detection & repair
@@ -476,7 +494,8 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: ["apps/api/src/scripts/reconcile.ts"]
+    files:
+    - apps/api/src/scripts/reconcile.ts
     endpoints: []
     entities: []
     unitTests: []
@@ -484,8 +503,8 @@
     e2eTests: []
     prs:
     - feat/epic-8-hardening
-    qaSignoff: "PR#15 Kavya sign-off b14d23f"
-    review: "PR#15 Vikram APPROVED b14d23f"
+    qaSignoff: PR#15 Kavya sign-off b14d23f
+    review: PR#15 Vikram APPROVED b14d23f
     release: null
 - id: RES-007
   title: Client-side self-healing
@@ -496,18 +515,19 @@
   dependsOn: []
   links:
     files:
-      - "apps/web/app/lib/pending-queue.ts"
-      - "apps/web/app/score/[id]/ScorerConsole.tsx"
-      - "apps/web/app/lib/auth.ts"
+    - apps/web/app/lib/pending-queue.ts
+    - apps/web/app/score/[id]/ScorerConsole.tsx
+    - apps/web/app/lib/auth.ts
     endpoints: []
     entities: []
-    unitTests: ["app/lib/pending-queue.test.ts"]
+    unitTests:
+    - app/lib/pending-queue.test.ts
     integrationTests: []
     e2eTests: []
     prs:
     - feat/epic-8-hardening
-    qaSignoff: "PR#15 Kavya sign-off b14d23f"
-    review: "PR#15 Vikram APPROVED b14d23f"
+    qaSignoff: PR#15 Kavya sign-off b14d23f
+    review: PR#15 Vikram APPROVED b14d23f
     release: null
 - id: RES-008
   title: Self-healing events are observable
@@ -518,9 +538,9 @@
   dependsOn: []
   links:
     files:
-      - "apps/api/src/scripts/reconcile.ts"
-      - "apps/api/src/matches/match-lifecycle.service.ts"
-      - "apps/api/src/stats/stats.service.ts"
+    - apps/api/src/scripts/reconcile.ts
+    - apps/api/src/matches/match-lifecycle.service.ts
+    - apps/api/src/stats/stats.service.ts
     endpoints: []
     entities: []
     unitTests: []
@@ -528,8 +548,8 @@
     e2eTests: []
     prs:
     - feat/epic-8-hardening
-    qaSignoff: "PR#15 Kavya sign-off b14d23f"
-    review: "PR#15 Vikram APPROVED b14d23f"
+    qaSignoff: PR#15 Kavya sign-off b14d23f
+    review: PR#15 Vikram APPROVED b14d23f
     release: null
 - id: SEC-001
   title: Server-side authorization everywhere
@@ -540,17 +560,18 @@
   dependsOn: []
   links:
     files:
-      - "apps/api/src/common/public-guard.ts"
-      - "apps/api/src/tournaments/tournaments.service.ts"
+    - apps/api/src/common/public-guard.ts
+    - apps/api/src/tournaments/tournaments.service.ts
     endpoints: []
     entities: []
-    unitTests: ["src/common/hardening.spec.ts"]
+    unitTests:
+    - src/common/hardening.spec.ts
     integrationTests: []
     e2eTests: []
     prs:
     - feat/epic-8-hardening
-    qaSignoff: "PR#15 Kavya sign-off b14d23f"
-    review: "PR#15 Vikram APPROVED b14d23f"
+    qaSignoff: PR#15 Kavya sign-off b14d23f
+    review: PR#15 Vikram APPROVED b14d23f
     release: null
 - id: SEC-002
   title: Public serializers are whitelists
@@ -561,17 +582,18 @@
   dependsOn: []
   links:
     files:
-      - "apps/api/src/fixtures/fixtures.service.ts"
-      - "apps/api/src/matches/match-lifecycle.service.ts"
+    - apps/api/src/fixtures/fixtures.service.ts
+    - apps/api/src/matches/match-lifecycle.service.ts
     endpoints: []
     entities: []
-    unitTests: ["src/common/hardening.spec.ts"]
+    unitTests:
+    - src/common/hardening.spec.ts
     integrationTests: []
     e2eTests: []
     prs:
     - feat/epic-8-hardening
-    qaSignoff: "PR#15 Kavya sign-off b14d23f"
-    review: "PR#15 Vikram APPROVED b14d23f"
+    qaSignoff: PR#15 Kavya sign-off b14d23f
+    review: PR#15 Vikram APPROVED b14d23f
     release: null
 - id: SEC-003
   title: OTP protections
@@ -582,18 +604,19 @@
   dependsOn: []
   links:
     files:
-      - "apps/api/src/auth/otp.service.ts"
-      - "apps/api/src/main.ts"
-      - "apps/api/src/common/rate-limit.ts"
+    - apps/api/src/auth/otp.service.ts
+    - apps/api/src/main.ts
+    - apps/api/src/common/rate-limit.ts
     endpoints: []
     entities: []
-    unitTests: ["src/common/hardening.spec.ts"]
+    unitTests:
+    - src/common/hardening.spec.ts
     integrationTests: []
     e2eTests: []
     prs:
     - feat/epic-8-hardening
-    qaSignoff: "PR#15 Kavya sign-off b14d23f"
-    review: "PR#15 Vikram APPROVED b14d23f"
+    qaSignoff: PR#15 Kavya sign-off b14d23f
+    review: PR#15 Vikram APPROVED b14d23f
     release: null
 - id: SEC-004
   title: General rate limiting
@@ -604,17 +627,18 @@
   dependsOn: []
   links:
     files:
-      - "apps/api/src/common/rate-limit.ts"
-      - "apps/api/src/main.ts"
+    - apps/api/src/common/rate-limit.ts
+    - apps/api/src/main.ts
     endpoints: []
     entities: []
-    unitTests: ["src/common/hardening.spec.ts"]
+    unitTests:
+    - src/common/hardening.spec.ts
     integrationTests: []
     e2eTests: []
     prs:
     - feat/epic-8-hardening
-    qaSignoff: "PR#15 Kavya sign-off b14d23f"
-    review: "PR#15 Vikram APPROVED b14d23f"
+    qaSignoff: PR#15 Kavya sign-off b14d23f
+    review: PR#15 Vikram APPROVED b14d23f
     release: null
 - id: SEC-005
   title: Credential & secret hygiene
@@ -625,8 +649,8 @@
   dependsOn: []
   links:
     files:
-      - ".github/workflows/ci.yml"
-      - "apps/api/src/main.ts"
+    - .github/workflows/ci.yml
+    - apps/api/src/main.ts
     endpoints: []
     entities: []
     unitTests: []
@@ -634,8 +658,8 @@
     e2eTests: []
     prs:
     - feat/epic-8-hardening
-    qaSignoff: "PR#15 Kavya sign-off b14d23f"
-    review: "PR#15 Vikram APPROVED b14d23f"
+    qaSignoff: PR#15 Kavya sign-off b14d23f
+    review: PR#15 Vikram APPROVED b14d23f
     release: null
 - id: SEC-006
   title: Audit integrity
@@ -645,7 +669,9 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files:
+    - apps/api/src/audit/audit.service.ts
+    - apps/api/src/scripts/reconcile.ts
     endpoints: []
     entities: []
     unitTests: []
@@ -663,7 +689,8 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: ["apps/api/src/auth/auth.controller.ts"]
+    files:
+    - apps/api/src/auth/auth.controller.ts
     endpoints: []
     entities: []
     unitTests: []
@@ -671,8 +698,8 @@
     e2eTests: []
     prs:
     - feat/epic-8-hardening
-    qaSignoff: "PR#15 Kavya sign-off b14d23f"
-    review: "PR#15 Vikram APPROVED b14d23f"
+    qaSignoff: PR#15 Kavya sign-off b14d23f
+    review: PR#15 Vikram APPROVED b14d23f
     release: null
 - id: SEC-008
   title: Upload safety
@@ -690,7 +717,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
-    review: null
+    review: Not applicable — product has no upload endpoint; no surface to harden
     release: null
 - id: SEC-009
   title: Data minimization
@@ -700,7 +727,10 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files:
+    - apps/api/src/fixtures/fixtures.service.ts
+    - apps/api/src/matches/match-lifecycle.service.ts
+    - apps/api/src/common/hardening.spec.ts
     endpoints: []
     entities: []
     unitTests: []
@@ -719,8 +749,8 @@
   dependsOn: []
   links:
     files:
-      - "apps/api/src/main.ts"
-      - "apps/api/src/matches/dto.ts"
+    - apps/api/src/main.ts
+    - apps/api/src/matches/dto.ts
     endpoints: []
     entities: []
     unitTests: []
@@ -728,8 +758,8 @@
     e2eTests: []
     prs:
     - feat/epic-8-hardening
-    qaSignoff: "PR#15 Kavya sign-off b14d23f"
-    review: "PR#15 Vikram APPROVED b14d23f"
+    qaSignoff: PR#15 Kavya sign-off b14d23f
+    review: PR#15 Vikram APPROVED b14d23f
     release: null
 - id: UX-001
   title: Scoring screen (highest-stakes UI)
@@ -744,13 +774,14 @@
     - apps/web/app/score/[id]/ScorerConsole.tsx
     - apps/web/app/score/[id]/ParticipantPickers.tsx
     endpoints:
-    - "POST /matches/{id}/deliveries"
-    - "POST /matches/{id}/undo"
+    - POST /matches/{id}/deliveries
+    - POST /matches/{id}/undo
     entities: []
     unitTests: []
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/scorer-console
     qaSignoff: null
     review: null
     release: null
@@ -768,7 +799,8 @@
     unitTests: []
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-6-public
     qaSignoff: null
     review: null
     release: null
@@ -786,7 +818,8 @@
     unitTests: []
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-6-public
     qaSignoff: null
     review: null
     release: null
@@ -804,7 +837,8 @@
     unitTests: []
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-6-public
     qaSignoff: null
     review: null
     release: null
@@ -822,7 +856,8 @@
     unitTests: []
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/scorer-console
     qaSignoff: null
     review: null
     release: null
@@ -835,10 +870,10 @@
   dependsOn: []
   links:
     files:
-      - "apps/web/app/score/[id]/DeliveryPad.tsx"
-      - "apps/web/app/m/[id]/MatchView.tsx"
-      - "apps/web/app/error.tsx"
-      - "apps/web/app/loading.tsx"
+    - apps/web/app/score/[id]/DeliveryPad.tsx
+    - apps/web/app/m/[id]/MatchView.tsx
+    - apps/web/app/error.tsx
+    - apps/web/app/loading.tsx
     endpoints: []
     entities: []
     unitTests: []
@@ -846,8 +881,8 @@
     e2eTests: []
     prs:
     - feat/epic-8-hardening
-    qaSignoff: "PR#15 Kavya sign-off b14d23f"
-    review: "PR#15 Vikram APPROVED b14d23f"
+    qaSignoff: PR#15 Kavya sign-off b14d23f
+    review: PR#15 Vikram APPROVED b14d23f
     release: null
 - id: UX-007
   title: Loading & empty states
@@ -858,10 +893,10 @@
   dependsOn: []
   links:
     files:
-      - "apps/web/app/loading.tsx"
-      - "apps/web/app/error.tsx"
-      - "apps/web/app/offline/page.tsx"
-      - "apps/web/app/components/CommentaryFeed.tsx"
+    - apps/web/app/loading.tsx
+    - apps/web/app/error.tsx
+    - apps/web/app/offline/page.tsx
+    - apps/web/app/components/CommentaryFeed.tsx
     endpoints: []
     entities: []
     unitTests: []
@@ -869,8 +904,8 @@
     e2eTests: []
     prs:
     - feat/epic-8-hardening
-    qaSignoff: "PR#15 Kavya sign-off b14d23f"
-    review: "PR#15 Vikram APPROVED b14d23f"
+    qaSignoff: PR#15 Kavya sign-off b14d23f
+    review: PR#15 Vikram APPROVED b14d23f
     release: null
 - id: UX-008
   title: Language & readability
@@ -881,8 +916,8 @@
   dependsOn: []
   links:
     files:
-      - "apps/web/messages/en.json"
-      - "apps/web/app/lib/strings.ts"
+    - apps/web/messages/en.json
+    - apps/web/app/lib/strings.ts
     endpoints: []
     entities: []
     unitTests: []
@@ -890,8 +925,8 @@
     e2eTests: []
     prs:
     - feat/epic-8-hardening
-    qaSignoff: "PR#15 Kavya sign-off b14d23f"
-    review: "PR#15 Vikram APPROVED b14d23f"
+    qaSignoff: PR#15 Kavya sign-off b14d23f
+    review: PR#15 Vikram APPROVED b14d23f
     release: null
 - id: AUCTION-001
   title: Player pool
@@ -1023,7 +1058,9 @@
     - apps/api/src/auth/otp.service.spec.ts
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-1-auth
+    - feat/scorer-console
     qaSignoff: null
     review: null
     release: null
@@ -1047,7 +1084,9 @@
     - apps/api/src/auth/session.service.spec.ts
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-1-auth
+    - feat/scorer-console
     qaSignoff: null
     review: null
     release: null
@@ -1072,7 +1111,9 @@
     - apps/api/src/auth/session.service.spec.ts
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-1-auth
+    - feat/scorer-console
     qaSignoff: null
     review: null
     release: null
@@ -1090,7 +1131,9 @@
     unitTests: []
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-1-auth
+    - feat/scorer-console
     qaSignoff: null
     review: null
     release: null
@@ -1112,7 +1155,9 @@
     unitTests: []
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-1-auth
+    - feat/scorer-console
     qaSignoff: null
     review: null
     release: null
@@ -1133,7 +1178,9 @@
     - apps/api/src/auth/otp.service.spec.ts
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-1-auth
+    - feat/scorer-console
     qaSignoff: null
     review: null
     release: null
@@ -1154,7 +1201,9 @@
     unitTests: []
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-1-auth
+    - feat/scorer-console
     qaSignoff: null
     review: null
     release: null
@@ -1176,7 +1225,9 @@
     - apps/api/src/auth/permissions.spec.ts
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-1-auth
+    - feat/scorer-console
     qaSignoff: null
     review: null
     release: null
@@ -1198,7 +1249,9 @@
     unitTests: []
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-1-auth
+    - feat/scorer-console
     qaSignoff: null
     review: null
     release: null
@@ -1216,7 +1269,9 @@
     unitTests: []
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-1-auth
+    - feat/scorer-console
     qaSignoff: null
     review: null
     release: null
@@ -1234,7 +1289,9 @@
     unitTests: []
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-1-auth
+    - feat/scorer-console
     qaSignoff: null
     review: null
     release: null
@@ -1252,7 +1309,9 @@
     unitTests: []
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-1-auth
+    - feat/scorer-console
     qaSignoff: null
     review: null
     release: null
@@ -1275,7 +1334,9 @@
     - apps/api/src/auth/permissions.spec.ts
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-1-auth
+    - feat/scorer-console
     qaSignoff: null
     review: null
     release: null
@@ -1300,7 +1361,9 @@
     - apps/api/src/matches/scorer-assignment.service.spec.ts
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-1-auth
+    - feat/scorer-console
     qaSignoff: null
     review: null
     release: null
@@ -1320,7 +1383,9 @@
     unitTests: []
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-1-auth
+    - feat/scorer-console
     qaSignoff: null
     review: null
     release: null
@@ -1338,7 +1403,9 @@
     unitTests: []
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-1-auth
+    - feat/scorer-console
     qaSignoff: null
     review: null
     release: null
@@ -1361,7 +1428,9 @@
     unitTests: []
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-1-auth
+    - feat/scorer-console
     qaSignoff: null
     review: null
     release: null
@@ -1379,7 +1448,8 @@
     unitTests: []
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-2-scoring-engine
     qaSignoff: null
     review: null
     release: null
@@ -1543,7 +1613,8 @@
     unitTests: []
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-2-scoring-engine
     qaSignoff: null
     review: null
     release: null
@@ -1561,7 +1632,8 @@
     unitTests: []
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-2-scoring-engine
     qaSignoff: null
     review: null
     release: null
@@ -1579,7 +1651,8 @@
     unitTests: []
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-2-scoring-engine
     qaSignoff: null
     review: null
     release: null
@@ -1654,7 +1727,8 @@
     unitTests: []
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-3-structure
     qaSignoff: null
     review: null
     release: null
@@ -1672,7 +1746,8 @@
     unitTests: []
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-3-structure
     qaSignoff: null
     review: null
     release: null
@@ -1690,7 +1765,8 @@
     unitTests: []
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-3-structure
     qaSignoff: null
     review: null
     release: null
@@ -1708,7 +1784,8 @@
     unitTests: []
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-3-structure
     qaSignoff: null
     review: null
     release: null
@@ -1726,7 +1803,8 @@
     unitTests: []
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-3-structure
     qaSignoff: null
     review: null
     release: null
@@ -1744,7 +1822,8 @@
     unitTests: []
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-3-structure
     qaSignoff: null
     review: null
     release: null
@@ -1766,7 +1845,8 @@
     - apps/api/src/fixtures/generator.spec.ts
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-4-fixtures
     qaSignoff: null
     review: null
     release: null
@@ -1792,7 +1872,8 @@
     - apps/api/src/fixtures/fixtures.service.spec.ts
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-4-fixtures
     qaSignoff: null
     review: null
     release: null
@@ -1817,7 +1898,8 @@
     - apps/api/src/fixtures/fixtures.service.spec.ts
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-4-fixtures
     qaSignoff: null
     review: null
     release: null
@@ -1841,7 +1923,8 @@
     - apps/api/src/fixtures/generator.spec.ts
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-4-fixtures
     qaSignoff: null
     review: null
     release: null
@@ -1865,7 +1948,8 @@
     - apps/api/src/fixtures/fixtures.service.spec.ts
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-4-fixtures
     qaSignoff: null
     review: null
     release: null
@@ -1888,7 +1972,8 @@
     - apps/api/src/fixtures/generator.spec.ts
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-4-fixtures
     qaSignoff: null
     review: null
     release: null
@@ -1913,7 +1998,8 @@
     - apps/api/src/matches/match-lifecycle.service.spec.ts
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-4-fixtures
     qaSignoff: null
     review: null
     release: null
@@ -1929,7 +2015,7 @@
     - apps/api/src/matches/scoring.service.ts
     - apps/api/src/matches/scoring.controller.ts
     endpoints:
-    - "POST /matches/:id/deliveries"
+    - POST /matches/:id/deliveries
     entities:
     - Delivery.seq
     - Delivery.recordedBy
@@ -1956,7 +2042,7 @@
     files:
     - apps/api/src/matches/scoring.service.ts
     endpoints:
-    - "POST /matches/:id/deliveries"
+    - POST /matches/:id/deliveries
     entities:
     - Delivery.idempotencyKey
     unitTests:
@@ -2001,8 +2087,8 @@
     files:
     - apps/api/src/matches/scoring.service.ts
     endpoints:
-    - "POST /matches/:id/deliveries"
-    - "POST /matches/:id/undo"
+    - POST /matches/:id/deliveries
+    - POST /matches/:id/undo
     entities:
     - Match.version
     - Match.activeScorerId
@@ -2026,7 +2112,7 @@
     files:
     - apps/api/src/matches/scoring.service.ts
     endpoints:
-    - "GET /matches/:id/state"
+    - GET /matches/:id/state
     entities: []
     unitTests:
     - apps/api/src/matches/scoring.service.spec.ts
@@ -2048,8 +2134,8 @@
     files:
     - apps/api/src/matches/scoring.service.ts
     endpoints:
-    - "GET /matches/{id}/state"
-    - "GET /matches/{id}"
+    - GET /matches/{id}/state
+    - GET /matches/{id}
     entities:
     - MatchEvent (innings_break)
     unitTests:
@@ -2072,8 +2158,8 @@
     files:
     - apps/api/src/matches/scoring.service.ts
     endpoints:
-    - "GET /matches/{id}/state"
-    - "GET /matches/{id}"
+    - GET /matches/{id}/state
+    - GET /matches/{id}
     entities: []
     unitTests:
     - apps/api/src/matches/scoring.service.spec.ts
@@ -2096,8 +2182,8 @@
     - apps/api/src/matches/commentary.ts
     - apps/api/src/matches/scoring.service.ts
     endpoints:
-    - "GET /matches/{id}/state"
-    - "GET /matches/{id}"
+    - GET /matches/{id}/state
+    - GET /matches/{id}
     entities:
     - Delivery.note
     unitTests:
@@ -2120,7 +2206,7 @@
     files:
     - apps/api/src/matches/scoring.service.ts
     endpoints:
-    - "POST /matches/:id/undo"
+    - POST /matches/:id/undo
     entities:
     - Delivery.undoneBy
     - MatchEvent (reversal)
@@ -2144,8 +2230,8 @@
     files:
     - apps/api/src/matches/scoring.service.ts
     endpoints:
-    - "POST /matches/:id/undo"
-    - "POST /matches/:id/deliveries"
+    - POST /matches/:id/undo
+    - POST /matches/:id/deliveries
     entities: []
     unitTests:
     - apps/api/src/matches/scoring.service.spec.ts
@@ -2167,7 +2253,7 @@
     files:
     - apps/api/src/matches/scoring.service.ts
     endpoints:
-    - "GET /matches/:id/history"
+    - GET /matches/:id/history
     entities:
     - MatchEvent (scorer_change)
     unitTests:
@@ -2191,8 +2277,8 @@
     - apps/api/src/matches/scoring.service.ts
     - apps/api/src/realtime/scorer.gateway.ts
     endpoints:
-    - "GET /matches/:id/state"
-    - "ws /scorer subscribe"
+    - GET /matches/:id/state
+    - ws /scorer subscribe
     entities: []
     unitTests:
     - apps/api/src/matches/scoring.service.spec.ts
@@ -2214,8 +2300,8 @@
     files:
     - apps/api/src/matches/scoring.service.ts
     endpoints:
-    - "POST /matches/:id/deliveries"
-    - "GET /matches/:id/state"
+    - POST /matches/:id/deliveries
+    - GET /matches/:id/state
     entities: []
     unitTests:
     - apps/api/src/matches/scoring.service.spec.ts
@@ -2246,7 +2332,9 @@
     - apps/api/src/matches/match-lifecycle.service.spec.ts
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-4-fixtures
+    - feat/scorer-console
     qaSignoff: null
     review: null
     release: null
@@ -2269,7 +2357,9 @@
     - apps/api/src/matches/match-lifecycle.service.spec.ts
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-4-fixtures
+    - feat/scorer-console
     qaSignoff: null
     review: null
     release: null
@@ -2294,7 +2384,9 @@
     - apps/api/src/matches/match-lifecycle.service.spec.ts
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-4-fixtures
+    - feat/scorer-console
     qaSignoff: null
     review: null
     release: null
@@ -2317,7 +2409,9 @@
     - apps/api/src/matches/match-lifecycle.service.spec.ts
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-4-fixtures
+    - feat/scorer-console
     qaSignoff: null
     review: null
     release: null
@@ -2385,7 +2479,9 @@
     - apps/api/src/matches/match-lifecycle.service.spec.ts
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-4-fixtures
+    - feat/scorer-console
     qaSignoff: null
     review: null
     release: null
@@ -2400,7 +2496,7 @@
     files:
     - apps/api/src/matches/match-lifecycle.service.ts
     endpoints:
-    - "GET /matches/:id"
+    - GET /matches/:id
     entities:
     - Match.version
     unitTests: []
@@ -2422,25 +2518,13 @@
     files:
     - apps/api/src/players/players.service.ts
     - apps/api/src/players/players.controller.ts
-    endpoints:
-    - PATCH /api/v1/players/me/profile
-    - GET /api/v1/players/:id
-    entities:
-    - PlayerProfile
-    unitTests:
-    - apps/api/src/players/players.service.spec.ts
-    integrationTests: []
-    e2eTests: []
-    prs: []
-    qaSignoff: null
-    review: null
-    release: null
     endpoints: []
     entities: []
     unitTests: []
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-3-structure
     qaSignoff: null
     review: null
     release: null
@@ -2458,7 +2542,8 @@
     unitTests: []
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-3-structure
     qaSignoff: null
     review: null
     release: null
@@ -2473,25 +2558,13 @@
     files:
     - apps/api/src/players/players.service.ts
     - apps/api/src/players/players.controller.ts
-    endpoints:
-    - POST /api/v1/players/me/registrations
-    - POST /api/v1/players/me/registrations/:id/withdraw
-    entities:
-    - TournamentRegistration
-    unitTests:
-    - apps/api/src/players/players.service.spec.ts
-    integrationTests: []
-    e2eTests: []
-    prs: []
-    qaSignoff: null
-    review: null
-    release: null
     endpoints: []
     entities: []
     unitTests: []
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-3-structure
     qaSignoff: null
     review: null
     release: null
@@ -2506,27 +2579,13 @@
     files:
     - apps/api/src/players/players.service.ts
     - apps/api/src/players/players.controller.ts
-    endpoints:
-    - GET /api/v1/tournaments/:tournamentId/registrations
-    - POST /api/v1/tournaments/:tournamentId/registrations/:id/approve
-    - POST /api/v1/tournaments/:tournamentId/registrations/:id/reject
-    entities:
-    - TournamentRegistration
-    - AuditEvent
-    unitTests:
-    - apps/api/src/players/players.service.spec.ts
-    integrationTests: []
-    e2eTests: []
-    prs: []
-    qaSignoff: null
-    review: null
-    release: null
     endpoints: []
     entities: []
     unitTests: []
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-3-structure
     qaSignoff: null
     review: null
     release: null
@@ -2541,24 +2600,13 @@
     files:
     - apps/api/src/players/players.service.ts
     - apps/api/src/players/players.controller.ts
-    endpoints:
-    - PATCH /api/v1/players/me/registrations/:id/availability
-    entities:
-    - TournamentRegistration
-    unitTests:
-    - apps/api/src/players/players.service.spec.ts
-    integrationTests: []
-    e2eTests: []
-    prs: []
-    qaSignoff: null
-    review: null
-    release: null
     endpoints: []
     entities: []
     unitTests: []
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-3-structure
     qaSignoff: null
     review: null
     release: null
@@ -2573,25 +2621,13 @@
     files:
     - apps/api/src/players/players.service.ts
     - apps/api/src/players/players.controller.ts
-    endpoints:
-    - GET /api/v1/players/me/history
-    entities:
-    - TournamentRegistration
-    - SquadMember
-    unitTests:
-    - apps/api/src/players/players.service.spec.ts
-    integrationTests: []
-    e2eTests: []
-    prs: []
-    qaSignoff: null
-    review: null
-    release: null
     endpoints: []
     entities: []
     unitTests: []
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-3-structure
     qaSignoff: null
     review: null
     release: null
@@ -2609,7 +2645,9 @@
     unitTests: []
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-3-structure
+    - feat/epic-7-stats
     qaSignoff: null
     review: null
     release: null
@@ -2627,7 +2665,8 @@
     unitTests: []
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-3-structure
     qaSignoff: null
     review: null
     release: null
@@ -2641,24 +2680,13 @@
   links:
     files:
     - apps/api/src/players/players.service.ts
-    endpoints:
-    - GET /api/v1/players/:id
-    entities:
-    - PlayerProfile
-    unitTests:
-    - apps/api/src/players/players.service.spec.ts
-    integrationTests: []
-    e2eTests: []
-    prs: []
-    qaSignoff: null
-    review: null
-    release: null
     endpoints: []
     entities: []
     unitTests: []
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-3-structure
     qaSignoff: null
     review: null
     release: null
@@ -2676,7 +2704,8 @@
     unitTests: []
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-3-structure
     qaSignoff: null
     review: null
     release: null
@@ -2826,14 +2855,15 @@
     files:
     - apps/web/app/page.tsx
     endpoints:
-    - "GET /tournaments"
-    - "GET /tournaments/{id}/fixtures"
+    - GET /tournaments
+    - GET /tournaments/{id}/fixtures
     entities: []
     unitTests:
     - apps/web/app/lib/format.test.ts
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-6-public
     qaSignoff: null
     review: null
     release: null
@@ -2849,14 +2879,15 @@
     - apps/web/app/m/[id]/MatchView.tsx
     - apps/web/app/lib/live.ts
     endpoints:
-    - "GET /matches/{id}"
-    - "WS /public match:{id}:update"
+    - GET /matches/{id}
+    - WS /public match:{id}:update
     entities: []
     unitTests:
     - apps/web/app/lib/format.test.ts
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-6-public
     qaSignoff: null
     review: null
     release: null
@@ -2873,13 +2904,14 @@
     - apps/web/app/components/Scorecard.tsx
     - apps/api/src/matches/commentary.ts
     endpoints:
-    - "GET /matches/{id}/commentary"
+    - GET /matches/{id}/commentary
     entities: []
     unitTests:
     - apps/web/app/lib/format.test.ts
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-6-public
     qaSignoff: null
     review: null
     release: null
@@ -2896,13 +2928,14 @@
     - apps/web/app/components/MatchRow.tsx
     - apps/web/app/lib/format.ts
     endpoints:
-    - "GET /tournaments/{id}/fixtures"
+    - GET /tournaments/{id}/fixtures
     entities: []
     unitTests:
     - apps/web/app/lib/format.test.ts
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-6-public
     qaSignoff: null
     review: null
     release: null
@@ -2918,15 +2951,16 @@
     - apps/web/app/t/[id]/page.tsx
     - apps/web/app/lib/format.ts
     endpoints:
-    - "GET /tournaments/{id}/fixtures"
-    - "GET /tournaments/{id}/teams"
-    - "GET /tournaments/{id}"
+    - GET /tournaments/{id}/fixtures
+    - GET /tournaments/{id}/teams
+    - GET /tournaments/{id}
     entities: []
     unitTests:
     - apps/web/app/lib/format.test.ts
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-6-public
     qaSignoff: null
     review: null
     release: null
@@ -2942,13 +2976,14 @@
     - apps/web/app/p/[id]/page.tsx
     - apps/web/app/team/[id]/page.tsx
     endpoints:
-    - "GET /players/{id}"
-    - "GET /teams/{id}"
+    - GET /players/{id}
+    - GET /teams/{id}
     entities: []
     unitTests: []
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-6-public
     qaSignoff: null
     review: null
     release: null
@@ -2986,13 +3021,13 @@
     files:
     - apps/web/app/layout.tsx
     - apps/web/app/m/[id]/page.tsx
-    endpoints:
-
+    endpoints: null
     entities: []
     unitTests: []
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-6-public
     qaSignoff: null
     review: null
     release: null
@@ -3194,7 +3229,8 @@
     unitTests: []
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-7-stats
     qaSignoff: null
     review: null
     release: null
@@ -3212,7 +3248,8 @@
     unitTests: []
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-7-stats
     qaSignoff: null
     review: null
     release: null
@@ -3227,24 +3264,13 @@
     files:
     - apps/api/src/teams/teams.service.ts
     - apps/api/src/teams/teams.controller.ts
-    endpoints:
-    - POST /api/v1/tournaments/:tournamentId/teams
-    entities:
-    - Team
-    unitTests:
-    - apps/api/src/teams/teams.service.spec.ts
-    integrationTests: []
-    e2eTests: []
-    prs: []
-    qaSignoff: null
-    review: null
-    release: null
     endpoints: []
     entities: []
     unitTests: []
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-3-structure
     qaSignoff: null
     review: null
     release: null
@@ -3259,26 +3285,13 @@
     files:
     - apps/api/src/teams/teams.service.ts
     - apps/api/src/teams/teams.controller.ts
-    endpoints:
-    - POST /api/v1/teams/:id/approve
-    - POST /api/v1/teams/:id/reject
-    entities:
-    - Team
-    - AuditEvent
-    unitTests:
-    - apps/api/src/teams/teams.service.spec.ts
-    integrationTests: []
-    e2eTests: []
-    prs: []
-    qaSignoff: null
-    review: null
-    release: null
     endpoints: []
     entities: []
     unitTests: []
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-3-structure
     qaSignoff: null
     review: null
     release: null
@@ -3296,7 +3309,8 @@
     unitTests: []
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-3-structure
     qaSignoff: null
     review: null
     release: null
@@ -3311,25 +3325,13 @@
     files:
     - apps/api/src/teams/teams.service.ts
     - apps/api/src/teams/teams.controller.ts
-    endpoints:
-    - POST /api/v1/teams/:id/squad
-    - DELETE /api/v1/teams/:id/squad/:playerId
-    entities:
-    - SquadMember
-    unitTests:
-    - apps/api/src/teams/teams.service.spec.ts
-    integrationTests: []
-    e2eTests: []
-    prs: []
-    qaSignoff: null
-    review: null
-    release: null
     endpoints: []
     entities: []
     unitTests: []
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-3-structure
     qaSignoff: null
     review: null
     release: null
@@ -3347,7 +3349,8 @@
     unitTests: []
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-3-structure
     qaSignoff: null
     review: null
     release: null
@@ -3362,24 +3365,13 @@
     files:
     - apps/api/src/teams/teams.service.ts
     - apps/api/src/teams/teams.controller.ts
-    endpoints:
-    - POST /api/v1/matches/:matchId/xi
-    entities:
-    - PlayingXi
-    unitTests:
-    - apps/api/src/teams/teams.service.spec.ts
-    integrationTests: []
-    e2eTests: []
-    prs: []
-    qaSignoff: null
-    review: null
-    release: null
     endpoints: []
     entities: []
     unitTests: []
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-3-structure
     qaSignoff: null
     review: null
     release: null
@@ -3393,24 +3385,13 @@
   links:
     files:
     - apps/api/src/teams/teams.service.ts
-    endpoints:
-    - POST /api/v1/matches/:matchId/xi
-    entities:
-    - PlayingXi
-    unitTests:
-    - apps/api/src/teams/teams.service.spec.ts
-    integrationTests: []
-    e2eTests: []
-    prs: []
-    qaSignoff: null
-    review: null
-    release: null
     endpoints: []
     entities: []
     unitTests: []
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-3-structure
     qaSignoff: null
     review: null
     release: null
@@ -3425,28 +3406,13 @@
     files:
     - apps/api/src/tournaments/tournaments.service.ts
     - apps/api/src/tournaments/tournaments.controller.ts
-    endpoints:
-    - POST /api/v1/tournaments
-    - GET /api/v1/tournaments
-    - GET /api/v1/tournaments/:id
-    - PATCH /api/v1/tournaments/:id
-    entities:
-    - Tournament
-    - RoleGrant
-    unitTests:
-    - apps/api/src/tournaments/tournaments.service.spec.ts
-    integrationTests: []
-    e2eTests: []
-    prs: []
-    qaSignoff: null
-    review: null
-    release: null
     endpoints: []
     entities: []
     unitTests: []
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-3-structure
     qaSignoff: null
     review: null
     release: null
@@ -3464,7 +3430,8 @@
     unitTests: []
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-3-structure
     qaSignoff: null
     review: null
     release: null
@@ -3479,25 +3446,13 @@
     files:
     - apps/api/src/tournaments/tournaments.service.ts
     - apps/api/src/tournaments/tournaments.controller.ts
-    endpoints:
-    - POST /api/v1/tournaments/:id/status
-    entities:
-    - Tournament
-    - AuditEvent
-    unitTests:
-    - apps/api/src/tournaments/tournaments.service.spec.ts
-    integrationTests: []
-    e2eTests: []
-    prs: []
-    qaSignoff: null
-    review: null
-    release: null
     endpoints: []
     entities: []
     unitTests: []
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-3-structure
     qaSignoff: null
     review: null
     release: null
@@ -3512,25 +3467,13 @@
     files:
     - apps/api/src/tournaments/tournaments.service.ts
     - apps/api/src/tournaments/tournaments.controller.ts
-    endpoints:
-    - POST /api/v1/players/me/registrations
-    - POST /api/v1/tournaments/:tournamentId/teams
-    entities:
-    - Tournament
-    unitTests:
-    - apps/api/src/tournaments/tournaments.service.spec.ts
-    integrationTests: []
-    e2eTests: []
-    prs: []
-    qaSignoff: null
-    review: null
-    release: null
     endpoints: []
     entities: []
     unitTests: []
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-3-structure
     qaSignoff: null
     review: null
     release: null
@@ -3545,25 +3488,13 @@
     files:
     - apps/api/src/tournaments/tournaments.service.ts
     - apps/api/src/tournaments/tournaments.controller.ts
-    endpoints:
-    - POST /api/v1/tournaments
-    - PATCH /api/v1/tournaments/:id
-    entities:
-    - Tournament
-    unitTests:
-    - apps/api/src/tournaments/tournaments.service.spec.ts
-    integrationTests: []
-    e2eTests: []
-    prs: []
-    qaSignoff: null
-    review: null
-    release: null
     endpoints: []
     entities: []
     unitTests: []
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-3-structure
     qaSignoff: null
     review: null
     release: null
@@ -3577,24 +3508,13 @@
   links:
     files:
     - apps/api/src/tournaments/tournaments.service.ts
-    endpoints:
-    - POST /api/v1/tournaments
-    entities:
-    - RulesProfile
-    unitTests:
-    - apps/api/src/tournaments/tournaments.service.spec.ts
-    integrationTests: []
-    e2eTests: []
-    prs: []
-    qaSignoff: null
-    review: null
-    release: null
     endpoints: []
     entities: []
     unitTests: []
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-3-structure
     qaSignoff: null
     review: null
     release: null
@@ -3609,24 +3529,13 @@
     files:
     - apps/api/src/tournaments/tournaments.service.ts
     - apps/api/src/tournaments/tournaments.controller.ts
-    endpoints:
-    - POST /api/v1/tournaments/:id/venues
-    entities:
-    - Venue
-    unitTests:
-    - apps/api/src/tournaments/tournaments.service.spec.ts
-    integrationTests: []
-    e2eTests: []
-    prs: []
-    qaSignoff: null
-    review: null
-    release: null
     endpoints: []
     entities: []
     unitTests: []
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-3-structure
     qaSignoff: null
     review: null
     release: null
@@ -3641,25 +3550,13 @@
     files:
     - apps/api/src/tournaments/tournaments.service.ts
     - apps/api/src/tournaments/tournaments.controller.ts
-    endpoints:
-    - POST /api/v1/tournaments/:id/announcements
-    entities:
-    - Announcement
-    - AuditEvent
-    unitTests:
-    - apps/api/src/tournaments/tournaments.service.spec.ts
-    integrationTests: []
-    e2eTests: []
-    prs: []
-    qaSignoff: null
-    review: null
-    release: null
     endpoints: []
     entities: []
     unitTests: []
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-3-structure
     qaSignoff: null
     review: null
     release: null
@@ -3677,7 +3574,8 @@
     unitTests: []
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-3-structure
     qaSignoff: null
     review: null
     release: null
@@ -3690,23 +3588,24 @@
   dependsOn: []
   links:
     files:
-      - apps/api/src/scripts/seed-demo.ts
-      - apps/api/src/scripts/demo-data.ts
-      - apps/api/src/scripts/match-sim.ts
-      - apps/api/package.json
-      - package.json
+    - apps/api/src/scripts/seed-demo.ts
+    - apps/api/src/scripts/demo-data.ts
+    - apps/api/src/scripts/match-sim.ts
+    - apps/api/package.json
+    - package.json
     endpoints: []
     entities:
-      - demo-tournament
-      - demo-team-*
-      - demo-venue-*
-      - demo-m*
-      - demo-sf*
-      - demo-final
+    - demo-tournament
+    - demo-team-*
+    - demo-venue-*
+    - demo-m*
+    - demo-sf*
+    - demo-final
     unitTests: []
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/demo-seed
     qaSignoff: null
     review: null
     release: null
@@ -3719,18 +3618,19 @@
   dependsOn: []
   links:
     files:
-      - apps/api/src/scripts/demo-data.ts
+    - apps/api/src/scripts/demo-data.ts
     endpoints:
-      - GET /api/v1/players/:id
+    - GET /api/v1/players/:id
     entities:
-      - demo-p-*
-      - demo-u-*
-      - squad_members
-      - tournament_registrations
+    - demo-p-*
+    - demo-u-*
+    - squad_members
+    - tournament_registrations
     unitTests: []
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/demo-seed
     qaSignoff: null
     review: null
     release: null
@@ -3743,20 +3643,21 @@
   dependsOn: []
   links:
     files:
-      - apps/api/src/scripts/match-sim.ts
-      - apps/api/src/scripts/seed-demo.ts
+    - apps/api/src/scripts/match-sim.ts
+    - apps/api/src/scripts/seed-demo.ts
     endpoints:
-      - GET /api/v1/matches/demo-m3
-      - GET /api/v1/matches/demo-m3/state
-      - POST /api/v1/matches/demo-m3/deliveries
+    - GET /api/v1/matches/demo-m3
+    - GET /api/v1/matches/demo-m3/state
+    - POST /api/v1/matches/demo-m3/deliveries
     entities:
-      - deliveries
-      - match_events
-      - playing_xi
+    - deliveries
+    - match_events
+    - playing_xi
     unitTests: []
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/demo-seed
     qaSignoff: null
     review: null
     release: null
@@ -3769,16 +3670,17 @@
   dependsOn: []
   links:
     files:
-      - apps/api/src/scripts/match-sim.ts
+    - apps/api/src/scripts/match-sim.ts
     endpoints:
-      - GET /api/v1/matches/demo-m1
-      - GET /api/v1/matches/demo-m2
+    - GET /api/v1/matches/demo-m1
+    - GET /api/v1/matches/demo-m2
     entities:
-      - match_results
+    - match_results
     unitTests: []
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/demo-seed
     qaSignoff: null
     review: null
     release: null
@@ -3791,13 +3693,14 @@
   dependsOn: []
   links:
     files:
-      - README.md
+    - README.md
     endpoints: []
     entities: []
     unitTests: []
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/demo-seed
     qaSignoff: null
     review: null
     release: null
@@ -3810,14 +3713,15 @@
   dependsOn: []
   links:
     files:
-      - apps/api/src/scripts/seed-demo.ts
+    - apps/api/src/scripts/seed-demo.ts
     endpoints: []
     entities:
-      - demo-*
+    - demo-*
     unitTests: []
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/demo-seed
     qaSignoff: null
     review: null
     release: null

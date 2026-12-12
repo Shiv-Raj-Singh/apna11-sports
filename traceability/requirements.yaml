@@ -1230,14 +1230,28 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files: &id001
+    - packages/scoring-engine/src/types.ts
+    - packages/scoring-engine/src/engine.ts
+    - packages/scoring-engine/src/lifecycle.ts
+    - packages/scoring-engine/src/replay.ts
+    - packages/scoring-engine/src/derive.ts
+    - packages/scoring-engine/src/profile.ts
+    - packages/scoring-engine/src/errors.ts
     endpoints: []
     entities: []
-    unitTests: []
+    unitTests: &id002
+    - packages/scoring-engine/src/engine.test.ts
+    - packages/scoring-engine/src/edge-cases.test.ts
+    - packages/scoring-engine/src/innings.test.ts
+    - packages/scoring-engine/src/boundary.test.ts
+    - packages/scoring-engine/src/index.test.ts
+    - packages/scoring-engine/src/qa-probes.test.ts
     integrationTests: []
     e2eTests: []
-    prs: []
-    qaSignoff: null
+    prs:
+    - feat/epic-2-scoring-engine
+    qaSignoff: PR#5 Kavya sign-off 2026-12-12 (commit pending)
     review: null
     release: null
 - id: RULE-003
@@ -1248,14 +1262,15 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files: *id001
     endpoints: []
     entities: []
-    unitTests: []
+    unitTests: *id002
     integrationTests: []
     e2eTests: []
-    prs: []
-    qaSignoff: null
+    prs:
+    - feat/epic-2-scoring-engine
+    qaSignoff: PR#5 Kavya sign-off 2026-12-12 (commit pending)
     review: null
     release: null
 - id: RULE-004
@@ -1266,14 +1281,15 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files: *id001
     endpoints: []
     entities: []
-    unitTests: []
+    unitTests: *id002
     integrationTests: []
     e2eTests: []
-    prs: []
-    qaSignoff: null
+    prs:
+    - feat/epic-2-scoring-engine
+    qaSignoff: PR#5 Kavya sign-off 2026-12-12 (commit pending)
     review: null
     release: null
 - id: RULE-005
@@ -1284,14 +1300,15 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files: *id001
     endpoints: []
     entities: []
-    unitTests: []
+    unitTests: *id002
     integrationTests: []
     e2eTests: []
-    prs: []
-    qaSignoff: null
+    prs:
+    - feat/epic-2-scoring-engine
+    qaSignoff: PR#5 Kavya sign-off 2026-12-12 (commit pending)
     review: null
     release: null
 - id: RULE-006
@@ -1302,14 +1319,15 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files: *id001
     endpoints: []
     entities: []
-    unitTests: []
+    unitTests: *id002
     integrationTests: []
     e2eTests: []
-    prs: []
-    qaSignoff: null
+    prs:
+    - feat/epic-2-scoring-engine
+    qaSignoff: PR#5 Kavya sign-off 2026-12-12 (commit pending)
     review: null
     release: null
 - id: RULE-007
@@ -1320,14 +1338,15 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files: *id001
     endpoints: []
     entities: []
-    unitTests: []
+    unitTests: *id002
     integrationTests: []
     e2eTests: []
-    prs: []
-    qaSignoff: null
+    prs:
+    - feat/epic-2-scoring-engine
+    qaSignoff: PR#5 Kavya sign-off 2026-12-12 (commit pending)
     review: null
     release: null
 - id: RULE-008
@@ -1338,14 +1357,15 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files: *id001
     endpoints: []
     entities: []
-    unitTests: []
+    unitTests: *id002
     integrationTests: []
     e2eTests: []
-    prs: []
-    qaSignoff: null
+    prs:
+    - feat/epic-2-scoring-engine
+    qaSignoff: PR#5 Kavya sign-off 2026-12-12 (commit pending)
     review: null
     release: null
 - id: RULE-009
@@ -1410,14 +1430,15 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files: *id001
     endpoints: []
     entities: []
-    unitTests: []
+    unitTests: *id002
     integrationTests: []
     e2eTests: []
-    prs: []
-    qaSignoff: null
+    prs:
+    - feat/epic-2-scoring-engine
+    qaSignoff: PR#5 Kavya sign-off 2026-12-12 (commit pending)
     review: null
     release: null
 - id: RULE-013
@@ -1428,14 +1449,15 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files: *id001
     endpoints: []
     entities: []
-    unitTests: []
+    unitTests: *id002
     integrationTests: []
     e2eTests: []
-    prs: []
-    qaSignoff: null
+    prs:
+    - feat/epic-2-scoring-engine
+    qaSignoff: PR#5 Kavya sign-off 2026-12-12 (commit pending)
     review: null
     release: null
 - id: RULE-014
@@ -1446,14 +1468,15 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files: *id001
     endpoints: []
     entities: []
-    unitTests: []
+    unitTests: *id002
     integrationTests: []
     e2eTests: []
-    prs: []
-    qaSignoff: null
+    prs:
+    - feat/epic-2-scoring-engine
+    qaSignoff: PR#5 Kavya sign-off 2026-12-12 (commit pending)
     review: null
     release: null
 - id: FEE-001
@@ -1698,14 +1721,15 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files: *id001
     endpoints: []
     entities: []
-    unitTests: []
+    unitTests: *id002
     integrationTests: []
     e2eTests: []
-    prs: []
-    qaSignoff: null
+    prs:
+    - feat/epic-2-scoring-engine
+    qaSignoff: PR#5 Kavya sign-off 2026-12-12 (commit pending)
     review: null
     release: null
 - id: SCORE-002
@@ -1788,14 +1812,15 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files: *id001
     endpoints: []
     entities: []
-    unitTests: []
+    unitTests: *id002
     integrationTests: []
     e2eTests: []
-    prs: []
-    qaSignoff: null
+    prs:
+    - feat/epic-2-scoring-engine
+    qaSignoff: PR#5 Kavya sign-off 2026-12-12 (commit pending)
     review: null
     release: null
 - id: SCORE-007
@@ -1806,14 +1831,15 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files: *id001
     endpoints: []
     entities: []
-    unitTests: []
+    unitTests: *id002
     integrationTests: []
     e2eTests: []
-    prs: []
-    qaSignoff: null
+    prs:
+    - feat/epic-2-scoring-engine
+    qaSignoff: PR#5 Kavya sign-off 2026-12-12 (commit pending)
     review: null
     release: null
 - id: SCORE-008
@@ -1824,14 +1850,15 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files: *id001
     endpoints: []
     entities: []
-    unitTests: []
+    unitTests: *id002
     integrationTests: []
     e2eTests: []
-    prs: []
-    qaSignoff: null
+    prs:
+    - feat/epic-2-scoring-engine
+    qaSignoff: PR#5 Kavya sign-off 2026-12-12 (commit pending)
     review: null
     release: null
 - id: SCORE-009
@@ -1842,14 +1869,15 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files: *id001
     endpoints: []
     entities: []
-    unitTests: []
+    unitTests: *id002
     integrationTests: []
     e2eTests: []
-    prs: []
-    qaSignoff: null
+    prs:
+    - feat/epic-2-scoring-engine
+    qaSignoff: PR#5 Kavya sign-off 2026-12-12 (commit pending)
     review: null
     release: null
 - id: SCORE-010
@@ -2022,14 +2050,15 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files: *id001
     endpoints: []
     entities: []
-    unitTests: []
+    unitTests: *id002
     integrationTests: []
     e2eTests: []
-    prs: []
-    qaSignoff: null
+    prs:
+    - feat/epic-2-scoring-engine
+    qaSignoff: PR#5 Kavya sign-off 2026-12-12 (commit pending)
     review: null
     release: null
 - id: MATCH-007

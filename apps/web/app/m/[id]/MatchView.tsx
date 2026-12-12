@@ -1,0 +1,94 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { api } from "../../lib/api";
+import { isLive, matchTitle, statusLabel, teamName } from "../../lib/format";
+import { useLiveMatch } from "../../lib/live";
+import type { CommentaryRow, PublicMatch } from "../../lib/types";
+import { CommentaryFeed } from "../../components/CommentaryFeed";
+import { Scorecard } from "../../components/Scorecard";
+
+/**
+ * UX-002 score-first header: teams, current innings total, target/chase,
+ * then scorecard + ball-by-ball commentary. Live updates via socket,
+ * 15s polling fallback (PUBLIC-002).
+ */
+export function MatchView({ initial, commentary }: { initial: PublicMatch; commentary: CommentaryRow[] }) {
+  const { match, connected } = useLiveMatch(initial.id, initial);
+  const [rows, setRows] = useState(commentary);
+  const [tab, setTab] = useState<"scorecard" | "commentary">("scorecard");
+
+  const live = isLive(match);
+
+  // refresh commentary whenever the match version advances
+  const version = match.version;
+  const seenVersion = useRef(version);
+  useEffect(() => {
+    if (version !== seenVersion.current) {
+      seenVersion.current = version;
+      void api.commentary(match.id).then(setRows).catch(() => undefined);
+    }
+  }, [version, match.id]);
+
+  return (
+    <div>
+      <ScoreHeader match={match} connected={connected} live={live} />
+
+      {/* tabs */}
+      <div className="mt-6 flex gap-1 rounded-lg bg-slate-900 p-1">
+        {(["scorecard", "commentary"] as const).map((t) => (
+          <button
+            key={t}
+            onClick={() => setTab(t)}
+            className={`flex-1 rounded-md py-2 text-sm font-medium capitalize transition ${
+              tab === t ? "bg-slate-700 text-slate-100" : "text-slate-400 hover:text-slate-200"
+            }`}
+          >
+            {t}
+          </button>
+        ))}
+      </div>
+      <div className="mt-4">
+        {tab === "scorecard" ? <Scorecard match={match} /> : <CommentaryFeed rows={rows} />}
+      </div>
+    </div>
+  );
+}
+
+/** UX-002: score first — big innings total, target/chase, live indicator. */
+function ScoreHeader({ match, connected, live }: { match: PublicMatch; connected: boolean; live: boolean }) {
+  const inn = match.card?.innings.at(-1);
+  const batting = inn?.battingTeamId;
+  const battingName =
+    batting === match.teamA.id ? teamName(match.teamA) : batting === match.teamB.id ? teamName(match.teamB) : "";
+  return (
+    <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-5">
+      <p className="text-xs uppercase tracking-wide text-slate-500">
+        {[match.stageLabel, match.venue?.name].filter(Boolean).join(" · ")}
+      </p>
+      <h1 className="mt-1 text-lg font-semibold text-slate-100">{matchTitle(match)}</h1>
+      {inn ? (
+        <p className="mt-2 font-mono text-3xl font-bold text-amber-400">
+          {battingName} {inn.runs}/{inn.wickets}
+          <span className="ml-2 text-base font-medium text-slate-400">({inn.overs} ov)</span>
+        </p>
+      ) : (
+        <p className="mt-2 text-xl font-semibold text-slate-200">{statusLabel(match)}</p>
+      )}
+      {inn?.target != null && (
+        <p className="mt-1 text-sm text-slate-300">
+          need {inn.target - inn.runs} more · target {inn.target}
+        </p>
+      )}
+      {match.result?.margin && <p className="mt-1 text-sm font-medium text-emerald-400">{match.result.margin}</p>}
+      {live && (
+        <p className="mt-2 inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wide">
+          <span className={`h-1.5 w-1.5 rounded-full ${connected ? "bg-emerald-400" : "animate-pulse bg-amber-400"}`} />
+          <span className={connected ? "text-emerald-400" : "text-amber-500"}>
+            {connected ? "Live" : "Updating every 15s"}
+          </span>
+        </p>
+      )}
+    </div>
+  );
+}

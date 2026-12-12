@@ -2163,7 +2163,22 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files:
+    - apps/api/src/players/players.service.ts
+    - apps/api/src/players/players.controller.ts
+    endpoints:
+    - PATCH /api/v1/players/me/profile
+    - GET /api/v1/players/:id
+    entities:
+    - PlayerProfile
+    unitTests:
+    - apps/api/src/players/players.service.spec.ts
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
     endpoints: []
     entities: []
     unitTests: []
@@ -2199,7 +2214,22 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files:
+    - apps/api/src/players/players.service.ts
+    - apps/api/src/players/players.controller.ts
+    endpoints:
+    - POST /api/v1/players/me/registrations
+    - POST /api/v1/players/me/registrations/:id/withdraw
+    entities:
+    - TournamentRegistration
+    unitTests:
+    - apps/api/src/players/players.service.spec.ts
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
     endpoints: []
     entities: []
     unitTests: []
@@ -2217,7 +2247,24 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files:
+    - apps/api/src/players/players.service.ts
+    - apps/api/src/players/players.controller.ts
+    endpoints:
+    - GET /api/v1/tournaments/:tournamentId/registrations
+    - POST /api/v1/tournaments/:tournamentId/registrations/:id/approve
+    - POST /api/v1/tournaments/:tournamentId/registrations/:id/reject
+    entities:
+    - TournamentRegistration
+    - AuditEvent
+    unitTests:
+    - apps/api/src/players/players.service.spec.ts
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
     endpoints: []
     entities: []
     unitTests: []
@@ -2235,7 +2282,21 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files:
+    - apps/api/src/players/players.service.ts
+    - apps/api/src/players/players.controller.ts
+    endpoints:
+    - PATCH /api/v1/players/me/registrations/:id/availability
+    entities:
+    - TournamentRegistration
+    unitTests:
+    - apps/api/src/players/players.service.spec.ts
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
     endpoints: []
     entities: []
     unitTests: []
@@ -2253,7 +2314,22 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files:
+    - apps/api/src/players/players.service.ts
+    - apps/api/src/players/players.controller.ts
+    endpoints:
+    - GET /api/v1/players/me/history
+    entities:
+    - TournamentRegistration
+    - SquadMember
+    unitTests:
+    - apps/api/src/players/players.service.spec.ts
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
     endpoints: []
     entities: []
     unitTests: []
@@ -2307,7 +2383,20 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files:
+    - apps/api/src/players/players.service.ts
+    endpoints:
+    - GET /api/v1/players/:id
+    entities:
+    - PlayerProfile
+    unitTests:
+    - apps/api/src/players/players.service.spec.ts
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
     endpoints: []
     entities: []
     unitTests: []
@@ -2775,7 +2864,21 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files:
+    - apps/api/src/teams/teams.service.ts
+    - apps/api/src/teams/teams.controller.ts
+    endpoints:
+    - POST /api/v1/tournaments/:tournamentId/teams
+    entities:
+    - Team
+    unitTests:
+    - apps/api/src/teams/teams.service.spec.ts
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
     endpoints: []
     entities: []
     unitTests: []
@@ -2793,7 +2896,23 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files:
+    - apps/api/src/teams/teams.service.ts
+    - apps/api/src/teams/teams.controller.ts
+    endpoints:
+    - POST /api/v1/teams/:id/approve
+    - POST /api/v1/teams/:id/reject
+    entities:
+    - Team
+    - AuditEvent
+    unitTests:
+    - apps/api/src/teams/teams.service.spec.ts
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
     endpoints: []
     entities: []
     unitTests: []
@@ -2829,7 +2948,22 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files:
+    - apps/api/src/teams/teams.service.ts
+    - apps/api/src/teams/teams.controller.ts
+    endpoints:
+    - POST /api/v1/teams/:id/squad
+    - DELETE /api/v1/teams/:id/squad/:playerId
+    entities:
+    - SquadMember
+    unitTests:
+    - apps/api/src/teams/teams.service.spec.ts
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
     endpoints: []
     entities: []
     unitTests: []
@@ -2865,7 +2999,21 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files:
+    - apps/api/src/teams/teams.service.ts
+    - apps/api/src/teams/teams.controller.ts
+    endpoints:
+    - POST /api/v1/matches/:matchId/xi
+    entities:
+    - PlayingXi
+    unitTests:
+    - apps/api/src/teams/teams.service.spec.ts
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
     endpoints: []
     entities: []
     unitTests: []
@@ -2883,7 +3031,20 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files:
+    - apps/api/src/teams/teams.service.ts
+    endpoints:
+    - POST /api/v1/matches/:matchId/xi
+    entities:
+    - PlayingXi
+    unitTests:
+    - apps/api/src/teams/teams.service.spec.ts
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
     endpoints: []
     entities: []
     unitTests: []
@@ -2901,7 +3062,25 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files:
+    - apps/api/src/tournaments/tournaments.service.ts
+    - apps/api/src/tournaments/tournaments.controller.ts
+    endpoints:
+    - POST /api/v1/tournaments
+    - GET /api/v1/tournaments
+    - GET /api/v1/tournaments/:id
+    - PATCH /api/v1/tournaments/:id
+    entities:
+    - Tournament
+    - RoleGrant
+    unitTests:
+    - apps/api/src/tournaments/tournaments.service.spec.ts
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
     endpoints: []
     entities: []
     unitTests: []
@@ -2937,7 +3116,22 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files:
+    - apps/api/src/tournaments/tournaments.service.ts
+    - apps/api/src/tournaments/tournaments.controller.ts
+    endpoints:
+    - POST /api/v1/tournaments/:id/status
+    entities:
+    - Tournament
+    - AuditEvent
+    unitTests:
+    - apps/api/src/tournaments/tournaments.service.spec.ts
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
     endpoints: []
     entities: []
     unitTests: []
@@ -2955,7 +3149,22 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files:
+    - apps/api/src/tournaments/tournaments.service.ts
+    - apps/api/src/tournaments/tournaments.controller.ts
+    endpoints:
+    - POST /api/v1/players/me/registrations
+    - POST /api/v1/tournaments/:tournamentId/teams
+    entities:
+    - Tournament
+    unitTests:
+    - apps/api/src/tournaments/tournaments.service.spec.ts
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
     endpoints: []
     entities: []
     unitTests: []
@@ -2973,7 +3182,22 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files:
+    - apps/api/src/tournaments/tournaments.service.ts
+    - apps/api/src/tournaments/tournaments.controller.ts
+    endpoints:
+    - POST /api/v1/tournaments
+    - PATCH /api/v1/tournaments/:id
+    entities:
+    - Tournament
+    unitTests:
+    - apps/api/src/tournaments/tournaments.service.spec.ts
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
     endpoints: []
     entities: []
     unitTests: []
@@ -2991,7 +3215,20 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files:
+    - apps/api/src/tournaments/tournaments.service.ts
+    endpoints:
+    - POST /api/v1/tournaments
+    entities:
+    - RulesProfile
+    unitTests:
+    - apps/api/src/tournaments/tournaments.service.spec.ts
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
     endpoints: []
     entities: []
     unitTests: []
@@ -3009,7 +3246,21 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files:
+    - apps/api/src/tournaments/tournaments.service.ts
+    - apps/api/src/tournaments/tournaments.controller.ts
+    endpoints:
+    - POST /api/v1/tournaments/:id/venues
+    entities:
+    - Venue
+    unitTests:
+    - apps/api/src/tournaments/tournaments.service.spec.ts
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
     endpoints: []
     entities: []
     unitTests: []
@@ -3027,7 +3278,22 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files:
+    - apps/api/src/tournaments/tournaments.service.ts
+    - apps/api/src/tournaments/tournaments.controller.ts
+    endpoints:
+    - POST /api/v1/tournaments/:id/announcements
+    entities:
+    - Announcement
+    - AuditEvent
+    unitTests:
+    - apps/api/src/tournaments/tournaments.service.spec.ts
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
     endpoints: []
     entities: []
     unitTests: []

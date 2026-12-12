@@ -21,6 +21,11 @@ function matches(row: Row, where: Where): boolean {
     const cond = v as Row;
     if ("gt" in cond) return (row[k] as Date) > (cond.gt as Date);
     if ("in" in cond) return (cond.in as unknown[]).includes(row[k]);
+    if ("not" in cond) return row[k] !== cond.not;
+    // compound unique key: { a_b: { a: x, b: y } } -> flatten to row[a]==x && row[b]==y
+    if (!(k in row) && Object.values(cond).every((c) => c === null || typeof c !== "object")) {
+      return Object.entries(cond).every(([ck, cv]) => row[ck] === cv);
+    }
     return true;
   });
 }
@@ -53,6 +58,24 @@ class Table {
     this.rows.push(row);
     return Promise.resolve(row);
   }
+  /** Very small relation emulation: include { rel: true|{...} } resolves
+   *  <rel>Id -> prisma.<rel>.findUnique({id}) via a registry hook. */
+  private withIncludes(row: Row, include: Row): Row {
+    const out = { ...row };
+    for (const [rel] of Object.entries(include)) {
+      const fk = `${rel}Id`;
+      const table = (this as unknown as { registry?: Record<string, Table> }).registry?.[rel];
+      if (table && row[fk] !== undefined) {
+        let resolved = table.rows.find((r) => r.id === row[fk]) ?? null;
+        const spec = include[rel];
+        if (resolved && spec && typeof spec === "object" && "include" in (spec as Row)) {
+          resolved = table.withIncludes(resolved, (spec as Row).include as Row);
+        }
+        out[rel] = resolved;
+      }
+    }
+    return out;
+  }
   private query({ where, select, orderBy, take }: Query) {
     let out = where ? this.rows.filter((r) => matches(r, where)) : [...this.rows];
     out = applyOrder(out, orderBy);
@@ -69,11 +92,13 @@ class Table {
   findMany(q: Query = {}) {
     return Promise.resolve(this.query(q));
   }
-  findUnique({ where }: { where: Where }) {
-    return Promise.resolve(this.rows.find((r) => matches(r, where)) ?? null);
+  findUnique({ where, include }: { where: Where; include?: Row }) {
+    const row = this.rows.find((r) => matches(r, where)) ?? null;
+    return Promise.resolve(row && include ? this.withIncludes(row, include) : row);
   }
-  findFirst(q: Query = {}) {
-    return Promise.resolve(this.query(q)[0] ?? null);
+  findFirst(q: Query & { include?: Row } = {}) {
+    const row = this.query(q)[0] ?? null;
+    return Promise.resolve(row && q.include ? this.withIncludes(row, q.include) : row);
   }
   update({ where, data }: { where: Where; data: Row }) {
     const i = this.rows.findIndex((r) => matches(r, where));
@@ -96,6 +121,13 @@ class Table {
     if (i < 0) throw new Error(`${this.name}: not found`);
     return Promise.resolve(this.rows.splice(i, 1)[0]);
   }
+  count({ where }: { where?: Where } = {}) {
+    return Promise.resolve(where ? this.rows.filter((r) => matches(r, where)).length : this.rows.length);
+  }
+  createMany({ data }: { data: Row[] }) {
+    data.forEach((d) => void this.create({ data: d }));
+    return Promise.resolve({ count: data.length });
+  }
   upsert({ where, create, update }: { where: Where; create: Row; update: Row }) {
     const existing = this.rows.find((r) => matches(r, where));
     if (existing) {
@@ -114,6 +146,15 @@ export class PrismaMock {
   playerProfile = new Table("profile");
   auditEvent = new Table("audit");
   match = new Table("match");
+  tournament = new Table("tournament", { status: "draft" });
+  team = new Table("team", { status: "pending" });
+  rulesProfile = new Table("rulesProfile");
+  venue = new Table("venue");
+  tournamentRegistration = new Table("registration", { status: "pending", availability: "available" });
+  squadMember = new Table("squadMember", { status: "active" });
+  playingXi = new Table("playingXi");
+  delivery = new Table("delivery");
+  announcement = new Table("announcement");
 
   /** Interactive-transaction passthrough — runs the fn against self. */
   $transaction(fn: (tx: this) => Promise<unknown>) {
@@ -122,5 +163,18 @@ export class PrismaMock {
 }
 
 export function prismaMock(): PrismaMock {
-  return new PrismaMock();
+  const m = new PrismaMock();
+  // relation registry for withIncludes: player->playerProfile? services
+  // include { player: true } on registration rows (playerId -> player_profiles.id)
+  const reg: Record<string, Table> = {
+    player: m.playerProfile,
+    tournament: m.tournament,
+    team: m.team,
+    match: m.match,
+    user: m.user,
+  };
+  for (const t of [m.tournamentRegistration, m.squadMember, m.playingXi, m.team]) {
+    (t as unknown as { registry: Record<string, Table> }).registry = reg;
+  }
+  return m;
 }

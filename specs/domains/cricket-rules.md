@@ -36,19 +36,22 @@ Separation lets the engine be unit-tested exhaustively and reused
 - Tennis-ball cricket is the starting profile. **PO-confirmed
   (D-011):**
 
-| Parameter | Value | Status |
+**Every parameter is configurable per tournament** (organizer may vary
+them — D-013). Defaults:
+
+| Parameter | Default | Status |
 |---|---|---|
-| Overs per innings | **configurable per tournament** (no fixed default) | Confirmed |
-| Balls per over | 6 | Proposed |
-| Players per side | 11 | Proposed |
-| Max overs per bowler | ceil(total/5) | Proposed |
-| Powerplay | none | Proposed |
-| Wide | 1 run + extra ball | Proposed |
-| No-ball | 1 run + extra ball + **free hit** | Confirmed |
+| Overs per innings | 10 | Confirmed (configurable) |
+| Balls per over | 6 | Confirmed (configurable) |
+| Players per side | 11 | Confirmed (configurable) |
+| Max overs per bowler | ceil(total/5) | Confirmed (configurable) |
+| Powerplay | none | Confirmed (configurable) |
+| Wide | 1 run + extra ball | Confirmed (configurable) |
+| No-ball | 1 run + extra ball + **free hit** | Confirmed (configurable) |
 | Free hit | enabled — follows no-ball | Confirmed |
 | Byes / leg-byes / penalty runs | **not automated** — no engine rule types; umpire/scorer record such runs manually (interpretation — confirm: scored as normal runs or a manual correction entry) | Confirmed pending interpretation |
-| LBW | **disabled** | Confirmed |
-| Last-man batting | disabled | Proposed |
+| LBW | **disabled** | Confirmed (configurable) |
+| Last-man batting | disabled | Confirmed (configurable) |
 | Tie resolution | super over, else shared/replay | OQ-RULE-02 |
 
 ### RULE-003 — Runs and boundaries
@@ -133,11 +136,9 @@ These live as test scenarios in the engine test suite; each maps to
 RULE IDs in `traceability/`.
 
 ## Open questions
-- OQ-RULE-01: PARTIALLY RESOLVED by D-011 — remaining: typical overs
-  value to pre-fill at tournament setup; confirm how manual extras
-  (byes/leg-byes/penalty) are entered (normal runs vs correction entry);
-  confirm remaining Proposed rows (balls/over=6, players=11, bowler cap,
-  wide=1+rebowl).
+- OQ-RULE-01: RESOLVED by D-011 + D-013 (defaults confirmed, all
+  configurable per tournament). Remaining item only: how manual extras
+  (byes/leg-byes/penalty) are entered — normal runs vs correction entry.
 - OQ-RULE-02: super-over-tie and abandoned-match resolution.
 - OQ-RULE-03: boundary-only vs all-run scoring needed at MVP?
 - OQ-RULE-04: cheap interrupted-match target rule (average run rate)

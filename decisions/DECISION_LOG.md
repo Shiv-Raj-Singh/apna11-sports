@@ -112,3 +112,12 @@ gateway is a provider swap, not a rebuild. Collection stays OFF in MVP;
 feeStatus is manual (notApplicable/waived/paid). Public viewing is
 permanently free.
 Affects: FEE-001..006, future-modules payments row, OQ-FEE-01/02/03.
+
+### D-013 — 2026-12-12 — Remaining rules defaults confirmed, all configurable
+
+Decision (PO): accept the proposed defaults — overs=10, balls/over=6,
+players=11, bowler cap=ceil(total/5), no powerplay, wide=1+rebowl — with
+the constraint that EVERY parameter is configurable per tournament/
+organizer. Default is a starting point, never a lock.
+Affects: RULE-002 (all rows now Confirmed/configurable); OQ-RULE-01
+resolved except manual-extras entry mechanics.

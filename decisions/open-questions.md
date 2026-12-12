@@ -8,7 +8,7 @@ the spec + log it in DECISION_LOG.md.
 
 | ID | Question | Proposed answer |
 |---|---|---|
-| OQ-RULE-01 | Tennis-ball defaults — PARTIALLY RESOLVED (D-011): configurable overs, no LBW, no-ball+free hit on, extras manual. Remaining: pre-fill overs value, balls/over=6, players=11, bowler cap, wide rule, manual-extras entry mechanics | As table in RULE-002 |
+| OQ-RULE-01 | RESOLVED (D-011 + D-013): all defaults confirmed, all configurable per tournament. Remaining: manual-extras entry mechanics (normal runs vs correction entry) | As table in RULE-002 |
 | OQ-RULE-02 | Tied super over → what? Abandoned match → split points or replay? | Shared result / seeding; tournament-config |
 | OQ-RULE-03 | Boundary-only scoring or also "all runs count" mode? | Support both (config flag) |
 | OQ-RULE-04 | Cheap rain target (avg run-rate) or no-result only? | No-result only for MVP |

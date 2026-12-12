@@ -17,8 +17,8 @@
     e2eTests: []
     prs:
     - feat/epic-8-hardening
-    qaSignoff: null
-    review: null
+    qaSignoff: "PR#15 Kavya sign-off b14d23f"
+    review: "PR#15 Vikram APPROVED b14d23f"
     release: null
 - id: NFR-002
   title: Mobile-first responsive
@@ -56,8 +56,8 @@
     e2eTests: []
     prs:
     - feat/epic-8-hardening
-    qaSignoff: null
-    review: null
+    qaSignoff: "PR#15 Kavya sign-off b14d23f"
+    review: "PR#15 Vikram APPROVED b14d23f"
     release: null
 - id: NFR-004
   title: Installable PWA
@@ -79,8 +79,8 @@
     e2eTests: []
     prs:
     - feat/epic-8-hardening
-    qaSignoff: null
-    review: null
+    qaSignoff: "PR#15 Kavya sign-off b14d23f"
+    review: "PR#15 Vikram APPROVED b14d23f"
     release: null
 - id: NFR-005
   title: Availability target
@@ -154,8 +154,8 @@
     e2eTests: []
     prs:
     - feat/epic-8-hardening
-    qaSignoff: null
-    review: null
+    qaSignoff: "PR#15 Kavya sign-off b14d23f"
+    review: "PR#15 Vikram APPROVED b14d23f"
     release: null
 - id: NFR-009
   title: Low-bandwidth tolerance
@@ -175,8 +175,8 @@
     e2eTests: []
     prs:
     - feat/epic-8-hardening
-    qaSignoff: null
-    review: null
+    qaSignoff: "PR#15 Kavya sign-off b14d23f"
+    review: "PR#15 Vikram APPROVED b14d23f"
     release: null
 - id: NFR-010
   title: Data durability
@@ -197,8 +197,8 @@
     e2eTests: []
     prs:
     - feat/epic-8-hardening
-    qaSignoff: null
-    review: null
+    qaSignoff: "PR#15 Kavya sign-off b14d23f"
+    review: "PR#15 Vikram APPROVED b14d23f"
     release: null
 - id: NFR-011
   title: Scalability path
@@ -252,8 +252,8 @@
     e2eTests: []
     prs:
     - feat/epic-8-hardening
-    qaSignoff: null
-    review: null
+    qaSignoff: "PR#15 Kavya sign-off b14d23f"
+    review: "PR#15 Vikram APPROVED b14d23f"
     release: null
 - id: LOG-002
   title: Correlation
@@ -274,8 +274,8 @@
     e2eTests: []
     prs:
     - feat/epic-8-hardening
-    qaSignoff: null
-    review: null
+    qaSignoff: "PR#15 Kavya sign-off b14d23f"
+    review: "PR#15 Vikram APPROVED b14d23f"
     release: null
 - id: LOG-003
   title: Business event logging
@@ -296,8 +296,8 @@
     e2eTests: []
     prs:
     - feat/epic-8-hardening
-    qaSignoff: null
-    review: null
+    qaSignoff: "PR#15 Kavya sign-off b14d23f"
+    review: "PR#15 Vikram APPROVED b14d23f"
     release: null
 - id: LOG-004
   title: Failure & anomaly logging
@@ -318,8 +318,8 @@
     e2eTests: []
     prs:
     - feat/epic-8-hardening
-    qaSignoff: null
-    review: null
+    qaSignoff: "PR#15 Kavya sign-off b14d23f"
+    review: "PR#15 Vikram APPROVED b14d23f"
     release: null
 - id: LOG-005
   title: Never-logged data
@@ -339,8 +339,8 @@
     e2eTests: []
     prs:
     - feat/epic-8-hardening
-    qaSignoff: null
-    review: null
+    qaSignoff: "PR#15 Kavya sign-off b14d23f"
+    review: "PR#15 Vikram APPROVED b14d23f"
     release: null
 - id: LOG-006
   title: Audit separation
@@ -358,8 +358,8 @@
     e2eTests: []
     prs:
     - feat/epic-8-hardening
-    qaSignoff: null
-    review: null
+    qaSignoff: "PR#15 Kavya sign-off b14d23f"
+    review: "PR#15 Vikram APPROVED b14d23f"
     release: null
 - id: RES-001
   title: Self-recovering services
@@ -379,8 +379,8 @@
     e2eTests: []
     prs:
     - feat/epic-8-hardening
-    qaSignoff: null
-    review: null
+    qaSignoff: "PR#15 Kavya sign-off b14d23f"
+    review: "PR#15 Vikram APPROVED b14d23f"
     release: null
 - id: RES-002
   title: Bounded automatic retries
@@ -400,8 +400,8 @@
     e2eTests: []
     prs:
     - feat/epic-8-hardening
-    qaSignoff: null
-    review: null
+    qaSignoff: "PR#15 Kavya sign-off b14d23f"
+    review: "PR#15 Vikram APPROVED b14d23f"
     release: null
 - id: RES-003
   title: Graceful degradation
@@ -422,8 +422,8 @@
     e2eTests: []
     prs:
     - feat/epic-8-hardening
-    qaSignoff: null
-    review: null
+    qaSignoff: "PR#15 Kavya sign-off b14d23f"
+    review: "PR#15 Vikram APPROVED b14d23f"
     release: null
 - id: RES-004
   title: Self-healing derived data
@@ -444,8 +444,8 @@
     e2eTests: []
     prs:
     - feat/epic-8-hardening
-    qaSignoff: null
-    review: null
+    qaSignoff: "PR#15 Kavya sign-off b14d23f"
+    review: "PR#15 Vikram APPROVED b14d23f"
     release: null
 - id: RES-005
   title: Health surfaces
@@ -465,8 +465,8 @@
     e2eTests: []
     prs:
     - feat/epic-8-hardening
-    qaSignoff: null
-    review: null
+    qaSignoff: "PR#15 Kavya sign-off b14d23f"
+    review: "PR#15 Vikram APPROVED b14d23f"
     release: null
 - id: RES-006
   title: Stuck-state detection & repair
@@ -484,8 +484,8 @@
     e2eTests: []
     prs:
     - feat/epic-8-hardening
-    qaSignoff: null
-    review: null
+    qaSignoff: "PR#15 Kavya sign-off b14d23f"
+    review: "PR#15 Vikram APPROVED b14d23f"
     release: null
 - id: RES-007
   title: Client-side self-healing
@@ -506,8 +506,8 @@
     e2eTests: []
     prs:
     - feat/epic-8-hardening
-    qaSignoff: null
-    review: null
+    qaSignoff: "PR#15 Kavya sign-off b14d23f"
+    review: "PR#15 Vikram APPROVED b14d23f"
     release: null
 - id: RES-008
   title: Self-healing events are observable
@@ -528,8 +528,8 @@
     e2eTests: []
     prs:
     - feat/epic-8-hardening
-    qaSignoff: null
-    review: null
+    qaSignoff: "PR#15 Kavya sign-off b14d23f"
+    review: "PR#15 Vikram APPROVED b14d23f"
     release: null
 - id: SEC-001
   title: Server-side authorization everywhere
@@ -549,8 +549,8 @@
     e2eTests: []
     prs:
     - feat/epic-8-hardening
-    qaSignoff: null
-    review: null
+    qaSignoff: "PR#15 Kavya sign-off b14d23f"
+    review: "PR#15 Vikram APPROVED b14d23f"
     release: null
 - id: SEC-002
   title: Public serializers are whitelists
@@ -570,8 +570,8 @@
     e2eTests: []
     prs:
     - feat/epic-8-hardening
-    qaSignoff: null
-    review: null
+    qaSignoff: "PR#15 Kavya sign-off b14d23f"
+    review: "PR#15 Vikram APPROVED b14d23f"
     release: null
 - id: SEC-003
   title: OTP protections
@@ -592,8 +592,8 @@
     e2eTests: []
     prs:
     - feat/epic-8-hardening
-    qaSignoff: null
-    review: null
+    qaSignoff: "PR#15 Kavya sign-off b14d23f"
+    review: "PR#15 Vikram APPROVED b14d23f"
     release: null
 - id: SEC-004
   title: General rate limiting
@@ -613,8 +613,8 @@
     e2eTests: []
     prs:
     - feat/epic-8-hardening
-    qaSignoff: null
-    review: null
+    qaSignoff: "PR#15 Kavya sign-off b14d23f"
+    review: "PR#15 Vikram APPROVED b14d23f"
     release: null
 - id: SEC-005
   title: Credential & secret hygiene
@@ -634,8 +634,8 @@
     e2eTests: []
     prs:
     - feat/epic-8-hardening
-    qaSignoff: null
-    review: null
+    qaSignoff: "PR#15 Kavya sign-off b14d23f"
+    review: "PR#15 Vikram APPROVED b14d23f"
     release: null
 - id: SEC-006
   title: Audit integrity
@@ -671,8 +671,8 @@
     e2eTests: []
     prs:
     - feat/epic-8-hardening
-    qaSignoff: null
-    review: null
+    qaSignoff: "PR#15 Kavya sign-off b14d23f"
+    review: "PR#15 Vikram APPROVED b14d23f"
     release: null
 - id: SEC-008
   title: Upload safety
@@ -728,8 +728,8 @@
     e2eTests: []
     prs:
     - feat/epic-8-hardening
-    qaSignoff: null
-    review: null
+    qaSignoff: "PR#15 Kavya sign-off b14d23f"
+    review: "PR#15 Vikram APPROVED b14d23f"
     release: null
 - id: UX-001
   title: Scoring screen (highest-stakes UI)
@@ -846,8 +846,8 @@
     e2eTests: []
     prs:
     - feat/epic-8-hardening
-    qaSignoff: null
-    review: null
+    qaSignoff: "PR#15 Kavya sign-off b14d23f"
+    review: "PR#15 Vikram APPROVED b14d23f"
     release: null
 - id: UX-007
   title: Loading & empty states
@@ -869,8 +869,8 @@
     e2eTests: []
     prs:
     - feat/epic-8-hardening
-    qaSignoff: null
-    review: null
+    qaSignoff: "PR#15 Kavya sign-off b14d23f"
+    review: "PR#15 Vikram APPROVED b14d23f"
     release: null
 - id: UX-008
   title: Language & readability
@@ -890,8 +890,8 @@
     e2eTests: []
     prs:
     - feat/epic-8-hardening
-    qaSignoff: null
-    review: null
+    qaSignoff: "PR#15 Kavya sign-off b14d23f"
+    review: "PR#15 Vikram APPROVED b14d23f"
     release: null
 - id: AUCTION-001
   title: Player pool

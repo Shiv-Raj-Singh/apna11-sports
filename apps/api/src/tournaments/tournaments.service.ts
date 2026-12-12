@@ -170,11 +170,17 @@ export class TournamentsService {
     return a;
   }
 
-  async editAnnouncement(actorId: string, tournamentId: string, announcementId: string, title: string, body: string) {
+  async editAnnouncement(actorId: string, tournamentId: string, announcementId: string, title?: string, body?: string) {
     await this.assertAdmin(actorId, tournamentId);
     const before = await this.prisma.announcement.findUnique({ where: { id: announcementId } });
     if (!before || before.tournamentId !== tournamentId) throw Errors.notFound("announcement");
-    const a = await this.prisma.announcement.update({ where: { id: announcementId }, data: { title, body } });
+    const a = await this.prisma.announcement.update({
+      where: { id: announcementId },
+      data: {
+        ...(title !== undefined ? { title } : {}),
+        ...(body !== undefined ? { body } : {}),
+      },
+    });
     await this.audit.record({ actorId, action: "announcement.updated", target: a.id, before, after: { title, body } });
     return a;
   }

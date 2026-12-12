@@ -50,6 +50,11 @@ class AnnounceDto {
   @IsString() @IsNotEmpty() body!: string;
 }
 
+class EditAnnouncementDto {
+  @IsString() @IsOptional() title?: string;
+  @IsString() @IsOptional() body?: string;
+}
+
 @Controller("tournaments")
 export class TournamentsController {
   constructor(private readonly svc: TournamentsService) {}
@@ -96,7 +101,7 @@ export class TournamentsController {
 
   @Patch(":id/announcements/:announcementId")
   @UseGuards(JwtAuthGuard)
-  async editAnnouncement(@Req() req: AuthedRequest, @Param("id") id: string, @Param("announcementId") announcementId: string, @Body() dto: AnnounceDto) {
+  async editAnnouncement(@Req() req: AuthedRequest, @Param("id") id: string, @Param("announcementId") announcementId: string, @Body() dto: EditAnnouncementDto) {
     return { ok: true, data: await this.svc.editAnnouncement(requireUserId(req), id, announcementId, dto.title, dto.body) };
   }
 

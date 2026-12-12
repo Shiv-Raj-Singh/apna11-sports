@@ -7,6 +7,7 @@ import {
 } from "@apna11/scoring-engine";
 import type {
   Delivery as EngineDelivery,
+  MatchCard,
   MatchContext,
   MatchPhase,
   MatchState,
@@ -76,11 +77,28 @@ function toEngineProfile(p: DbProfile): RulesProfile {
   };
 }
 
+/**
+ * The engine renders dismissal text with raw player ids ("c demo-p-05").
+ * Swap whitelisted names in before a card leaves the service — public
+ * views and the scorer console should never see ids.
+ */
+export function resolveCardNames(card: MatchCard, names: Map<string, string>): MatchCard {
+  for (const inn of card.innings) {
+    for (const b of inn.batsmen) {
+      if (!b.dismissalText) continue;
+      for (const [id, name] of names) {
+        if (b.dismissalText.includes(id)) b.dismissalText = b.dismissalText.split(id).join(name);
+      }
+    }
+  }
+  return card;
+}
+
 function resultMargin(r: MatchState["result"]): string | null {
   if (!r) return null;
   switch (r.type) {
-    case "winRuns": return `won by ${r.margin} runs`;
-    case "winWickets": return `won by ${r.margin} wickets`;
+    case "winRuns": return `won by ${r.margin} run${r.margin === 1 ? "" : "s"}`;
+    case "winWickets": return `won by ${r.margin} wicket${r.margin === 1 ? "" : "s"}`;
     case "tie": return "match tied";
     case "noResult": return "no result";
     case "abandoned": return "match abandoned";
@@ -217,8 +235,10 @@ export class ScoringService {
     state: MatchState,
     version: number,
     extra: Record<string, unknown>,
+    names?: Map<string, string>,
   ) {
-    this.rt.matchUpdate(m.id, { version, card: matchCard(state), ...extra });
+    const nm = names ?? (await this.playerNames(m));
+    this.rt.matchUpdate(m.id, { version, card: resolveCardNames(matchCard(state), nm), ...extra });
   }
 
   /**
@@ -236,7 +256,8 @@ export class ScoringService {
     if (existing) {
       if (existing.matchId !== matchId) throw Errors.forbidden();
       const state = await this.deriveState(m);
-      return { delivery: existing, version: m.version, card: matchCard(state), replayed: true };
+      const nm = await this.playerNames(m);
+      return { delivery: existing, version: m.version, card: resolveCardNames(matchCard(state), nm), replayed: true };
     }
 
     if (m.status !== "live" && m.status !== "inningsBreak") {
@@ -338,19 +359,20 @@ export class ScoringService {
         if (row) {
           const state = await this.deriveState(m);
           const fresh = await this.mustMatch(matchId);
-          return { delivery: row, version: fresh.version, card: matchCard(state), replayed: true };
+          const nm2 = await this.playerNames(m);
+          return { delivery: row, version: fresh.version, card: resolveCardNames(matchCard(state), nm2), replayed: true };
         }
       }
       throw e;
     }
 
     const names = await this.playerNames(m);
-    const card = matchCard(next);
+    const card = resolveCardNames(matchCard(next), names);
     await this.broadcast(m, next, input.expectedVersion + 1, {
       delivery: publicDelivery(saved),
       commentary: describeDelivery(engineDelivery, names),
       idempotencyKey: input.idempotencyKey,
-    });
+    }, names);
     await this.audit.record({
       actorId,
       action: "delivery.recorded",
@@ -412,16 +434,17 @@ export class ScoringService {
       return rewound;
     });
 
+    const undoNames = await this.playerNames(m);
     await this.broadcast(m, result, expectedVersion + 1, {
       undone: publicDelivery(last),
-    });
+    }, undoNames);
     await this.audit.record({
       actorId,
       action: "delivery.undo",
       target: matchId,
       after: { deliveryId: last.id, seq: last.seq },
     });
-    return { undone: last, version: expectedVersion + 1, card: matchCard(result) };
+    return { undone: last, version: expectedVersion + 1, card: resolveCardNames(matchCard(result), undoNames) };
   }
 
   /** SCORE-005/012: confirmed state + version for scorer resync. */
@@ -449,7 +472,7 @@ export class ScoringService {
     return {
       version: m.version,
       status: m.status,
-      card: matchCard(state),
+      card: resolveCardNames(matchCard(state), names),
       superOverPending: state.superOverPending,
       next: inn
         ? {
@@ -497,7 +520,8 @@ export class ScoringService {
   /** Derived card for the public match view (scorecard = derived view). */
   async publicCard(match: MatchWithProfile) {
     const state = await this.deriveState(match);
-    return matchCard(state);
+    const names = await this.playerNames(match);
+    return resolveCardNames(matchCard(state), names);
   }
 
   /** PUBLIC-003: reverse-chronological ball feed — auto text + scorer notes. */

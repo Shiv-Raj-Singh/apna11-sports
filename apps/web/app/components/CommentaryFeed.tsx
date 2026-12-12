@@ -23,7 +23,7 @@ export function CommentaryFeed({ rows }: { rows: CommentaryRow[] }) {
             )}
             <div className="flex items-baseline gap-3 py-1">
               <span className="w-12 shrink-0 font-mono text-xs text-slate-500">
-                {r.over}.{r.ball}
+                {r.over + 1}.{r.ball}
               </span>
               <span
                 className={`text-sm ${big ? "font-semibold text-slate-100" : "text-slate-300"} ${

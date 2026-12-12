@@ -42,7 +42,46 @@
     "statsLeaders": "Stats leaders",
     "mostRuns": "Most runs",
     "mostWickets": "Most wickets",
-    "qualified": "Q"
+    "qualified": "Q",
+    "register": "Register as a player",
+    "registering": "Registering…",
+    "registered": "Registered",
+    "registerError": "Registration failed — try again."
+  },
+  "manage": {
+    "title": "Manage tournament",
+    "deniedTitle": "No organizer access",
+    "denied": "This account has no organizer role for this tournament.",
+    "backToTournament": "Back to tournament",
+    "viewPublic": "View public page",
+    "registrations": "Pending registrations",
+    "queueEmpty": "No pending registrations.",
+    "approve": "Approve",
+    "reject": "Reject",
+    "approved": "Registration approved",
+    "rejected": "Registration rejected",
+    "fixtures": "Fixtures",
+    "generate": "Generate fixtures",
+    "generating": "Generating…",
+    "publish": "Publish fixtures",
+    "publishing": "Publishing…",
+    "generated": "Fixtures generated",
+    "published": "Fixtures published",
+    "fmtRoundRobin": "Round robin",
+    "fmtKnockout": "Knockout",
+    "fmtHybrid": "League + knockout",
+    "scorerIdPh": "scorer user id",
+    "assignScorer": "Assign scorer",
+    "scorerAssigned": "Scorer assigned",
+    "loadError": "Could not load this tournament.",
+    "actionError": "Action failed — try again.",
+    "manageLink": "Manage",
+    "results": "Results",
+    "resultsEmpty": "No finished matches yet.",
+    "computeResult": "Compute result",
+    "approveResult": "Approve result",
+    "resultApproved": "Result approved",
+    "awaitingResult": "Awaiting provisional result"
   },
   "table": {
     "team": "Team",
@@ -73,7 +112,7 @@
   },
   "auth": {
     "signIn": "Sign in",
-    "sub": "Scorer, organizer or admin — OTP to your phone.",
+    "sub": "Player, scorer, organizer or admin — OTP to your phone.",
     "phone": "Phone number",
     "code": "6-digit code",
     "send": "Send code",
@@ -84,6 +123,8 @@
   },
   "score": {
     "myMatches": "My matches",
+    "notScorerTitle": "No scorer access",
+    "notScorer": "This account has no scorer role — ask your tournament organizer to assign you to a match.",
     "noneAssigned": "No matches assigned to you yet — ask your tournament organizer.",
     "toss": "Toss",
     "tossWon": "{team} won the toss — chose to {decision}",
@@ -175,6 +216,8 @@
     "ctaScore": "Score a match",
     "ctaHow": "How it works",
     "liveNow": "live right now",
+    "liveKicker": "Happening now",
+    "liveHeading": "Live matches",
     "featuresKicker": "What you get",
     "featuresHeading": "A full tournament, in your pocket",
     "featuresSub": "From the first registration to the final scorecard — no spreadsheets, no WhatsApp score relays, no lost paper.",
@@ -192,7 +235,7 @@
     "features": {
       "live": {
         "title": "Ball-by-ball, live",
-        "body": "Every delivery lands on the public scorecard in under a second — score, overs, run rate, required rate."
+        "body": "Live ball-by-ball updates on the public scorecard — score, overs, run rate, required rate."
       },
       "scorecard": {
         "title": "Full scorecards",
@@ -204,7 +247,7 @@
       },
       "public": {
         "title": "No login to watch",
-        "body": "Share one link — anyone can open it on any phone. Login is only for scorers and organizers."
+        "body": "Share one link — anyone can open it on any phone. No login to watch; sign in to register as a player or manage scoring and tournaments."
       },
       "offline": {
         "title": "Works on village networks",
@@ -446,7 +489,7 @@
     "items": [
       {
         "q": "Do I need an account to watch?",
-        "a": "No. Every public page — live scores, scorecards, points tables, player stats — is open to anyone with the link. Accounts are only for scorers and organizers."
+        "a": "No. Every public page — live scores, scorecards, points tables, player stats — is open to anyone with the link. Sign in to register as a player or manage scoring and tournaments."
       },
       {
         "q": "What does it cost?",

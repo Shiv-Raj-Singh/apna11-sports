@@ -36,6 +36,19 @@ export default function ScoreHome() {
   if (error) return <p className="pt-10 text-sm text-red-400">{error}</p>;
   if (!me) return <p className="pt-10 text-sm text-slate-400">{t("states.loading")}…</p>;
 
+  const isScorer = me.roles.some((r) => r.role === "scorer");
+  if (!isScorer) {
+    return (
+      <div className="space-y-4 pt-6">
+        <h1 className="text-xl font-bold text-slate-100">{t("score.notScorerTitle")}</h1>
+        <p className="text-sm text-slate-400">{t("score.notScorer")}</p>
+        <Link href="/profile" className="inline-block rounded-xl bg-amber-500 px-4 py-2.5 text-sm font-semibold text-slate-950 hover:bg-amber-400">
+          {t("nav.profile")}
+        </Link>
+      </div>
+    );
+  }
+
   return (
     <div className="space-y-6">
       <header className="flex items-center justify-between">

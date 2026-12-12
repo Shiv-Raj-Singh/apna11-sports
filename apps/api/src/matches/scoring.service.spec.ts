@@ -270,6 +270,28 @@ describe("ScoringService innings/match boundary", () => {
   });
 });
 
+describe("ScoringService.publicCard names", () => {
+  it("dismissal text resolves fielder ids to whitelisted names; FoW carries the over", async () => {
+    const db = prismaMock();
+    const { svc } = setup(db);
+    await seedLiveMatch(db);
+    await svc.recordDelivery("u-scorer", "m1", ball(1, 0, {
+      runsOffBat: 4,
+    }));
+    await svc.recordDelivery("u-scorer", "m1", ball(2, 0, {
+      strikerId: "pa1", nonStrikerId: "pa2", // 4 runs -> no rotation
+      runsOffBat: 0,
+      wicket: { kind: "caught", outPlayerId: "pa1", fielderIds: ["pb2"] },
+    }));
+    const m = await db.match.findUnique({ where: { id: "m1" }, include: { rulesProfile: true } });
+    const card = await svc.publicCard(m as never);
+    const inn = card.innings[0]!;
+    const out = inn.batsmen.find((b) => b.playerId === "pa1");
+    expect(out?.dismissalText).toBe("c PB2");
+    expect(inn.fallOfWickets[0]).toMatchObject({ playerId: "pa1", over: "1.2" });
+  });
+});
+
 describe("ScoringService.undo", () => {
   it("SCORE-009: reversal voids latest delivery; replay equals prior state", async () => {
     const db = prismaMock();

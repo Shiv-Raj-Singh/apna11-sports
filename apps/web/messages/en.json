@@ -1,0 +1,11 @@
+{
+  "app": {
+    "name": "Apna11 Sports",
+    "tagline": "Village cricket tournaments, live"
+  },
+  "home": {
+    "heading": "Apna11 Sports",
+    "sub": "Live scores, tournaments and players — free for every village.",
+    "status": "Under construction — MVP in progress"
+  }
+}

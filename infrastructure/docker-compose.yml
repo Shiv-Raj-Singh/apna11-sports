@@ -1,0 +1,22 @@
+# Local dev Postgres only — no credentials here are real secrets.
+# Prod DB is Neon Free (deployment-strategy.md); nothing else runs in containers.
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: apna11
+      POSTGRES_PASSWORD: apna11_dev_local
+      POSTGRES_DB: apna11
+    ports:
+      - "5432:5432"
+    volumes:
+      - apna11_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U apna11"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  apna11_pgdata:

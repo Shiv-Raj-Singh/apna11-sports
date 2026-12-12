@@ -55,6 +55,7 @@ the prefix, never reused (deprecated IDs stay reserved).
 | SEC | Security & privacy requirements | `specs/cross-cutting/security-privacy.md` |
 | UX | UI/UX requirements | `specs/cross-cutting/ui-ux.md` |
 | RES | Resilience & self-healing | `specs/cross-cutting/resilience.md` |
+| DEMO | Demo environment & seed data | `specs/operations/demo-environment.md` |
 | LOG | Logging & observability | `specs/cross-cutting/observability.md` |
 | FEE | Fees & pricing layer | `specs/domains/fees-pricing.md` |
 

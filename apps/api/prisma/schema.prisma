@@ -1,0 +1,348 @@
+// Apna11 Sports — base schema per specs/architecture/database-design.md (SPEC-DB, Approved).
+// snake_case via @@map/@map; uuid PKs; created_at/updated_at; no cascade
+// deletes on historical data — status fields instead.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ---------- identity & access ----------
+
+model User {
+  id        String   @id @default(uuid())
+  phone     String   @unique
+  name      String
+  status    String   @default("active") // active | suspended
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  playerProfile  PlayerProfile?
+  sessions       Session[]
+  roleGrants     RoleGrant[]
+  auditEvents    AuditEvent[]       @relation("AuditActor")
+  ownedTeams     Team[]             @relation("TeamOwner")
+  scorerMatches  Match[]            @relation("ActiveScorer")
+  approvedResults MatchResult[]     @relation("ResultApprover")
+
+  @@map("users")
+}
+
+model Session {
+  id            String   @id @default(uuid())
+  userId        String   @map("user_id")
+  refreshFamily String   @map("refresh_family")
+  expiresAt     DateTime @map("expires_at")
+  revokedAt     DateTime? @map("revoked_at")
+  createdAt     DateTime @default(now()) @map("created_at")
+  updatedAt     DateTime @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@index([userId])
+  @@map("sessions")
+}
+
+model OtpChallenge {
+  id        String    @id @default(uuid())
+  phoneHash String    @map("phone_hash")
+  codeHash  String    @map("code_hash")
+  expiresAt DateTime  @map("expires_at")
+  attempts  Int       @default(0)
+  usedAt    DateTime? @map("used_at")
+  createdAt DateTime  @default(now()) @map("created_at")
+
+  @@index([phoneHash])
+  @@map("otp_challenges")
+}
+
+model RoleGrant {
+  id        String   @id @default(uuid())
+  userId    String   @map("user_id")
+  role      String   // organizer | scorer | player | viewer
+  scopeType String   @map("scope_type") // tournament | match | global
+  scopeId   String   @map("scope_id")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@index([userId, scopeType, scopeId])
+  @@map("role_grants")
+}
+
+model PlayerProfile {
+  id           String   @id @default(uuid())
+  userId       String   @unique @map("user_id")
+  photoUrl     String?  @map("photo_url")
+  village      String?
+  battingStyle String?  @map("batting_style")
+  bowlingStyle String?  @map("bowling_style")
+  category     String?  // batsman | bowler | allrounder | keeper
+  dob          DateTime?
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  user           User                     @relation(fields: [userId], references: [id])
+  registrations  TournamentRegistration[]
+  squadEntries   SquadMember[]
+
+  @@map("player_profiles")
+}
+
+// ---------- tournaments, teams, squads ----------
+
+model TournamentSeries {
+  id        String   @id @default(uuid())
+  name      String
+  village   String?
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  tournaments Tournament[]
+
+  @@map("tournament_series")
+}
+
+model RulesProfile {
+  id             String  @id @default(uuid())
+  name           String
+  oversPerInnings Int    @map("overs_per_innings")
+  ballsPerOver   Int     @default(6) @map("balls_per_over")
+  playersPerSide Int     @default(11) @map("players_per_side")
+  bowlerOverCap  Int     @map("bowler_over_cap")
+  wideRuns       Int     @default(1) @map("wide_runs")
+  wideRebowl     Boolean @default(true) @map("wide_rebowl")
+  noBallRuns     Int     @default(1) @map("no_ball_runs")
+  noBallRebowl   Boolean @default(true) @map("no_ball_rebowl")
+  freeHit        Boolean @default(true) @map("free_hit")
+  lbwEnabled     Boolean @default(false) @map("lbw_enabled")
+  lastManBatting Boolean @default(false) @map("last_man_batting")
+  createdAt      DateTime @default(now()) @map("created_at")
+  updatedAt      DateTime @updatedAt @map("updated_at")
+
+  tournaments Tournament[]
+  matches     Match[]
+
+  @@map("rules_profiles")
+}
+
+model Tournament {
+  id             String   @id @default(uuid())
+  seriesId       String?  @map("series_id")
+  name           String
+  season         String?
+  status         String   @default("draft") // draft | open | live | completed
+  rulesProfileId String   @map("rules_profile_id")
+  config         Json?    // squad size, points, format — RULE-002/TOURNAMENT-*
+  createdAt      DateTime @default(now()) @map("created_at")
+  updatedAt      DateTime @updatedAt @map("updated_at")
+
+  series        TournamentSeries?       @relation(fields: [seriesId], references: [id])
+  rulesProfile  RulesProfile            @relation(fields: [rulesProfileId], references: [id])
+  venues        Venue[]
+  registrations TournamentRegistration[]
+  teams         Team[]
+  matches       Match[]
+  announcements Announcement[]
+
+  @@map("tournaments")
+}
+
+model Venue {
+  id           String   @id @default(uuid())
+  tournamentId String   @map("tournament_id")
+  name         String
+  locality     String?
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  tournament Tournament @relation(fields: [tournamentId], references: [id])
+  matches    Match[]
+
+  @@map("venues")
+}
+
+model TournamentRegistration {
+  id           String   @id @default(uuid())
+  tournamentId String   @map("tournament_id")
+  playerId     String   @map("player_id")
+  status       String   @default("pending") // pending | approved | rejected
+  reason       String?
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  tournament Tournament    @relation(fields: [tournamentId], references: [id])
+  player     PlayerProfile @relation(fields: [playerId], references: [id])
+
+  @@unique([tournamentId, playerId])
+  @@map("tournament_registrations")
+}
+
+model Team {
+  id           String   @id @default(uuid())
+  tournamentId String   @map("tournament_id")
+  name         String
+  code         String
+  logoUrl      String?  @map("logo_url")
+  ownerId      String?  @map("owner_id")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  tournament   Tournament    @relation(fields: [tournamentId], references: [id])
+  owner        User?         @relation("TeamOwner", fields: [ownerId], references: [id])
+  squadMembers SquadMember[]
+  homeMatches  Match[]       @relation("TeamA")
+  awayMatches  Match[]       @relation("TeamB")
+  playingXi    PlayingXi[]
+
+  @@unique([tournamentId, name])
+  @@map("teams")
+}
+
+model SquadMember {
+  id        String   @id @default(uuid())
+  teamId    String   @map("team_id")
+  playerId  String   @map("player_id")
+  jerseyNo  Int?     @map("jersey_no")
+  status    String   @default("active") // active | withdrawn
+  createdAt DateTime @default(now()) @map("created_at")
+
+  team   Team          @relation(fields: [teamId], references: [id])
+  player PlayerProfile @relation(fields: [playerId], references: [id])
+
+  @@unique([teamId, playerId])
+  @@map("squad_members")
+}
+
+model PlayingXi {
+  id       String @id @default(uuid())
+  matchId  String @map("match_id")
+  teamId   String @map("team_id")
+  playerId String @map("player_id")
+  role     String? // captain | keeper | player
+
+  match Match @relation(fields: [matchId], references: [id])
+  team  Team  @relation(fields: [teamId], references: [id])
+
+  @@unique([matchId, teamId, playerId])
+  @@map("playing_xi")
+}
+
+// ---------- matches & scoring ----------
+
+model Match {
+  id             String    @id @default(uuid())
+  tournamentId   String    @map("tournament_id")
+  stage          String    @default("league") // league | knockout | final
+  round          Int?
+  teamAId        String    @map("team_a_id")
+  teamBId        String    @map("team_b_id")
+  venueId        String?   @map("venue_id")
+  startsAt       DateTime? @map("starts_at")
+  status         String    @default("scheduled") // scheduled | live | completed | abandoned
+  version        Int       @default(0) // optimistic lock
+  activeScorerId String?   @map("active_scorer_id")
+  rulesProfileId String    @map("rules_profile_id") // pinned per match — RULE-014
+  createdAt      DateTime  @default(now()) @map("created_at")
+  updatedAt      DateTime  @updatedAt @map("updated_at")
+
+  tournament   Tournament    @relation(fields: [tournamentId], references: [id])
+  teamA        Team          @relation("TeamA", fields: [teamAId], references: [id])
+  teamB        Team          @relation("TeamB", fields: [teamBId], references: [id])
+  venue        Venue?        @relation(fields: [venueId], references: [id])
+  activeScorer User?         @relation("ActiveScorer", fields: [activeScorerId], references: [id])
+  rulesProfile RulesProfile  @relation(fields: [rulesProfileId], references: [id])
+  deliveries   Delivery[]
+  events       MatchEvent[]
+  result       MatchResult?
+  playingXi    PlayingXi[]
+
+  @@index([tournamentId])
+  @@map("matches")
+}
+
+model Delivery {
+  id             String   @id @default(uuid())
+  matchId        String   @map("match_id")
+  innings        Int
+  over           Int
+  ball           Int
+  strikerId      String?  @map("striker_id")
+  nonStrikerId   String?  @map("non_striker_id")
+  bowlerId       String?  @map("bowler_id")
+  runs           Int      @default(0)
+  extras         Json?    // { type, runs } — byes/leg-byes manual per D-011
+  wicket         Json?    // { kind, outPlayerId, fielderId }
+  idempotencyKey String   @unique @map("idempotency_key")
+  undoneBy       String?  @map("undone_by")
+  createdAt      DateTime @default(now()) @map("created_at")
+
+  match Match @relation(fields: [matchId], references: [id])
+
+  @@index([matchId])
+  @@map("deliveries")
+}
+
+model MatchEvent {
+  id      String   @id @default(uuid())
+  matchId String   @map("match_id")
+  seq     Int
+  type    String   // toss | innings_break | interruption | reversal | scorer_change
+  payload Json?
+  at      DateTime @default(now())
+
+  match Match @relation(fields: [matchId], references: [id])
+
+  @@unique([matchId, seq])
+  @@index([matchId, seq])
+  @@map("match_events")
+}
+
+model MatchResult {
+  id          String    @id @default(uuid())
+  matchId     String    @unique @map("match_id")
+  winnerId    String?   @map("winner_id")
+  margin      String?
+  status      String    @default("provisional") // provisional | approved
+  approvedBy  String?   @map("approved_by")
+  approvedAt  DateTime? @map("approved_at")
+  createdAt   DateTime  @default(now()) @map("created_at")
+
+  match    Match @relation(fields: [matchId], references: [id])
+  approver User? @relation("ResultApprover", fields: [approvedBy], references: [id])
+
+  @@map("match_results")
+}
+
+// ---------- derived & ops ----------
+
+model Announcement {
+  id           String    @id @default(uuid())
+  tournamentId String    @map("tournament_id")
+  title        String
+  body         String
+  publishedAt  DateTime? @map("published_at")
+  createdAt    DateTime  @default(now()) @map("created_at")
+
+  tournament Tournament @relation(fields: [tournamentId], references: [id])
+
+  @@map("announcements")
+}
+
+model AuditEvent {
+  id        String   @id @default(uuid())
+  actorId   String?  @map("actor_id")
+  action    String
+  target    String?
+  before    Json?
+  after     Json?
+  at        DateTime @default(now())
+
+  actor User? @relation("AuditActor", fields: [actorId], references: [id])
+
+  @@index([actorId])
+  @@map("audit_events")
+}

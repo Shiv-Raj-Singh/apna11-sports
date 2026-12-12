@@ -141,3 +141,13 @@ Future Enhancement items (auction, last-man, gateway, rankings) remain
 class FE — approved designs, not MVP scope.
 Affects: every requirement (155 Approved, 10 parked FE); all spec
 frontmatter → Approved.
+
+### D-015 — 2026-12-12 — Demo environment & seed data requirements
+
+Decision: the app must be locally demonstrable before any deployment.
+A seeded demo tournament (≥4 teams × 11 players, realistic village
+names, stats, one live match with running scorecard, believable
+results) ships as first-class requirements DEMO-001..006. Production
+seeding opt-in via env flag. Pre-deployment = PO runs both servers
+locally and clicks through the demo.
+Affects: new spec `specs/operations/demo-environment.md`; DEMO prefix.

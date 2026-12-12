@@ -2968,3 +2968,111 @@
     qaSignoff: null
     review: null
     release: null
+- id: DEMO-001
+  title: Complete demo tournament dataset
+  spec: specs/operations/demo-environment.md
+  status: Approved
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: DEMO-002
+  title: Realistic player profiles
+  spec: specs/operations/demo-environment.md
+  status: Approved
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: DEMO-003
+  title: Live match in progress
+  spec: specs/operations/demo-environment.md
+  status: Approved
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: DEMO-004
+  title: Believable results spread
+  spec: specs/operations/demo-environment.md
+  status: Approved
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: DEMO-005
+  title: Local runbook & pre-deployment check
+  spec: specs/operations/demo-environment.md
+  status: Approved
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: DEMO-006
+  title: Demo data is marked and idempotent
+  spec: specs/operations/demo-environment.md
+  status: Approved
+  priority: P1
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null

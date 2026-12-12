@@ -259,20 +259,26 @@ model Match {
   tournamentId   String    @map("tournament_id")
   stage          String    @default("league") // league | knockout | final
   round          Int?
-  teamAId        String    @map("team_a_id")
-  teamBId        String    @map("team_b_id")
+  teamAId        String?   @map("team_a_id")
+  teamBId        String?   @map("team_b_id")
   venueId        String?   @map("venue_id")
   startsAt       DateTime? @map("starts_at")
-  status         String    @default("scheduled") // scheduled | live | completed | abandoned
+  status         String    @default("scheduled") // scheduled|toss|live|inningsBreak|completed|abandoned|noResult|resultApproved
   version        Int       @default(0) // optimistic lock
   activeScorerId String?   @map("active_scorer_id")
   rulesProfileId String    @map("rules_profile_id") // pinned per match — RULE-014
+  tossWinnerId   String?   @map("toss_winner_id")
+  tossDecision   String?   @map("toss_decision") // bat | field
+  teamASource    String?   @map("team_a_source") // seed:N | W:<matchId> | L:<matchId> (knockout placeholders)
+  teamBSource    String?   @map("team_b_source")
+  publishedAt    DateTime? @map("published_at") // fixture Draft until published (FIXTURE-002)
+  stageLabel     String?   @map("stage_label")
   createdAt      DateTime  @default(now()) @map("created_at")
   updatedAt      DateTime  @updatedAt @map("updated_at")
 
   tournament   Tournament    @relation(fields: [tournamentId], references: [id])
-  teamA        Team          @relation("TeamA", fields: [teamAId], references: [id])
-  teamB        Team          @relation("TeamB", fields: [teamBId], references: [id])
+  teamA        Team?         @relation("TeamA", fields: [teamAId], references: [id])
+  teamB        Team?         @relation("TeamB", fields: [teamBId], references: [id])
   venue        Venue?        @relation(fields: [venueId], references: [id])
   activeScorer User?         @relation("ActiveScorer", fields: [activeScorerId], references: [id])
   rulesProfile RulesProfile  @relation(fields: [rulesProfileId], references: [id])

@@ -17,6 +17,8 @@ interface Query {
 
 function matches(row: Row, where: Where): boolean {
   return Object.entries(where).every(([k, v]) => {
+    if (k === "OR") return (v as Where[]).some((w) => matches(row, w));
+    if (k === "AND") return (v as Where[]).every((w) => matches(row, w));
     if (v === null || typeof v !== "object") return row[k] === v;
     const cond = v as Row;
     if ("gt" in cond) return (row[k] as Date) > (cond.gt as Date);
@@ -35,8 +37,13 @@ function applyOrder(rows: Row[], orderBy?: Row | Row[]): Row[] {
   if (!spec) return rows;
   const [key, dir] = Object.entries(spec)[0] as [string, string];
   return [...rows].sort((a, b) => {
-    const av = a[key] as Date, bv = b[key] as Date;
-    const diff = av instanceof Date ? av.getTime() - bv.getTime() : 0;
+    const av = a[key], bv = b[key];
+    const diff =
+      av instanceof Date && bv instanceof Date
+        ? av.getTime() - bv.getTime()
+        : typeof av === "number" && typeof bv === "number"
+          ? av - bv
+          : 0;
     return dir === "desc" ? -diff : diff;
   });
 }
@@ -100,15 +107,24 @@ class Table {
     const row = this.query(q)[0] ?? null;
     return Promise.resolve(row && q.include ? this.withIncludes(row, q.include) : row);
   }
+  private applyData(row: Row, data: Row) {
+    for (const [k, v] of Object.entries(data)) {
+      if (v && typeof v === "object" && "increment" in (v as Row)) {
+        row[k] = ((row[k] as number) ?? 0) + ((v as Row).increment as number);
+      } else {
+        row[k] = v;
+      }
+    }
+  }
   update({ where, data }: { where: Where; data: Row }) {
     const i = this.rows.findIndex((r) => matches(r, where));
     if (i < 0) throw new Error(`${this.name}: not found`);
-    Object.assign(this.rows[i] as Row, data);
+    this.applyData(this.rows[i] as Row, data);
     return Promise.resolve(this.rows[i]);
   }
   updateMany({ where, data }: { where: Where; data: Row }) {
     const hits = this.rows.filter((r) => matches(r, where));
-    hits.forEach((r) => Object.assign(r, data));
+    hits.forEach((r) => this.applyData(r, data));
     return Promise.resolve({ count: hits.length });
   }
   deleteMany({ where }: { where: Where }) {
@@ -145,7 +161,9 @@ export class PrismaMock {
   roleGrant = new Table("grant");
   playerProfile = new Table("profile");
   auditEvent = new Table("audit");
-  match = new Table("match");
+  match = new Table("match", { status: "scheduled", version: 0, publishedAt: null });
+  matchEvent = new Table("matchEvent");
+  matchResult = new Table("matchResult", { status: "provisional" });
   tournament = new Table("tournament", { status: "draft" });
   team = new Table("team", { status: "pending" });
   rulesProfile = new Table("rulesProfile");

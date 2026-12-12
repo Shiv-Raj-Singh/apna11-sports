@@ -8,13 +8,24 @@ import en from "../../messages/en.json";
 
 type Dict = Record<string, unknown>;
 
-export function t(path: string, vars?: Record<string, string | number>): string {
-  let node: unknown = en as Dict;
+function node(path: string): unknown {
+  let cur: unknown = en as Dict;
   for (const part of path.split(".")) {
-    if (!node || typeof node !== "object") return path;
-    node = (node as Dict)[part];
+    if (!cur || typeof cur !== "object") return undefined;
+    cur = (cur as Dict)[part];
   }
-  if (typeof node !== "string") return path;
-  if (!vars) return node;
-  return node.replace(/\{(\w+)\}/g, (_, k: string) => String(vars[k] ?? `{${k}}`));
+  return cur;
+}
+
+export function t(path: string, vars?: Record<string, string | number>): string {
+  const value = node(path);
+  if (typeof value !== "string") return path;
+  if (!vars) return value;
+  return value.replace(/\{(\w+)\}/g, (_, k: string) => String(vars[k] ?? `{${k}}`));
+}
+
+/** Structured copy (arrays/objects) — steps, FAQ items, feature lists. */
+export function tList<T>(path: string): T[] {
+  const value = node(path);
+  return Array.isArray(value) ? (value as T[]) : [];
 }

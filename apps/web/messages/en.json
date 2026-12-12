@@ -6,7 +6,11 @@
   "nav": {
     "tournaments": "Tournaments",
     "score": "Score",
-    "signIn": "Sign in"
+    "signIn": "Sign in",
+    "features": "Features",
+    "howItWorks": "How it works",
+    "docs": "Docs",
+    "about": "About"
   },
   "home": {
     "heading": "Apna11 Sports",
@@ -160,5 +164,333 @@
     "confirm": "Confirm",
     "cancel": "Cancel",
     "crossed": "Batters crossed before the wicket"
+  },
+  "landing": {
+    "kicker": "Free for every village",
+    "headline1": "Every ball.",
+    "headline2": "Every village. Live.",
+    "sub": "Apna11 turns a phone into a cricket scoreboard — one scorer taps the delivery, and every fan, player and family member watches it live, ball by ball, for free.",
+    "ctaWatch": "Watch live cricket",
+    "ctaScore": "Score a match",
+    "ctaHow": "How it works",
+    "liveNow": "live right now",
+    "featuresKicker": "What you get",
+    "featuresHeading": "A full tournament, in your pocket",
+    "featuresSub": "From the first registration to the final scorecard — no spreadsheets, no WhatsApp score relays, no lost paper.",
+    "howKicker": "How it works",
+    "howHeading": "Three taps to live",
+    "howSub": "No training needed. If you can send a message, you can score a match.",
+    "step1Title": "Create the tournament",
+    "step1Body": "An organizer sets up the tournament, approves teams and players, and publishes fixtures — league, knockout or both.",
+    "step2Title": "Scorer taps the ball",
+    "step2Body": "An assigned scorer records every delivery on the phone — runs, wides, no-balls, wickets. The engine does the maths.",
+    "step3Title": "Everyone watches live",
+    "step3Body": "Fans open the match link and see the scorecard move ball by ball — commentary, fall of wickets, the lot. No login.",
+    "boardKicker": "On the board",
+    "boardHeading": "Tournaments",
+    "features": {
+      "live": {
+        "title": "Ball-by-ball, live",
+        "body": "Every delivery lands on the public scorecard in under a second — score, overs, run rate, required rate."
+      },
+      "scorecard": {
+        "title": "Full scorecards",
+        "body": "Batting, bowling, fall of wickets and partnerships — the same detail a professional scorer keeps."
+      },
+      "table": {
+        "title": "Points table & stats",
+        "body": "Net run rate computed correctly (all-out counts the full quota), top scorers and wicket-takers, player of the match."
+      },
+      "public": {
+        "title": "No login to watch",
+        "body": "Share one link — anyone can open it on any phone. Login is only for scorers and organizers."
+      },
+      "offline": {
+        "title": "Works on village networks",
+        "body": "Installable as an app, pages stay light, and the scorer's queue survives a dropped signal."
+      },
+      "roles": {
+        "title": "Roles that fit",
+        "body": "Organizer, scorer, player, fan — each sees exactly what they should, nothing they shouldn't."
+      }
+    }
+  },
+  "about": {
+    "title": "About Apna11 Sports",
+    "kicker": "Why this exists",
+    "lede": "Village cricket is where most of the game is actually played — and most of it disappears. Scores live on paper, results travel by word of mouth, and the best innings nobody saw is forgotten by Monday.",
+    "p1": "Apna11 Sports exists to fix that. It is a tournament platform built for the way local cricket actually works: one scorer on a phone at the ground, and everyone else — teammates, families, the whole village — watching every ball live wherever they are.",
+    "p2": "The platform is deliberately simple. Public viewing needs no account, the scoring screen is designed to be used standing in the sun, and the whole thing is free for village tournaments.",
+    "whoKicker": "Who it is for",
+    "whoHeading": "Built for the whole ground",
+    "fans": {
+      "title": "Fans & families",
+      "body": "Open a link, watch your village's match live — scorecard, commentary, points table. No sign-up, ever."
+    },
+    "players": {
+      "title": "Players",
+      "body": "Your innings is recorded properly — career stats, player card, tournament history that survives the season."
+    },
+    "scorers": {
+      "title": "Scorers",
+      "body": "One phone, one thumb. The delivery pad handles extras, wickets and strike rotation; undo fixes honest mistakes."
+    },
+    "organizers": {
+      "title": "Organizers",
+      "body": "Run the whole tournament from a phone — teams, approvals, fixtures, announcements, results."
+    },
+    "principlesKicker": "Principles",
+    "principlesHeading": "How it is built",
+    "principle1": {
+      "title": "Free for villages",
+      "body": "Public viewing and core tournament features cost nothing."
+    },
+    "principle2": {
+      "title": "Phone-first",
+      "body": "Designed for a 6-inch screen on a flaky 4G connection, not a desktop."
+    },
+    "principle3": {
+      "title": "Data belongs to the community",
+      "body": "Scorecards, stats and history stay public and shareable."
+    }
+  },
+  "how": {
+    "title": "How it works",
+    "kicker": "Start to finish",
+    "lede": "From an empty tournament to a full points table — here is the whole journey.",
+    "steps": [
+      {
+        "title": "Create the tournament",
+        "body": "An organizer names the tournament, sets the format — league, knockout or league-then-knockout — the overs per innings, and the venues."
+      },
+      {
+        "title": "Teams and players register",
+        "body": "Players register with a phone number. Teams submit squads; the organizer approves them. Nobody plays who isn't registered."
+      },
+      {
+        "title": "Fixtures are generated",
+        "body": "The fixture engine builds the schedule — round-robin league games, then semi-finals and the final that reference earlier results automatically."
+      },
+      {
+        "title": "A scorer is assigned",
+        "body": "Each match gets a scorer. On match day they capture the toss, lock the playing XI, and the match goes live."
+      },
+      {
+        "title": "Every ball is recorded",
+        "body": "The delivery pad covers runs, wides, no-balls, byes, leg-byes and every dismissal. Strike rotation, over counts and bowler limits are automatic."
+      },
+      {
+        "title": "The world watches",
+        "body": "The public match page updates live — scorecard, ball-by-ball commentary, fall of wickets. Share the link; anyone can open it."
+      },
+      {
+        "title": "The table updates itself",
+        "body": "When the result is approved, standings, net run rate, top scorers and player of the match all update — no spreadsheet required."
+      }
+    ],
+    "ctaTitle": "Ready to watch?",
+    "ctaBody": "Live matches and recent results are on the home page — no account needed.",
+    "ctaButton": "See live cricket"
+  },
+  "features": {
+    "title": "Features",
+    "kicker": "Everything included",
+    "lede": "One platform covers the whole tournament — watching, scoring and organizing.",
+    "watchKicker": "For fans",
+    "watchHeading": "Watch",
+    "watch": [
+      {
+        "title": "Live scorecard",
+        "body": "Ball-by-ball updates, current partnership, required run rate — refreshed the moment the scorer taps."
+      },
+      {
+        "title": "Commentary feed",
+        "body": "Every delivery described — 'Ramesh Yadav to Suresh Kumar, FOUR through covers'."
+      },
+      {
+        "title": "Tournament hub",
+        "body": "Fixtures, results, teams, announcements and the points table for every tournament."
+      },
+      {
+        "title": "Player pages",
+        "body": "Career batting and bowling numbers across every match the platform has scored."
+      },
+      {
+        "title": "Shareable links",
+        "body": "One short link per match — paste it in the village WhatsApp group and done."
+      }
+    ],
+    "scoreKicker": "For scorers",
+    "scoreHeading": "Score",
+    "score": [
+      {
+        "title": "Delivery pad",
+        "body": "Runs grid, wide and no-ball sub-pads, wicket panel — designed for one thumb in sunlight."
+      },
+      {
+        "title": "Smart pickers",
+        "body": "Dismissed batsmen are filtered out, the previous bowler is excluded at over start — fewer mistakes."
+      },
+      {
+        "title": "Undo",
+        "body": "Mis-tapped? Undo walks the match back one delivery at a time, safely."
+      },
+      {
+        "title": "Offline resilience",
+        "body": "A dropped signal doesn't lose a ball — failed deliveries queue and sync when the network returns."
+      },
+      {
+        "title": "Match control",
+        "body": "Toss, playing XI, interruptions, innings break, result — the scorer runs the whole match clock."
+      }
+    ],
+    "orgKicker": "For organizers",
+    "orgHeading": "Organize",
+    "org": [
+      {
+        "title": "Tournament setup",
+        "body": "Format, overs, venues, registration windows, rules — configured once, enforced everywhere."
+      },
+      {
+        "title": "Approvals",
+        "body": "Players and teams request to join; the organizer approves or rejects. No unregistered ringers."
+      },
+      {
+        "title": "Fixture engine",
+        "body": "Round-robin plus knockout bracket with automatic 'Winner of Semi Final 1' progression."
+      },
+      {
+        "title": "Result approval",
+        "body": "The organizer confirms each result — only then does the points table move."
+      },
+      {
+        "title": "Announcements",
+        "body": "Publish ground changes and schedule updates straight to the tournament page."
+      }
+    ]
+  },
+  "docs": {
+    "title": "Documentation",
+    "kicker": "Guides",
+    "lede": "Everything you need to score a match, run a tournament, or understand the numbers.",
+    "scoringTitle": "Scorer's guide",
+    "scoringBody": "Logging in, your matches, the delivery pad, wickets, undo, interruptions and finishing the game.",
+    "orgTitle": "Organizer's guide",
+    "orgBody": "Creating a tournament, approving teams, generating fixtures, announcements and approving results.",
+    "rulesTitle": "Scoring rules",
+    "rulesBody": "How runs, extras, dismissals, overs and net run rate are counted — the exact rules the engine follows.",
+    "faqTitle": "FAQ",
+    "faqBody": "Do I need an account? Does it work offline? What does it cost? The common questions, answered.",
+    "open": "Open guide"
+  },
+  "docsScoring": {
+    "title": "Scorer's guide",
+    "kicker": "Docs",
+    "lede": "You are the most important person at the ground. This is everything you need to know.",
+    "s1title": "1. Sign in",
+    "s1body": "Open the app, tap Sign in, and enter your phone number. You will get a one-time code — enter it and you are in. No password to remember.",
+    "s2title": "2. Find your match",
+    "s2body": "The Score screen lists every match you are assigned to. If a match is missing, ask the organizer to assign you as scorer.",
+    "s3title": "3. Toss and playing XI",
+    "s3body": "Before the first ball: record who won the toss and what they chose, then lock each team's playing XI. The match cannot start without them.",
+    "s4title": "4. The delivery pad",
+    "s4body": "One tap per ball. The runs grid is for runs off the bat; Wide and No Ball open sub-pads for the extra run plus any further runs; Wicket opens the dismissal panel where you pick how and who.",
+    "s5title": "5. Strike and overs",
+    "s5body": "The engine handles strike rotation — odd runs swap the batsmen, the non-striker faces the next over automatically. You only pick new batsmen after wickets and the bowler at each over.",
+    "s6title": "6. Mistakes and interruptions",
+    "s6body": "Undo removes the last delivery completely — wrong score, wrong batsman, whatever. For rain or other stops, Pause the match and Resume when play restarts.",
+    "s7title": "7. Bad signal?",
+    "s7body": "Keep scoring. Deliveries that fail to send are queued on your phone and sync automatically when the network returns — you will see the queued count on the score strip.",
+    "s8title": "8. Finishing",
+    "s8body": "When the match ends, compute the result — the engine states the winner and margin. The organizer approves it, and the points table updates."
+  },
+  "docsOrganizers": {
+    "title": "Organizer's guide",
+    "kicker": "Docs",
+    "lede": "Run an entire tournament from your phone.",
+    "s1title": "1. Create the tournament",
+    "s1body": "Name, season, format (league, knockout, or league then knockout), overs per innings, and venues. Draft tournaments stay invisible to the public until you publish.",
+    "s2title": "2. Approve teams and players",
+    "s2body": "Registration requests come to you. Approve the real teams, reject the rest — only approved squads can be picked in a playing XI.",
+    "s3title": "3. Generate fixtures",
+    "s3body": "The fixture engine builds the round-robin and, for knockout formats, the semi-finals and final with automatic winner/runner-up references.",
+    "s4title": "4. Assign scorers",
+    "s4body": "Every match needs a scorer — assign one per match or give a scorer tournament-wide scope so they can cover everything.",
+    "s5title": "5. Publish and announce",
+    "s5body": "Publishing makes fixtures, teams and matches visible on the public pages. Use announcements for ground changes, timings and news.",
+    "s6title": "6. Approve results",
+    "s6body": "Scorers compute the result; you approve it. Approval is the moment the points table, stats and player of the match update."
+  },
+  "docsRules": {
+    "title": "Scoring rules",
+    "kicker": "Docs",
+    "lede": "The exact rules the scoring engine applies — so the numbers always add up.",
+    "runsTitle": "Runs",
+    "runsBody": "Runs scored off the bat count to the batsman and the team. Byes and leg-byes count to the team only. A boundary is 4 or 6 — nothing else counts as a boundary.",
+    "extrasTitle": "Extras",
+    "extrasBody": "A wide adds one run and the ball is re-bowled. A no-ball adds one run and is also re-bowled; runs off a no-ball still count to the batsman. Wides and no-balls charge to the bowler.",
+    "wicketsTitle": "Dismissals",
+    "wicketsBody": "Bowled, caught, LBW, run out, stumped and hit wicket are all supported. Run out records which end fell and who was out; the engine sorts the strike afterwards.",
+    "oversTitle": "Overs",
+    "oversBody": "Six legal deliveries make an over. Wides and no-balls don't count. Each bowler has a per-match limit set by the tournament's overs.",
+    "nrrTitle": "Net run rate",
+    "nrrBody": "NRR = runs scored per over minus runs conceded per over. The important edge: a team bowled out is charged its full over quota even if it fell early — that is the standard ICC convention and it is what this platform uses. Matches with no result are excluded.",
+    "resultTitle": "Results",
+    "resultBody": "Chasing teams win by wickets remaining; defending teams win by runs. A tie, abandonment or rain-off counts as no-result and earns each side the no-result points."
+  },
+  "faq": {
+    "title": "Frequently asked questions",
+    "kicker": "Docs",
+    "lede": "The questions everyone asks, answered straight.",
+    "items": [
+      {
+        "q": "Do I need an account to watch?",
+        "a": "No. Every public page — live scores, scorecards, points tables, player stats — is open to anyone with the link. Accounts are only for scorers and organizers."
+      },
+      {
+        "q": "What does it cost?",
+        "a": "Nothing. Apna11 Sports is free for village tournaments — public viewing, scoring, the works."
+      },
+      {
+        "q": "Does it work on a bad connection?",
+        "a": "Yes. Pages are kept light for slow networks, the app can be installed and opened offline, and the scorer's deliveries queue locally until signal returns."
+      },
+      {
+        "q": "How do I become a scorer?",
+        "a": "Sign in with your phone number, then ask your tournament organizer to assign you to a match or the whole tournament."
+      },
+      {
+        "q": "What if the scorer makes a mistake?",
+        "a": "Undo removes the last delivery cleanly. Anything older can be corrected by the scorer or organizer through the match controls."
+      },
+      {
+        "q": "Can a match be re-scored if something goes wrong?",
+        "a": "The platform keeps the full delivery log, so a result can be recomputed from the balls themselves — nothing is lost."
+      },
+      {
+        "q": "Is my phone number visible publicly?",
+        "a": "No. Public pages show only cricket data — names, scores, stats. Contact details and roles never leave the private side."
+      },
+      {
+        "q": "Which formats are supported?",
+        "a": "League (round-robin), knockout, and league followed by a knockout playoff — with configurable overs per innings."
+      }
+    ]
+  },
+  "footer": {
+    "tagline": "Live village cricket — every ball, free for every village.",
+    "product": "Product",
+    "docs": "Docs",
+    "about": "About",
+    "features": "Features",
+    "howItWorks": "How it works",
+    "tournaments": "Tournaments",
+    "scoring": "Scorer's guide",
+    "organizers": "Organizer's guide",
+    "rules": "Scoring rules",
+    "faq": "FAQ",
+    "aboutLink": "About Apna11",
+    "signIn": "Scorer sign in",
+    "rights": "Built for the game."
   }
 }

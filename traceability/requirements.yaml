@@ -6,28 +6,13 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: &id001
-    - package.json
-    - turbo.json
-    - tsconfig.base.json
-    - eslint.config.mjs
-    - apps/api
-    - apps/web
-    - packages/scoring-engine
-    - packages/shared-types
-    - apps/api/prisma/schema.prisma
-    - apps/api/prisma/migrations
-    - infrastructure/docker-compose.yml
-    - .github/workflows/ci.yml
+    files: []
     endpoints: []
     entities: []
-    unitTests: &id002
-    - apps/api/src/health/health.controller.test.ts
-    - packages/scoring-engine/src/index.test.ts
+    unitTests: []
     integrationTests: []
     e2eTests: []
-    prs: &id003
-    - feat/epic-0-scaffold
+    prs: []
     qaSignoff: null
     review: null
     release: null
@@ -39,13 +24,13 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: *id001
+    files: []
     endpoints: []
     entities: []
-    unitTests: *id002
+    unitTests: []
     integrationTests: []
     e2eTests: []
-    prs: *id003
+    prs: []
     qaSignoff: null
     review: null
     release: null
@@ -57,13 +42,13 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: *id001
+    files: []
     endpoints: []
     entities: []
-    unitTests: *id002
+    unitTests: []
     integrationTests: []
     e2eTests: []
-    prs: *id003
+    prs: []
     qaSignoff: null
     review: null
     release: null
@@ -75,15 +60,14 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: *id001
+    files: []
     endpoints: []
     entities: []
-    unitTests:
-    - apps/web/app/manifest.test.ts
+    unitTests: []
     integrationTests: []
     e2eTests: []
-    prs: *id003
-    qaSignoff: PR#3 comment 2026-12-12
+    prs: []
+    qaSignoff: null
     review: null
     release: null
 - id: NFR-005
@@ -94,13 +78,13 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: *id001
+    files: []
     endpoints: []
     entities: []
-    unitTests: *id002
+    unitTests: []
     integrationTests: []
     e2eTests: []
-    prs: *id003
+    prs: []
     qaSignoff: null
     review: null
     release: null
@@ -112,15 +96,14 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: *id001
+    files: []
     endpoints: []
     entities: []
-    unitTests:
-    - packages/scoring-engine/src/boundary.test.ts
+    unitTests: []
     integrationTests: []
     e2eTests: []
-    prs: *id003
-    qaSignoff: PR#3 comment 2026-12-12
+    prs: []
+    qaSignoff: null
     review: null
     release: null
 - id: NFR-007
@@ -185,15 +168,14 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: *id001
+    files: []
     endpoints: []
     entities: []
-    unitTests:
-    - apps/api/src/schema-invariants.test.ts
+    unitTests: []
     integrationTests: []
     e2eTests: []
-    prs: *id003
-    qaSignoff: PR#3 comment 2026-12-12
+    prs: []
+    qaSignoff: null
     review: null
     release: null
 - id: NFR-011
@@ -420,13 +402,13 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: *id001
+    files: []
     endpoints: []
     entities: []
-    unitTests: *id002
+    unitTests: []
     integrationTests: []
     e2eTests: []
-    prs: *id003
+    prs: []
     qaSignoff: null
     review: null
     release: null
@@ -2971,6 +2953,114 @@
 - id: TOURNAMENT-009
   title: History & archive
   spec: specs/domains/tournaments.md
+  status: Approved
+  priority: P1
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: DEMO-001
+  title: Complete demo tournament dataset
+  spec: specs/operations/demo-environment.md
+  status: Approved
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: DEMO-002
+  title: Realistic player profiles
+  spec: specs/operations/demo-environment.md
+  status: Approved
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: DEMO-003
+  title: Live match in progress
+  spec: specs/operations/demo-environment.md
+  status: Approved
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: DEMO-004
+  title: Believable results spread
+  spec: specs/operations/demo-environment.md
+  status: Approved
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: DEMO-005
+  title: Local runbook & pre-deployment check
+  spec: specs/operations/demo-environment.md
+  status: Approved
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: DEMO-006
+  title: Demo data is marked and idempotent
+  spec: specs/operations/demo-environment.md
   status: Approved
   priority: P1
   class: Confirmed

@@ -309,6 +309,21 @@ describe("ScoringService.scorerState + history", () => {
     expect(s.lastDeliveries[1]!.seq).toBe(2);
   });
 
+  it("SCORE-007: state returns XI rosters, dismissed ids and next ball indexes", async () => {
+    const db = prismaMock();
+    const { svc } = setup(db);
+    await seedLiveMatch(db);
+    await svc.recordDelivery("u-scorer", "m1", ball(1));
+    const s = await svc.scorerState("u-scorer", "m1");
+    expect(s.next).toEqual({ innings: 1, over: 0, ball: 2 });
+    expect(s.xi.teamA.length).toBeGreaterThan(0);
+    expect(s.xi.teamB.length).toBeGreaterThan(0);
+    expect(s.xi.teamA[0]!.name).toBeTruthy();
+    expect(s.names[s.xi.teamA[0]!.playerId]).toBe(s.xi.teamA[0]!.name);
+    expect(s.dismissedIds).toEqual([]);
+    expect(s.lastBowlerId).toBe("pb1");
+  });
+
   it("SCORE-011: history visible to tournament admin, denied to scorer", async () => {
     const db = prismaMock();
     const { svc } = setup(db);

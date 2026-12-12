@@ -3,7 +3,17 @@
  * Server components fetch with ISR caching; the live fallback poller
  * calls the same helpers from the client bundle.
  */
-import type { CommentaryRow, PlayerPublic, PublicMatch, TeamPublic, Tournament } from "./types";
+import type {
+  CommentaryRow,
+  Leaderboard,
+  PartnershipInnings,
+  PlayerCareer,
+  PlayerPublic,
+  PublicMatch,
+  StandingRow,
+  TeamPublic,
+  Tournament,
+} from "./types";
 
 const BASE = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000/api/v1";
 
@@ -29,8 +39,12 @@ export const api = {
   tournamentTeams: (tournamentId: string) => get<TeamPublic[]>(`/tournaments/${tournamentId}/teams`, 300),
   match: (id: string) => get<PublicMatch>(`/matches/${id}`, 5),
   commentary: (id: string) => get<CommentaryRow[]>(`/matches/${id}/commentary`, 15),
+  partnerships: (id: string) => get<PartnershipInnings[]>(`/matches/${id}/partnerships`, 15),
   player: (id: string) => get<PlayerPublic>(`/players/${id}`, 300),
   team: (id: string) => get<TeamPublic>(`/teams/${id}`, 60),
+  standings: (tournamentId: string) => get<StandingRow[]>(`/tournaments/${tournamentId}/standings`, 30),
+  leaderboard: (tournamentId: string) => get<Leaderboard>(`/tournaments/${tournamentId}/leaderboard`, 30),
+  playerStats: (id: string) => get<PlayerCareer>(`/players/${id}/stats`, 60),
 };
 
 /** Same origin the socket namespace lives on (`/public`). */

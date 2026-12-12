@@ -5,6 +5,7 @@ import { AuthModule } from "./auth/auth.module";
 import { UsersModule } from "./users/users.module";
 import { RolesModule } from "./roles/roles.module";
 import { MatchesModule } from "./matches/matches.module";
+import { StatsModule } from "./stats/stats.module";
 import { TournamentsModule } from "./tournaments/tournaments.module";
 import { PlayersModule } from "./players/players.module";
 import { TeamsModule } from "./teams/teams.module";
@@ -13,7 +14,7 @@ import { RealtimeModule } from "./realtime/realtime.module";
 import { HealthController } from "./health/health.controller";
 
 @Module({
-  imports: [PrismaModule, AuditModule, AuthModule, UsersModule, RolesModule, MatchesModule, TournamentsModule, PlayersModule, TeamsModule, FixturesModule, RealtimeModule],
+  imports: [PrismaModule, AuditModule, AuthModule, UsersModule, RolesModule, MatchesModule, TournamentsModule, PlayersModule, TeamsModule, FixturesModule, RealtimeModule, StatsModule],
   controllers: [HealthController],
 })
 export class AppModule {}

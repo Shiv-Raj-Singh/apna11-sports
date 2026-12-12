@@ -175,6 +175,15 @@ export class PrismaMock {
   playingXi = new Table("playingXi");
   delivery = new Table("delivery");
   announcement = new Table("announcement");
+  matchPlayerStat = new Table("matchPlayerStat", {
+    runs: 0, balls: 0, fours: 0, sixes: 0, notOut: false,
+    ballsBowled: 0, runsConceded: 0, wicketsTaken: 0, maidens: 0,
+    catches: 0, runOuts: 0, stumpings: 0,
+  });
+  tournamentStanding = new Table("tournamentStanding", {
+    played: 0, won: 0, lost: 0, tied: 0, noResult: 0, points: 0,
+    runsFor: 0, ballsFaced: 0, runsAgainst: 0, ballsBowled: 0, qualified: false,
+  });
 
   /** Interactive-transaction passthrough — runs the fn against self. */
   $transaction(fn: (tx: this) => Promise<unknown>) {

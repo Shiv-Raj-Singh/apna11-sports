@@ -434,11 +434,35 @@ export class ScoringService {
       orderBy: { seq: "desc" },
       take: 20,
     });
+    // SCORE-007: picker context — XI rosters with names/roles, who is out,
+    // and which bowler just finished an over.
+    const xi = await this.prisma.playingXi.findMany({ where: { matchId } });
+    const names = await this.playerNames(m);
+    const inn = state.innings[state.currentInnings];
+    const bpo = state.profile.ballsPerOver;
+    const roster = (teamId: string | null) =>
+      xi.filter((x) => x.teamId === teamId).map((x) => ({
+        playerId: x.playerId,
+        name: names.get(x.playerId) ?? x.playerId,
+        role: x.role ?? "player",
+      }));
     return {
       version: m.version,
       status: m.status,
       card: matchCard(state),
       superOverPending: state.superOverPending,
+      next: inn
+        ? {
+            innings: state.currentInnings + 1,
+            over: Math.floor(inn.legalBalls / bpo),
+            ball: (inn.legalBalls % bpo) + 1,
+          }
+        : null,
+      dismissedIds: inn?.dismissedIds ?? [],
+      retiredHurtIds: inn?.retiredHurtIds ?? [],
+      lastBowlerId: tail[0]?.bowlerId ?? null,
+      xi: { teamA: roster(m.teamAId), teamB: roster(m.teamBId) },
+      names: Object.fromEntries(names),
       lastDeliveries: tail.reverse().map((d) => ({
         seq: d.seq,
         innings: d.innings,

@@ -654,8 +654,13 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
-    endpoints: []
+    files:
+    - apps/web/app/score/[id]/DeliveryPad.tsx
+    - apps/web/app/score/[id]/ScorerConsole.tsx
+    - apps/web/app/score/[id]/ParticipantPickers.tsx
+    endpoints:
+    - "POST /matches/{id}/deliveries"
+    - "POST /matches/{id}/undo"
     entities: []
     unitTests: []
     integrationTests: []
@@ -1944,10 +1949,13 @@
   links:
     files:
     - apps/api/src/matches/scoring.service.ts
-    endpoints: []
+    endpoints:
+    - "GET /matches/{id}/state"
+    - "GET /matches/{id}"
     entities:
     - MatchEvent (innings_break)
-    unitTests: []
+    unitTests:
+    - apps/api/src/matches/scoring.service.spec.ts
     integrationTests: []
     e2eTests: []
     prs:
@@ -1965,7 +1973,9 @@
   links:
     files:
     - apps/api/src/matches/scoring.service.ts
-    endpoints: []
+    endpoints:
+    - "GET /matches/{id}/state"
+    - "GET /matches/{id}"
     entities: []
     unitTests:
     - apps/api/src/matches/scoring.service.spec.ts
@@ -1987,10 +1997,13 @@
     files:
     - apps/api/src/matches/commentary.ts
     - apps/api/src/matches/scoring.service.ts
-    endpoints: []
+    endpoints:
+    - "GET /matches/{id}/state"
+    - "GET /matches/{id}"
     entities:
     - Delivery.note
-    unitTests: []
+    unitTests:
+    - apps/api/src/matches/scoring.service.spec.ts
     integrationTests: []
     e2eTests: []
     prs:
@@ -2036,7 +2049,8 @@
     - "POST /matches/:id/undo"
     - "POST /matches/:id/deliveries"
     entities: []
-    unitTests: []
+    unitTests:
+    - apps/api/src/matches/scoring.service.spec.ts
     integrationTests: []
     e2eTests: []
     prs:
@@ -2105,7 +2119,8 @@
     - "POST /matches/:id/deliveries"
     - "GET /matches/:id/state"
     entities: []
-    unitTests: []
+    unitTests:
+    - apps/api/src/matches/scoring.service.spec.ts
     integrationTests: []
     e2eTests: []
     prs:
@@ -2575,13 +2590,18 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
-    endpoints: []
-    entities: []
+    files:
+    - apps/api/src/stats/stats.service.ts
+    - apps/web/app/components/TournamentStats.tsx
+    endpoints:
+    - GET /tournaments/{id}/standings
+    entities:
+    - tournament_standings
     unitTests: []
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - 13
     qaSignoff: null
     review: null
     release: null
@@ -2593,13 +2613,17 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
-    endpoints: []
-    entities: []
+    files:
+    - apps/api/src/stats/stats.service.ts
+    endpoints:
+    - GET /tournaments/{id}/standings
+    entities:
+    - tournament_standings
     unitTests: []
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - 13
     qaSignoff: null
     review: null
     release: null
@@ -2611,13 +2635,18 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
-    endpoints: []
-    entities: []
-    unitTests: []
+    files:
+    - apps/api/src/stats/stats.service.ts
+    endpoints:
+    - GET /tournaments/{id}/standings
+    entities:
+    - tournament_standings
+    unitTests:
+    - apps/api/src/stats/stats.service.spec.ts
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - 13
     qaSignoff: null
     review: null
     release: null
@@ -2629,13 +2658,18 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
-    endpoints: []
-    entities: []
-    unitTests: []
+    files:
+    - apps/api/src/stats/stats.service.ts
+    endpoints:
+    - GET /tournaments/{id}/standings
+    entities:
+    - tournament_standings
+    unitTests:
+    - apps/api/src/stats/stats.service.spec.ts
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - 13
     qaSignoff: null
     review: null
     release: null
@@ -2647,13 +2681,16 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files:
+    - apps/api/src/stats/stats.service.ts
     endpoints: []
-    entities: []
+    entities:
+    - tournament_standings
     unitTests: []
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - 13
     qaSignoff: null
     review: null
     release: null
@@ -2665,13 +2702,18 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
-    endpoints: []
-    entities: []
+    files:
+    - apps/api/src/stats/stats.service.ts
+    - apps/web/app/components/TournamentStats.tsx
+    endpoints:
+    - GET /tournaments/{id}/standings
+    entities:
+    - tournament_standings
     unitTests: []
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - 13
     qaSignoff: null
     review: null
     release: null
@@ -2820,13 +2862,18 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
-    endpoints: []
+    files:
+    - apps/web/app/components/TournamentStats.tsx
+    - apps/web/app/t/[id]/page.tsx
+    endpoints:
+    - GET /tournaments/{id}/standings
+    - GET /tournaments/{id}/leaderboard
     entities: []
     unitTests: []
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - 13
     qaSignoff: null
     review: null
     release: null
@@ -2859,13 +2906,18 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files:
+    - apps/api/src/stats/stats.service.ts
+    - apps/api/src/matches/match-lifecycle.service.ts
     endpoints: []
-    entities: []
-    unitTests: []
+    entities:
+    - match_player_stats
+    unitTests:
+    - apps/api/src/stats/stats.service.spec.ts
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - 13
     qaSignoff: null
     review: null
     release: null
@@ -2877,13 +2929,19 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
-    endpoints: []
-    entities: []
+    files:
+    - apps/api/src/stats/stats.service.ts
+    - apps/web/app/p/[id]/page.tsx
+    endpoints:
+    - GET /players/{id}/stats
+    - GET /tournaments/{id}/leaderboard
+    entities:
+    - match_player_stats
     unitTests: []
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - 13
     qaSignoff: null
     review: null
     release: null
@@ -2895,13 +2953,17 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
-    endpoints: []
-    entities: []
+    files:
+    - apps/api/src/stats/stats.service.ts
+    endpoints:
+    - GET /tournaments/{id}/leaderboard
+    entities:
+    - match_player_stats
     unitTests: []
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - 13
     qaSignoff: null
     review: null
     release: null
@@ -2913,13 +2975,18 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
-    endpoints: []
-    entities: []
-    unitTests: []
+    files:
+    - apps/api/src/stats/stats.service.ts
+    endpoints:
+    - GET /tournaments/{id}/leaderboard
+    entities:
+    - match_player_stats
+    unitTests:
+    - apps/api/src/stats/stats.service.spec.ts
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - 13
     qaSignoff: null
     review: null
     release: null
@@ -2931,13 +2998,18 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
-    endpoints: []
+    files:
+    - apps/api/src/stats/stats.service.ts
+    - apps/web/app/components/Scorecard.tsx
+    endpoints:
+    - GET /matches/{id}/partnerships
     entities: []
-    unitTests: []
+    unitTests:
+    - apps/api/src/stats/stats.service.spec.ts
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - 13
     qaSignoff: null
     review: null
     release: null
@@ -2949,13 +3021,17 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
-    endpoints: []
+    files:
+    - apps/api/src/stats/stats.service.ts
+    - apps/web/app/components/TournamentStats.tsx
+    endpoints:
+    - GET /tournaments/{id}/leaderboard
     entities: []
     unitTests: []
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - 13
     qaSignoff: null
     review: null
     release: null
@@ -2967,13 +3043,17 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
-    endpoints: []
+    files:
+    - apps/api/src/stats/stats.service.ts
+    - apps/web/app/components/TournamentStats.tsx
+    endpoints:
+    - GET /tournaments/{id}/leaderboard
     entities: []
     unitTests: []
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - 13
     qaSignoff: null
     review: null
     release: null
@@ -2985,13 +3065,20 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
-    endpoints: []
-    entities: []
-    unitTests: []
+    files:
+    - apps/api/src/matches/match-lifecycle.service.ts
+    - apps/api/src/stats/stats.controller.ts
+    - apps/web/app/score/[id]/ScorerConsole.tsx
+    endpoints:
+    - POST /matches/{id}/player-of-match
+    entities:
+    - match_results.player_of_match_id
+    unitTests:
+    - apps/api/src/matches/match-lifecycle.service.spec.ts
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - 13
     qaSignoff: null
     review: null
     release: null

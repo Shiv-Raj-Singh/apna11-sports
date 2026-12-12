@@ -27,6 +27,29 @@
   "team": {
     "squad": "Squad"
   },
+  "auth": {
+    "signIn": "Sign in",
+    "sub": "Scorer, organizer or admin — OTP to your phone.",
+    "phone": "Phone number",
+    "code": "6-digit code",
+    "send": "Send code",
+    "verify": "Verify & sign in",
+    "signOut": "Sign out"
+  },
+  "score": {
+    "myMatches": "My matches",
+    "noneAssigned": "No matches assigned to you yet — ask your tournament organizer.",
+    "toss": "Toss",
+    "start": "Start match",
+    "striker": "Striker",
+    "nonStriker": "Non-striker",
+    "bowler": "Bowler",
+    "undo": "Undo",
+    "pause": "Pause",
+    "resume": "Resume play",
+    "approve": "Approve result",
+    "inningsBreak": "Innings break — pick the new batsmen and bowler to start innings 2"
+  },
   "player": {
     "village": "Village",
     "batting": "Batting",

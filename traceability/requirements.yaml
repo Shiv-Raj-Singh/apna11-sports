@@ -1822,14 +1822,23 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: *id001
-    endpoints: []
-    entities: []
-    unitTests: *id002
+    files:
+    - apps/api/src/matches/scoring.service.ts
+    - apps/api/src/matches/scoring.controller.ts
+    endpoints:
+    - "POST /matches/:id/deliveries"
+    entities:
+    - Delivery.seq
+    - Delivery.recordedBy
+    - Delivery.note
+    - Delivery.freeHit
+    - Delivery.crossedOnWicket
+    unitTests:
+    - apps/api/src/matches/scoring.service.spec.ts
     integrationTests: []
     e2eTests: []
     prs:
-    - feat/epic-2-scoring-engine
+    - feat/epic-5-scoring
     qaSignoff: PR#5 Kavya sign-off 2026-12-12 (commit pending)
     review: null
     release: null
@@ -1841,13 +1850,18 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
-    endpoints: []
-    entities: []
-    unitTests: []
+    files:
+    - apps/api/src/matches/scoring.service.ts
+    endpoints:
+    - "POST /matches/:id/deliveries"
+    entities:
+    - Delivery.idempotencyKey
+    unitTests:
+    - apps/api/src/matches/scoring.service.spec.ts
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-5-scoring
     qaSignoff: null
     review: null
     release: null
@@ -1859,13 +1873,17 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files:
+    - apps/api/src/matches/scoring.service.ts
     endpoints: []
-    entities: []
-    unitTests: []
+    entities:
+    - Match.version
+    unitTests:
+    - apps/api/src/matches/scoring.service.spec.ts
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-5-scoring
     qaSignoff: null
     review: null
     release: null
@@ -1877,13 +1895,20 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
-    endpoints: []
-    entities: []
-    unitTests: []
+    files:
+    - apps/api/src/matches/scoring.service.ts
+    endpoints:
+    - "POST /matches/:id/deliveries"
+    - "POST /matches/:id/undo"
+    entities:
+    - Match.version
+    - Match.activeScorerId
+    unitTests:
+    - apps/api/src/matches/scoring.service.spec.ts
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-5-scoring
     qaSignoff: null
     review: null
     release: null
@@ -1895,13 +1920,17 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
-    endpoints: []
+    files:
+    - apps/api/src/matches/scoring.service.ts
+    endpoints:
+    - "GET /matches/:id/state"
     entities: []
-    unitTests: []
+    unitTests:
+    - apps/api/src/matches/scoring.service.spec.ts
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-5-scoring
     qaSignoff: null
     review: null
     release: null
@@ -1913,14 +1942,16 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: *id001
+    files:
+    - apps/api/src/matches/scoring.service.ts
     endpoints: []
-    entities: []
-    unitTests: *id002
+    entities:
+    - MatchEvent (innings_break)
+    unitTests: []
     integrationTests: []
     e2eTests: []
     prs:
-    - feat/epic-2-scoring-engine
+    - feat/epic-5-scoring
     qaSignoff: PR#5 Kavya sign-off 2026-12-12 (commit pending)
     review: null
     release: null
@@ -1932,14 +1963,16 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: *id001
+    files:
+    - apps/api/src/matches/scoring.service.ts
     endpoints: []
     entities: []
-    unitTests: *id002
+    unitTests:
+    - apps/api/src/matches/scoring.service.spec.ts
     integrationTests: []
     e2eTests: []
     prs:
-    - feat/epic-2-scoring-engine
+    - feat/epic-5-scoring
     qaSignoff: PR#5 Kavya sign-off 2026-12-12 (commit pending)
     review: null
     release: null
@@ -1951,14 +1984,17 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: *id001
+    files:
+    - apps/api/src/matches/commentary.ts
+    - apps/api/src/matches/scoring.service.ts
     endpoints: []
-    entities: []
-    unitTests: *id002
+    entities:
+    - Delivery.note
+    unitTests: []
     integrationTests: []
     e2eTests: []
     prs:
-    - feat/epic-2-scoring-engine
+    - feat/epic-5-scoring
     qaSignoff: PR#5 Kavya sign-off 2026-12-12 (commit pending)
     review: null
     release: null
@@ -1970,14 +2006,19 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: *id001
-    endpoints: []
-    entities: []
-    unitTests: *id002
+    files:
+    - apps/api/src/matches/scoring.service.ts
+    endpoints:
+    - "POST /matches/:id/undo"
+    entities:
+    - Delivery.undoneBy
+    - MatchEvent (reversal)
+    unitTests:
+    - apps/api/src/matches/scoring.service.spec.ts
     integrationTests: []
     e2eTests: []
     prs:
-    - feat/epic-2-scoring-engine
+    - feat/epic-5-scoring
     qaSignoff: PR#5 Kavya sign-off 2026-12-12 (commit pending)
     review: null
     release: null
@@ -1989,13 +2030,17 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
-    endpoints: []
+    files:
+    - apps/api/src/matches/scoring.service.ts
+    endpoints:
+    - "POST /matches/:id/undo"
+    - "POST /matches/:id/deliveries"
     entities: []
     unitTests: []
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-5-scoring
     qaSignoff: null
     review: null
     release: null
@@ -2007,13 +2052,18 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
-    endpoints: []
-    entities: []
-    unitTests: []
+    files:
+    - apps/api/src/matches/scoring.service.ts
+    endpoints:
+    - "GET /matches/:id/history"
+    entities:
+    - MatchEvent (scorer_change)
+    unitTests:
+    - apps/api/src/matches/scoring.service.spec.ts
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-5-scoring
     qaSignoff: null
     review: null
     release: null
@@ -2025,13 +2075,19 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
-    endpoints: []
+    files:
+    - apps/api/src/matches/scoring.service.ts
+    - apps/api/src/realtime/scorer.gateway.ts
+    endpoints:
+    - "GET /matches/:id/state"
+    - "ws /scorer subscribe"
     entities: []
-    unitTests: []
+    unitTests:
+    - apps/api/src/matches/scoring.service.spec.ts
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-5-scoring
     qaSignoff: null
     review: null
     release: null
@@ -2043,13 +2099,17 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
-    endpoints: []
+    files:
+    - apps/api/src/matches/scoring.service.ts
+    endpoints:
+    - "POST /matches/:id/deliveries"
+    - "GET /matches/:id/state"
     entities: []
     unitTests: []
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-5-scoring
     qaSignoff: null
     review: null
     release: null
@@ -2156,13 +2216,16 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files:
+    - apps/api/src/matches/scorer-assignment.service.ts
     endpoints: []
-    entities: []
+    entities:
+    - MatchEvent (scorer_change)
     unitTests: []
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-5-scoring
     qaSignoff: null
     review: null
     release: null
@@ -2175,17 +2238,15 @@
   dependsOn: []
   links:
     files:
-    - apps/api/src/matches/match-lifecycle.service.ts
-    - apps/api/src/matches/match-lifecycle.controller.ts
-    endpoints:
-    - POST /api/v1/matches/:id/result
+    - apps/api/src/matches/scoring.service.ts
+    endpoints: []
     entities:
-    - MatchResult
-    unitTests:
-    - apps/api/src/matches/match-lifecycle.service.spec.ts
+    - MatchResult (provisional)
+    unitTests: []
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-5-scoring
     qaSignoff: null
     review: null
     release: null
@@ -2225,16 +2286,15 @@
   links:
     files:
     - apps/api/src/matches/match-lifecycle.service.ts
-    - apps/api/src/matches/match-lifecycle.controller.ts
     endpoints:
-    - GET /api/v1/matches/:id
+    - "GET /matches/:id"
     entities:
-    - Match
-    unitTests:
-    - apps/api/src/matches/match-lifecycle.service.spec.ts
+    - Match.version
+    unitTests: []
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-5-scoring
     qaSignoff: null
     review: null
     release: null

@@ -63,6 +63,19 @@ export class ScorerAssignmentService {
         where: { id: matchId },
         data: { activeScorerId: scorerUserId },
       });
+      // MATCH-005/SCORE-011: handoff event in the match log too
+      const lastEv = await tx.matchEvent.findFirst({
+        where: { matchId },
+        orderBy: { seq: "desc" },
+      });
+      await tx.matchEvent.create({
+        data: {
+          matchId,
+          seq: (lastEv?.seq ?? 0) + 1,
+          type: "scorer_change",
+          payload: { from: previousScorerId, to: scorerUserId },
+        },
+      });
       await tx.auditEvent.create({
         data: {
           actorId,

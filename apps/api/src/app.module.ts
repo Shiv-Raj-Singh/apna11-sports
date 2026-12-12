@@ -9,10 +9,11 @@ import { TournamentsModule } from "./tournaments/tournaments.module";
 import { PlayersModule } from "./players/players.module";
 import { TeamsModule } from "./teams/teams.module";
 import { FixturesModule } from "./fixtures/fixtures.module";
+import { RealtimeModule } from "./realtime/realtime.module";
 import { HealthController } from "./health/health.controller";
 
 @Module({
-  imports: [PrismaModule, AuditModule, AuthModule, UsersModule, RolesModule, MatchesModule, TournamentsModule, PlayersModule, TeamsModule, FixturesModule],
+  imports: [PrismaModule, AuditModule, AuthModule, UsersModule, RolesModule, MatchesModule, TournamentsModule, PlayersModule, TeamsModule, FixturesModule, RealtimeModule],
   controllers: [HealthController],
 })
 export class AppModule {}

@@ -19,7 +19,8 @@ function matches(row: Row, where: Where): boolean {
   return Object.entries(where).every(([k, v]) => {
     if (k === "OR") return (v as Where[]).some((w) => matches(row, w));
     if (k === "AND") return (v as Where[]).every((w) => matches(row, w));
-    if (v === null || typeof v !== "object") return row[k] === v;
+    if (v === null) return row[k] === null || row[k] === undefined; // SQL NULL matches absent too
+    if (typeof v !== "object") return row[k] === v;
     const cond = v as Row;
     if ("gt" in cond) return (row[k] as Date) > (cond.gt as Date);
     if ("in" in cond) return (cond.in as unknown[]).includes(row[k]);
@@ -96,8 +97,9 @@ class Table {
     }
     return out;
   }
-  findMany(q: Query = {}) {
-    return Promise.resolve(this.query(q));
+  findMany(q: Query & { include?: Row } = {}) {
+    const rows = this.query(q);
+    return Promise.resolve(q.include ? rows.map((r) => this.withIncludes(r, q.include as Row)) : rows);
   }
   findUnique({ where, include }: { where: Where; include?: Row }) {
     const row = this.rows.find((r) => matches(r, where)) ?? null;
@@ -190,8 +192,9 @@ export function prismaMock(): PrismaMock {
     team: m.team,
     match: m.match,
     user: m.user,
+    rulesProfile: m.rulesProfile,
   };
-  for (const t of [m.tournamentRegistration, m.squadMember, m.playingXi, m.team]) {
+  for (const t of [m.tournamentRegistration, m.squadMember, m.playingXi, m.team, m.match, m.playerProfile]) {
     (t as unknown as { registry: Record<string, Table> }).registry = reg;
   }
   return m;

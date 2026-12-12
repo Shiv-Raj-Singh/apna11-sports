@@ -4,6 +4,7 @@ import { PermissionService, assertPermission, hasPermission } from "../auth/perm
 import { AuditService } from "../audit/audit.service";
 import { Errors } from "../common/domain-error";
 import { FixturesService, publicMatch } from "../fixtures/fixtures.service";
+import { ScoringService } from "./scoring.service";
 
 /** MATCH-003 legal transitions. */
 const TRANSITIONS: Record<string, string[]> = {
@@ -24,6 +25,7 @@ export class MatchLifecycleService {
     private readonly perms: PermissionService,
     private readonly audit: AuditService,
     private readonly fixtures: FixturesService,
+    private readonly scoring: ScoringService,
   ) {}
 
   /** Scorer (match-scoped delivery:create) or tournament admin stepping in. */
@@ -192,11 +194,20 @@ export class MatchLifecycleService {
   async getPublic(matchId: string) {
     const m = await this.prisma.match.findUnique({
       where: { id: matchId },
-      include: { teamA: true, teamB: true, venue: true, result: true },
+      include: { teamA: true, teamB: true, venue: true, result: true, rulesProfile: true },
     });
     // unpublished fixtures stay draft-invisible (FIXTURE-002), id-known or not
     if (!m || m.publishedAt === null) throw Errors.notFound("match");
     const xi = await this.prisma.playingXi.findMany({ where: { matchId } });
-    return { ...publicMatch(m), toss: m.tossWinnerId ? { winnerId: m.tossWinnerId, decision: m.tossDecision } : null, xiCount: xi.length };
+    // scorecard is a derived view — attached only once play has begun
+    const hasDeliveries = await this.prisma.delivery.findFirst({ where: { matchId }, select: { id: true } });
+    const card = hasDeliveries ? await this.scoring.publicCard(m) : null;
+    return {
+      ...publicMatch(m),
+      toss: m.tossWinnerId ? { winnerId: m.tossWinnerId, decision: m.tossDecision } : null,
+      xiCount: xi.length,
+      version: m.version,
+      card,
+    };
   }
 }

@@ -1,0 +1,12 @@
+
+# Epic 0 — build artifacts & deps
+node_modules/
+dist/
+.next/
+out/
+coverage/
+.turbo/
+*.tsbuildinfo
+.env
+.env.local
+.env.*.local

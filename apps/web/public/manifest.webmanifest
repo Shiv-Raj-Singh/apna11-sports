@@ -1,0 +1,17 @@
+{
+  "name": "Apna11 Sports",
+  "short_name": "Apna11",
+  "description": "Village cricket tournaments — live scores",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#14532d",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

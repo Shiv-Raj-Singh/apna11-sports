@@ -6,13 +6,28 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files: &id001
+    - package.json
+    - turbo.json
+    - tsconfig.base.json
+    - eslint.config.mjs
+    - apps/api
+    - apps/web
+    - packages/scoring-engine
+    - packages/shared-types
+    - apps/api/prisma/schema.prisma
+    - apps/api/prisma/migrations
+    - infrastructure/docker-compose.yml
+    - .github/workflows/ci.yml
     endpoints: []
     entities: []
-    unitTests: []
+    unitTests: &id002
+    - apps/api/src/health/health.controller.test.ts
+    - packages/scoring-engine/src/index.test.ts
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs: &id003
+    - feat/epic-0-scaffold
     qaSignoff: null
     review: null
     release: null
@@ -24,13 +39,13 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files: *id001
     endpoints: []
     entities: []
-    unitTests: []
+    unitTests: *id002
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs: *id003
     qaSignoff: null
     review: null
     release: null
@@ -42,13 +57,13 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files: *id001
     endpoints: []
     entities: []
-    unitTests: []
+    unitTests: *id002
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs: *id003
     qaSignoff: null
     review: null
     release: null
@@ -60,13 +75,13 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files: *id001
     endpoints: []
     entities: []
-    unitTests: []
+    unitTests: *id002
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs: *id003
     qaSignoff: null
     review: null
     release: null
@@ -78,13 +93,13 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files: *id001
     endpoints: []
     entities: []
-    unitTests: []
+    unitTests: *id002
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs: *id003
     qaSignoff: null
     review: null
     release: null
@@ -96,13 +111,13 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files: *id001
     endpoints: []
     entities: []
-    unitTests: []
+    unitTests: *id002
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs: *id003
     qaSignoff: null
     review: null
     release: null
@@ -168,13 +183,13 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files: *id001
     endpoints: []
     entities: []
-    unitTests: []
+    unitTests: *id002
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs: *id003
     qaSignoff: null
     review: null
     release: null
@@ -402,13 +417,13 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files: *id001
     endpoints: []
     entities: []
-    unitTests: []
+    unitTests: *id002
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs: *id003
     qaSignoff: null
     review: null
     release: null

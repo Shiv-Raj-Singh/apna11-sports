@@ -1653,10 +1653,14 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
-    endpoints: []
-    entities: []
-    unitTests: []
+    files:
+    - apps/api/src/fixtures/generator.ts
+    endpoints:
+    - POST /api/v1/tournaments/:tournamentId/fixtures/generate
+    entities:
+    - Match
+    unitTests:
+    - apps/api/src/fixtures/generator.spec.ts
     integrationTests: []
     e2eTests: []
     prs: []
@@ -1671,10 +1675,18 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
-    endpoints: []
-    entities: []
-    unitTests: []
+    files:
+    - apps/api/src/fixtures/generator.ts
+    - apps/api/src/fixtures/fixtures.service.ts
+    - apps/api/src/fixtures/fixtures.controller.ts
+    endpoints:
+    - POST /api/v1/tournaments/:tournamentId/fixtures/generate
+    - POST /api/v1/tournaments/:tournamentId/fixtures/publish
+    entities:
+    - Match
+    unitTests:
+    - apps/api/src/fixtures/generator.spec.ts
+    - apps/api/src/fixtures/fixtures.service.spec.ts
     integrationTests: []
     e2eTests: []
     prs: []
@@ -1689,10 +1701,17 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
-    endpoints: []
-    entities: []
-    unitTests: []
+    files:
+    - apps/api/src/fixtures/fixtures.service.ts
+    - apps/api/src/fixtures/fixtures.controller.ts
+    endpoints:
+    - PATCH /api/v1/matches/:id/fixture
+    entities:
+    - Match
+    - MatchEvent
+    - AuditEvent
+    unitTests:
+    - apps/api/src/fixtures/fixtures.service.spec.ts
     integrationTests: []
     e2eTests: []
     prs: []
@@ -1707,10 +1726,16 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
-    endpoints: []
-    entities: []
-    unitTests: []
+    files:
+    - apps/api/src/fixtures/generator.ts
+    - apps/api/src/fixtures/fixtures.service.ts
+    endpoints:
+    - POST /api/v1/tournaments/:tournamentId/fixtures/generate
+    entities:
+    - Match
+    - Venue
+    unitTests:
+    - apps/api/src/fixtures/generator.spec.ts
     integrationTests: []
     e2eTests: []
     prs: []
@@ -1725,10 +1750,16 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
-    endpoints: []
-    entities: []
-    unitTests: []
+    files:
+    - apps/api/src/fixtures/fixtures.service.ts
+    - apps/api/src/fixtures/fixtures.controller.ts
+    endpoints:
+    - PATCH /api/v1/matches/:id/fixture
+    entities:
+    - Match
+    - MatchEvent
+    unitTests:
+    - apps/api/src/fixtures/fixtures.service.spec.ts
     integrationTests: []
     e2eTests: []
     prs: []
@@ -1743,10 +1774,15 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
-    endpoints: []
-    entities: []
-    unitTests: []
+    files:
+    - apps/api/src/fixtures/generator.ts
+    - apps/api/src/fixtures/fixtures.service.ts
+    endpoints:
+    - GET /api/v1/tournaments/:tournamentId/fixtures/conflicts
+    entities:
+    - Match
+    unitTests:
+    - apps/api/src/fixtures/generator.spec.ts
     integrationTests: []
     e2eTests: []
     prs: []
@@ -1761,10 +1797,17 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
-    endpoints: []
-    entities: []
-    unitTests: []
+    files:
+    - apps/api/src/fixtures/fixtures.service.ts
+    - apps/api/src/matches/match-lifecycle.service.ts
+    endpoints:
+    - POST /api/v1/matches/:id/result/approve
+    entities:
+    - Match
+    - MatchResult
+    unitTests:
+    - apps/api/src/fixtures/fixtures.service.spec.ts
+    - apps/api/src/matches/match-lifecycle.service.spec.ts
     integrationTests: []
     e2eTests: []
     prs: []
@@ -2018,10 +2061,16 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
-    endpoints: []
-    entities: []
-    unitTests: []
+    files:
+    - apps/api/src/matches/match-lifecycle.service.ts
+    - apps/api/src/matches/match-lifecycle.controller.ts
+    endpoints:
+    - POST /api/v1/matches/:id/toss
+    entities:
+    - Match
+    - MatchEvent
+    unitTests:
+    - apps/api/src/matches/match-lifecycle.service.spec.ts
     integrationTests: []
     e2eTests: []
     prs: []
@@ -2036,10 +2085,15 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
-    endpoints: []
-    entities: []
-    unitTests: []
+    files:
+    - apps/api/src/matches/match-lifecycle.service.ts
+    endpoints:
+    - POST /api/v1/matches/:id/start
+    entities:
+    - PlayingXi
+    - Match
+    unitTests:
+    - apps/api/src/matches/match-lifecycle.service.spec.ts
     integrationTests: []
     e2eTests: []
     prs: []
@@ -2054,10 +2108,17 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
-    endpoints: []
-    entities: []
-    unitTests: []
+    files:
+    - apps/api/src/matches/match-lifecycle.service.ts
+    - apps/api/src/matches/match-lifecycle.controller.ts
+    endpoints:
+    - POST /api/v1/matches/:id/start
+    - POST /api/v1/matches/:id/status
+    entities:
+    - Match
+    - MatchEvent
+    unitTests:
+    - apps/api/src/matches/match-lifecycle.service.spec.ts
     integrationTests: []
     e2eTests: []
     prs: []
@@ -2072,10 +2133,15 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
-    endpoints: []
-    entities: []
-    unitTests: []
+    files:
+    - apps/api/src/matches/match-lifecycle.service.ts
+    - apps/api/src/matches/match-lifecycle.controller.ts
+    endpoints:
+    - POST /api/v1/matches/:id/interruptions
+    entities:
+    - MatchEvent
+    unitTests:
+    - apps/api/src/matches/match-lifecycle.service.spec.ts
     integrationTests: []
     e2eTests: []
     prs: []
@@ -2108,15 +2174,19 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: *id001
-    endpoints: []
-    entities: []
-    unitTests: *id002
+    files:
+    - apps/api/src/matches/match-lifecycle.service.ts
+    - apps/api/src/matches/match-lifecycle.controller.ts
+    endpoints:
+    - POST /api/v1/matches/:id/result
+    entities:
+    - MatchResult
+    unitTests:
+    - apps/api/src/matches/match-lifecycle.service.spec.ts
     integrationTests: []
     e2eTests: []
-    prs:
-    - feat/epic-2-scoring-engine
-    qaSignoff: PR#5 Kavya sign-off 2026-12-12 (commit pending)
+    prs: []
+    qaSignoff: null
     review: null
     release: null
 - id: MATCH-007
@@ -2127,10 +2197,18 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
-    endpoints: []
-    entities: []
-    unitTests: []
+    files:
+    - apps/api/src/matches/match-lifecycle.service.ts
+    - apps/api/src/matches/match-lifecycle.controller.ts
+    endpoints:
+    - POST /api/v1/matches/:id/result/approve
+    - POST /api/v1/matches/:id/reopen
+    entities:
+    - MatchResult
+    - Match
+    - AuditEvent
+    unitTests:
+    - apps/api/src/matches/match-lifecycle.service.spec.ts
     integrationTests: []
     e2eTests: []
     prs: []
@@ -2145,10 +2223,15 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
-    endpoints: []
-    entities: []
-    unitTests: []
+    files:
+    - apps/api/src/matches/match-lifecycle.service.ts
+    - apps/api/src/matches/match-lifecycle.controller.ts
+    endpoints:
+    - GET /api/v1/matches/:id
+    entities:
+    - Match
+    unitTests:
+    - apps/api/src/matches/match-lifecycle.service.spec.ts
     integrationTests: []
     e2eTests: []
     prs: []

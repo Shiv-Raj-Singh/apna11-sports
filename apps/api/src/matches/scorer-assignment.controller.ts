@@ -15,7 +15,7 @@ export class ScorerAssignmentController {
 
   @Get()
   async current(@Param("matchId") matchId: string) {
-    return { ok: true, data: { scorerId: await this.svc.activeScorer(matchId) } };
+    return { ok: true, data: await this.svc.activeScorerDetail(matchId) };
   }
 
   @Put()

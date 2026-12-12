@@ -70,7 +70,6 @@
     "fmtRoundRobin": "Round robin",
     "fmtKnockout": "Knockout",
     "fmtHybrid": "League + knockout",
-    "scorerIdPh": "scorer user id",
     "assignScorer": "Assign scorer",
     "scorerAssigned": "Scorer assigned",
     "loadError": "Could not load this tournament.",
@@ -81,7 +80,9 @@
     "computeResult": "Compute result",
     "approveResult": "Approve result",
     "resultApproved": "Result approved",
-    "awaitingResult": "Awaiting provisional result"
+    "awaitingResult": "Awaiting provisional result",
+    "scorerSearchPh": "Search scorer by name…",
+    "currentScorer": "Scorer"
   },
   "table": {
     "team": "Team",

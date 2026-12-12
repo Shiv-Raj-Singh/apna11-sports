@@ -8,6 +8,7 @@ import { api } from "../../../lib/api";
 import { matchTitle, statusLabel } from "../../../lib/format";
 import { t } from "../../../lib/strings";
 import type { PublicMatch } from "../../../lib/types";
+import { ScorerPicker } from "./ScorerPicker";
 
 /** Can this user administer this tournament? */
 export function canManage(me: Me | null, tournamentId: string): boolean {
@@ -47,15 +48,16 @@ function Registrations({ queue, onDecide }: { queue: QueueRow[]; onDecide: (id: 
   );
 }
 
-function FixturesPanel({ fixtures, busy, onGenerate, onPublish, onAssign }: {
+function FixturesPanel({ fixtures, scorerNames, tournamentId, busy, onGenerate, onPublish, onAssign }: {
   fixtures: PublicMatch[];
+  scorerNames: Record<string, string>;
+  tournamentId: string;
   busy: string;
   onGenerate: (format: string) => void;
   onPublish: () => void;
   onAssign: (matchId: string, userId: string) => void;
 }) {
   const [format, setFormat] = useState("round_robin");
-  const [scorerIds, setScorerIds] = useState<Record<string, string>>({});
   return (
     <section className="space-y-3">
       <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
@@ -93,19 +95,16 @@ function FixturesPanel({ fixtures, busy, onGenerate, onPublish, onAssign }: {
             <p className="text-xs text-slate-400">{[m.stageLabel, statusLabel(m)].filter(Boolean).join(" · ")}</p>
           </div>
           <div className="flex items-center gap-2">
-            <input
-              value={scorerIds[m.id] ?? ""}
-              onChange={(e) => setScorerIds((s) => ({ ...s, [m.id]: e.target.value }))}
-              placeholder={t("manage.scorerIdPh")}
-              className="w-44 rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-xs text-slate-200"
+            {scorerNames[m.id] && (
+              <span className="text-xs text-slate-400">
+                {t("manage.currentScorer")}: <span className="font-medium text-slate-300">{scorerNames[m.id]}</span>
+              </span>
+            )}
+            <ScorerPicker
+              tournamentId={tournamentId}
+              busy={busy === `scorer-${m.id}`}
+              onAssign={(userId) => onAssign(m.id, userId)}
             />
-            <button
-              onClick={() => { const uid = scorerIds[m.id]; if (uid) onAssign(m.id, uid); }}
-              disabled={busy === `scorer-${m.id}`}
-              className="rounded-lg border border-slate-700 px-3 py-1.5 text-xs font-semibold text-slate-200 hover:bg-slate-800 disabled:opacity-50"
-            >
-              {t("manage.assignScorer")}
-            </button>
           </div>
         </div>
       ))}
@@ -168,6 +167,7 @@ export function ManageView({ tournamentId }: { tournamentId: string }) {
   const [denied, setDenied] = useState(false);
   const [queue, setQueue] = useState<QueueRow[]>([]);
   const [fixtures, setFixtures] = useState<PublicMatch[]>([]);
+  const [scorerNames, setScorerNames] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState("");
   const [notice, setNotice] = useState("");
   const [error, setError] = useState("");
@@ -179,6 +179,13 @@ export function ManageView({ tournamentId }: { tournamentId: string }) {
     ]);
     setQueue(q);
     setFixtures(fx);
+    const names = await Promise.all(
+      fx.map(async (m) => {
+        const s = await manage.currentScorer(m.id).catch(() => null);
+        return [m.id, s?.scorerName ?? ""] as const;
+      }),
+    );
+    setScorerNames(Object.fromEntries(names.filter(([, n]) => n)));
   }, [tournamentId]);
 
   useEffect(() => {
@@ -248,6 +255,8 @@ export function ManageView({ tournamentId }: { tournamentId: string }) {
 
       <FixturesPanel
         fixtures={fixtures}
+        scorerNames={scorerNames}
+        tournamentId={tournamentId}
         busy={busy}
         onGenerate={(format) => void run("generate", () => manage.generateFixtures(tournamentId, format), t("manage.generated"))}
         onPublish={() => void run("publish", () => manage.publishFixtures(tournamentId), t("manage.published"))}

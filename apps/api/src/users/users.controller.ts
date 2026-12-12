@@ -1,7 +1,8 @@
-import { Body, Controller, Delete, Get, HttpCode, Param, Patch, Post, Req, UseGuards } from "@nestjs/common";
+import { Body, Controller, Delete, Get, HttpCode, Param, Patch, Post, Query, Req, UseGuards } from "@nestjs/common";
 import { IsOptional, IsString, MaxLength } from "class-validator";
 import { JwtAuthGuard, requireUserId, type AuthedRequest } from "../auth/jwt-auth.guard";
 import { SessionService } from "../auth/session.service";
+import { assertPermission, PermissionService } from "../auth/permissions";
 import { PrismaService } from "../prisma/prisma.service";
 import { AuditService } from "../audit/audit.service";
 import { Errors } from "../common/domain-error";
@@ -21,7 +22,40 @@ export class UsersController {
     private readonly prisma: PrismaService,
     private readonly sessions: SessionService,
     private readonly audit: AuditService,
+    private readonly perms: PermissionService,
   ) {}
+
+  /**
+   * AUTH-014 support: name search for the scorer-assignment picker. Caller
+   * must hold scorer:assign on the tournament — the same permission the
+   * assignment itself requires. Phone is masked (PII minimization).
+   */
+  @Get("lookup")
+  async lookup(
+    @Req() req: AuthedRequest,
+    @Query("tournamentId") tournamentId: string,
+    @Query("q") q?: string,
+  ) {
+    if (!tournamentId) throw Errors.validationFailed(["tournamentId is required"]);
+    await assertPermission(this.perms, requireUserId(req), "scorer:assign", "tournament", tournamentId);
+    const users = await this.prisma.user.findMany({
+      where: {
+        status: "active",
+        ...(q ? { name: { contains: q, mode: "insensitive" } } : {}),
+      },
+      take: 10,
+      orderBy: { name: "asc" },
+      select: { id: true, name: true, phone: true },
+    });
+    return {
+      ok: true,
+      data: users.map((u) => ({
+        id: u.id,
+        name: u.name,
+        phone: u.phone.length > 6 ? `${u.phone.slice(0, 3)}•••••${u.phone.slice(-4)}` : "•••",
+      })),
+    };
+  }
 
   @Get("me")
   async me(@Req() req: AuthedRequest) {

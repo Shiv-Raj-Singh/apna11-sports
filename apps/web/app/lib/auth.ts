@@ -128,8 +128,16 @@ export const manage = {
   assignScorer: (matchId: string, userId: string) =>
     call(`/matches/${matchId}/scorer`, { method: "PUT", body: JSON.stringify({ userId }) }),
   currentScorer: (matchId: string) =>
-    call<{ scorerId: string | null }>(`/matches/${matchId}/scorer`),
+    call<{ scorerId: string | null; scorerName: string | null }>(`/matches/${matchId}/scorer`),
+  userLookup: (tournamentId: string, q: string) =>
+    call<UserLookupRow[]>(`/users/lookup?tournamentId=${encodeURIComponent(tournamentId)}&q=${encodeURIComponent(q)}`),
 };
+
+export interface UserLookupRow {
+  id: string;
+  name: string;
+  phone: string;
+}
 
 /* ---- scorer write-path (SCORE-001..013, MATCH-001..007) ---- */
 

@@ -15,6 +15,7 @@
     "db:up": "docker compose -f infrastructure/docker-compose.yml up -d",
     "db:migrate": "pnpm --filter @apna11/api exec prisma migrate dev",
     "db:seed": "pnpm --filter @apna11/api exec prisma db seed",
+    "db:seed:demo": "pnpm --filter @apna11/api db:seed:demo",
     "dev": "turbo run dev"
   },
   "devDependencies": {

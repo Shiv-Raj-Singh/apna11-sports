@@ -906,10 +906,18 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
-    endpoints: []
-    entities: []
-    unitTests: []
+    files:
+    - apps/api/src/auth/otp.service.ts
+    - apps/api/src/auth/otp-sender.ts
+    - apps/api/src/auth/auth.controller.ts
+    endpoints:
+    - POST /api/v1/auth/otp/request
+    - POST /api/v1/auth/otp/verify
+    - GET /api/v1/auth/otp/pending
+    entities:
+    - OtpChallenge
+    unitTests:
+    - apps/api/src/auth/otp.service.spec.ts
     integrationTests: []
     e2eTests: []
     prs: []
@@ -924,10 +932,16 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
-    endpoints: []
-    entities: []
-    unitTests: []
+    files:
+    - apps/api/src/auth/session.service.ts
+    - apps/api/src/auth/jwt-auth.guard.ts
+    - apps/api/src/auth/auth.controller.ts
+    endpoints:
+    - POST /api/v1/auth/refresh
+    entities:
+    - Session
+    unitTests:
+    - apps/api/src/auth/session.service.spec.ts
     integrationTests: []
     e2eTests: []
     prs: []
@@ -942,10 +956,17 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
-    endpoints: []
-    entities: []
-    unitTests: []
+    files:
+    - apps/api/src/auth/session.service.ts
+    - apps/api/src/auth/auth.controller.ts
+    endpoints:
+    - POST /api/v1/auth/logout
+    - POST /api/v1/auth/logout-all
+    - DELETE /api/v1/users/me/sessions/:id
+    entities:
+    - Session
+    unitTests:
+    - apps/api/src/auth/session.service.spec.ts
     integrationTests: []
     e2eTests: []
     prs: []
@@ -978,9 +999,13 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
-    endpoints: []
-    entities: []
+    files:
+    - apps/api/src/users/users.controller.ts
+    endpoints:
+    - PATCH /api/v1/users/me
+    entities:
+    - User
+    - PlayerProfile
     unitTests: []
     integrationTests: []
     e2eTests: []
@@ -996,10 +1021,13 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files:
+    - apps/api/src/auth/otp-sender.ts
+    - apps/api/src/auth/otp.service.ts
     endpoints: []
     entities: []
-    unitTests: []
+    unitTests:
+    - apps/api/src/auth/otp.service.spec.ts
     integrationTests: []
     e2eTests: []
     prs: []
@@ -1014,9 +1042,12 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
-    endpoints: []
-    entities: []
+    files:
+    - apps/api/src/users/users.controller.ts
+    endpoints:
+    - POST /api/v1/users/me/deactivate
+    entities:
+    - User
     unitTests: []
     integrationTests: []
     e2eTests: []
@@ -1032,10 +1063,14 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files:
+    - apps/api/src/auth/permissions.ts
+    - apps/api/prisma/schema.prisma
     endpoints: []
-    entities: []
-    unitTests: []
+    entities:
+    - RoleGrant
+    unitTests:
+    - apps/api/src/auth/permissions.spec.ts
     integrationTests: []
     e2eTests: []
     prs: []
@@ -1050,9 +1085,13 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
-    endpoints: []
-    entities: []
+    files:
+    - apps/api/src/roles/roles.controller.ts
+    endpoints:
+    - POST /api/v1/roles/grant
+    - DELETE /api/v1/roles/:id
+    entities:
+    - RoleGrant
     unitTests: []
     integrationTests: []
     e2eTests: []
@@ -1122,10 +1161,15 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files:
+    - apps/api/src/auth/permissions.ts
+    - apps/api/src/auth/permissions.guard.ts
+    - apps/api/src/auth/jwt-auth.guard.ts
     endpoints: []
-    entities: []
-    unitTests: []
+    entities:
+    - RoleGrant
+    unitTests:
+    - apps/api/src/auth/permissions.spec.ts
     integrationTests: []
     e2eTests: []
     prs: []
@@ -1140,10 +1184,17 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
-    endpoints: []
-    entities: []
-    unitTests: []
+    files:
+    - apps/api/src/matches/scorer-assignment.service.ts
+    - apps/api/src/matches/scorer-assignment.controller.ts
+    endpoints:
+    - PUT /api/v1/matches/:matchId/scorer
+    - GET /api/v1/matches/:matchId/scorer
+    entities:
+    - Match
+    - RoleGrant
+    unitTests:
+    - apps/api/src/matches/scorer-assignment.service.spec.ts
     integrationTests: []
     e2eTests: []
     prs: []
@@ -1158,9 +1209,11 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files:
+    - apps/api/src/audit/audit.service.ts
     endpoints: []
-    entities: []
+    entities:
+    - AuditEvent
     unitTests: []
     integrationTests: []
     e2eTests: []
@@ -1194,9 +1247,14 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
-    endpoints: []
-    entities: []
+    files:
+    - apps/api/src/users/users.controller.ts
+    endpoints:
+    - GET /api/v1/users/me
+    - GET /api/v1/users/me/sessions
+    entities:
+    - User
+    - Session
     unitTests: []
     integrationTests: []
     e2eTests: []

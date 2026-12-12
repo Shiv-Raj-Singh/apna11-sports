@@ -24,3 +24,10 @@ Context: project started documentation-first via SDD.
 Lesson: decisions recorded with classification (Confirmed/Proposed/
 Assumption/Open Question) keep the backlog honest without blocking work.
 Action: requirement classes formalized in `specs/meta/requirements-standard.md`.
+
+### 2026-12-12 — Turbo cache can mask lint failures (PR #5)
+
+Local `pnpm lint` passed on a stale turbo cache while the committed file
+had an unused-import error; CI caught it. **Rule: run `turbo run <task>
+--force` (or commit first) before reporting gates green.** Do not report
+cached results as executed output.

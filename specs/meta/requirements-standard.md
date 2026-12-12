@@ -1,3 +1,12 @@
+---
+spec: SPEC-META
+title: Requirements Standard
+version: 0.1.0
+status: Proposed
+owner: Shiv Raj Singh
+last-reviewed: 2026-12-12
+---
+
 # Requirements Standard
 
 How every specification and requirement in `specs/` is structured, named
@@ -44,6 +53,7 @@ the prefix, never reused (deprecated IDs stay reserved).
 | AUCTION | Optional auction module | `specs/domains/auction.md` |
 | NFR | Non-functional requirements | `specs/cross-cutting/non-functional.md` |
 | SEC | Security & privacy requirements | `specs/cross-cutting/security-privacy.md` |
+| UX | UI/UX requirements | `specs/cross-cutting/ui-ux.md` |
 
 New prefixes require an edit to this registry and the spec index.
 

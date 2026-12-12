@@ -14,6 +14,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: NFR-002
   title: Mobile-first responsive
@@ -31,6 +32,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: NFR-003
   title: Performance budgets
@@ -48,6 +50,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: NFR-004
   title: Installable PWA
@@ -65,6 +68,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: NFR-005
   title: Availability target
@@ -82,6 +86,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: NFR-006
   title: Maintainability
@@ -99,6 +104,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: NFR-007
   title: Testability
@@ -116,6 +122,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: NFR-008
   title: Internationalization readiness
@@ -133,6 +140,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: NFR-009
   title: Low-bandwidth tolerance
@@ -150,6 +158,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: NFR-010
   title: Data durability
@@ -167,6 +176,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: NFR-011
   title: Scalability path
@@ -184,6 +194,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: SEC-001
   title: Server-side authorization everywhere
@@ -201,6 +212,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: SEC-002
   title: Public serializers are whitelists
@@ -218,6 +230,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: SEC-003
   title: OTP protections
@@ -235,6 +248,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: SEC-004
   title: General rate limiting
@@ -252,6 +266,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: SEC-005
   title: Credential & secret hygiene
@@ -269,6 +284,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: SEC-006
   title: Audit integrity
@@ -286,6 +302,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: SEC-007
   title: Transport & session security
@@ -303,6 +320,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: SEC-008
   title: Upload safety
@@ -320,6 +338,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: SEC-009
   title: Data minimization
@@ -337,6 +356,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: SEC-010
   title: Input validation
@@ -354,6 +374,151 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
+    release: null
+- id: UX-001
+  title: Scoring screen (highest-stakes UI)
+  spec: specs/cross-cutting/ui-ux.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: UX-002
+  title: Public match view
+  spec: specs/cross-cutting/ui-ux.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: UX-003
+  title: Public pages, low bandwidth
+  spec: specs/cross-cutting/ui-ux.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: UX-004
+  title: Navigation
+  spec: specs/cross-cutting/ui-ux.md
+  status: Proposed |
+  priority: P1
+  class: Proposed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: UX-005
+  title: Forms (registration, team/tournament setup)
+  spec: specs/cross-cutting/ui-ux.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: UX-006
+  title: Accessibility
+  spec: specs/cross-cutting/ui-ux.md
+  status: Proposed |
+  priority: P1
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: UX-007
+  title: Loading & empty states
+  spec: specs/cross-cutting/ui-ux.md
+  status: Proposed |
+  priority: P1
+  class: Proposed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: UX-008
+  title: Language & readability
+  spec: specs/cross-cutting/ui-ux.md
+  status: Proposed |
+  priority: P1
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
     release: null
 - id: AUCTION-001
   title: Player pool
@@ -371,6 +536,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: AUCTION-002
   title: Purse & base price
@@ -388,6 +554,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: AUCTION-003
   title: Live bidding
@@ -405,6 +572,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: AUCTION-004
   title: Outcomes
@@ -422,6 +590,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: AUCTION-005
   title: Squad restrictions during auction
@@ -439,6 +608,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: AUCTION-006
   title: Public auction dashboard
@@ -456,6 +626,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: AUTH-001
   title: Phone OTP registration/login
@@ -473,6 +644,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: AUTH-002
   title: Session model
@@ -490,6 +662,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: AUTH-003
   title: Logout and session termination
@@ -507,6 +680,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: AUTH-004
   title: Public access without login
@@ -524,6 +698,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: AUTH-005
   title: Profile fields required at first login
@@ -541,6 +716,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: AUTH-006
   title: OTP delivery failure handling
@@ -558,6 +734,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: AUTH-007
   title: Account deactivation
@@ -575,6 +752,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: AUTH-008
   title: Multiple roles per user
@@ -592,6 +770,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: AUTH-009
   title: Role assignment
@@ -609,6 +788,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: AUTH-010
   title: Tournament-scoped permissions
@@ -626,6 +806,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: AUTH-011
   title: Team-scoped permissions
@@ -643,6 +824,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: AUTH-012
   title: Match-scoped permissions
@@ -660,6 +842,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: AUTH-013
   title: Permission model
@@ -677,6 +860,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: AUTH-014
   title: Scorer assignment and reassignment
@@ -694,6 +878,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: AUTH-015
   title: Administrative audit history
@@ -711,6 +896,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: AUTH-016
   title: Override actions
@@ -728,6 +914,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: AUTH-017
   title: Account management
@@ -745,6 +932,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: RULE-001
   title: Configurable rules profile
@@ -762,6 +950,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: RULE-002
   title: Tennis-ball default profile
@@ -779,6 +968,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: RULE-003
   title: Runs and boundaries
@@ -796,6 +986,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: RULE-004
   title: Extras
@@ -813,6 +1004,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: RULE-005
   title: Wickets & dismissal types
@@ -830,6 +1022,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: RULE-006
   title: Strike rotation
@@ -847,6 +1040,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: RULE-007
   title: Free hit
@@ -864,6 +1058,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: RULE-008
   title: Super over
@@ -881,6 +1076,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: RULE-009
   title: Abandoned / no-result matches
@@ -898,6 +1094,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: RULE-010
   title: Last-man batting
@@ -915,6 +1112,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: RULE-011
   title: Minimum overs for a result
@@ -932,6 +1130,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: RULE-012
   title: Bowling constraints
@@ -949,6 +1148,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: RULE-013
   title: Innings/match end conditions
@@ -966,6 +1166,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: RULE-014
   title: Profile versioning & audit
@@ -983,6 +1184,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: FIXTURE-001
   title: Supported formats (MVP)
@@ -1000,6 +1202,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: FIXTURE-002
   title: Automatic fixture generation
@@ -1017,6 +1220,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: FIXTURE-003
   title: Manual fixture editing
@@ -1034,6 +1238,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: FIXTURE-004
   title: Match scheduling
@@ -1051,6 +1256,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: FIXTURE-005
   title: Rescheduling
@@ -1068,6 +1274,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: FIXTURE-006
   title: Conflict detection
@@ -1085,6 +1292,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: FIXTURE-007
   title: Knockout progression
@@ -1102,6 +1310,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: SCORE-001
   title: Delivery recording
@@ -1119,6 +1328,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: SCORE-002
   title: Idempotency
@@ -1136,6 +1346,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: SCORE-003
   title: Transactional consistency
@@ -1153,6 +1364,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: SCORE-004
   title: Concurrent write protection
@@ -1170,6 +1382,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: SCORE-005
   title: Scorer state visibility
@@ -1187,6 +1400,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: SCORE-006
   title: Innings management
@@ -1204,6 +1418,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: SCORE-007
   title: Batsman/bowler selection
@@ -1221,6 +1436,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: SCORE-008
   title: Partnerships & commentary
@@ -1238,6 +1454,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: SCORE-009
   title: Undo
@@ -1255,6 +1472,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: SCORE-010
   title: Correction
@@ -1272,6 +1490,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: SCORE-011
   title: Scoring audit history
@@ -1289,6 +1508,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: SCORE-012
   title: Crash recovery & reconnection
@@ -1306,6 +1526,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: SCORE-013
   title: Pending queue (MVP offline tolerance)
@@ -1323,6 +1544,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: MATCH-001
   title: Toss
@@ -1340,6 +1562,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: MATCH-002
   title: Playing squad lock
@@ -1357,6 +1580,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: MATCH-003
   title: Match start
@@ -1374,6 +1598,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: MATCH-004
   title: Interruptions
@@ -1391,6 +1616,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: MATCH-005
   title: Scorer reassignment
@@ -1408,6 +1634,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: MATCH-006
   title: Result calculation
@@ -1425,6 +1652,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: MATCH-007
   title: Result approval
@@ -1442,6 +1670,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: MATCH-008
   title: Shareable match link
@@ -1459,6 +1688,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: PLAYER-001
   title: Player profile
@@ -1476,6 +1706,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: PLAYER-002
   title: Photograph
@@ -1493,6 +1724,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: PLAYER-003
   title: Tournament registration request
@@ -1510,6 +1742,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: PLAYER-004
   title: Approval / rejection
@@ -1527,6 +1760,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: PLAYER-005
   title: Player availability
@@ -1544,6 +1778,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: PLAYER-006
   title: Player history
@@ -1561,6 +1796,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: PLAYER-007
   title: Career statistics
@@ -1578,6 +1814,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: PLAYER-008
   title: Player card
@@ -1595,6 +1832,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: PLAYER-009
   title: Privacy split
@@ -1612,6 +1850,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: PLAYER-010
   title: Eligibility per tournament
@@ -1629,6 +1868,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: POINTS-001
   title: Table columns
@@ -1646,6 +1886,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: POINTS-002
   title: Configurable points
@@ -1663,6 +1904,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: POINTS-003
   title: No-result / abandoned handling
@@ -1680,6 +1922,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: POINTS-004
   title: Net Run Rate
@@ -1697,6 +1940,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: POINTS-005
   title: Tie-breaking order
@@ -1714,6 +1958,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: POINTS-006
   title: Qualification
@@ -1731,6 +1976,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: PUBLIC-001
   title: Public home
@@ -1748,6 +1994,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: PUBLIC-002
   title: Live match view
@@ -1765,6 +2012,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: PUBLIC-003
   title: Ball-by-ball commentary
@@ -1782,6 +2030,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: PUBLIC-004
   title: Match lists
@@ -1799,6 +2048,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: PUBLIC-005
   title: Fixtures
@@ -1816,6 +2066,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: PUBLIC-006
   title: Public player & team pages
@@ -1833,6 +2084,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: PUBLIC-007
   title: Points table & leaderboards
@@ -1850,6 +2102,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: PUBLIC-008
   title: Shareable links
@@ -1867,6 +2120,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: STAT-001
   title: Computation trigger
@@ -1884,6 +2138,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: STAT-002
   title: Batting statistics
@@ -1901,6 +2156,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: STAT-003
   title: Bowling statistics
@@ -1918,6 +2174,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: STAT-004
   title: Fielding statistics
@@ -1935,6 +2192,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: STAT-005
   title: Partnerships
@@ -1952,6 +2210,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: STAT-006
   title: Orange Cap (most runs)
@@ -1969,6 +2228,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: STAT-007
   title: Purple Cap (most wickets)
@@ -1986,6 +2246,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: STAT-008
   title: Player of the Match
@@ -2003,6 +2264,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: STAT-009
   title: Player of the Tournament / MVP
@@ -2020,6 +2282,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: STAT-010
   title: Player rankings
@@ -2037,6 +2300,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: TEAM-001
   title: Team creation
@@ -2054,6 +2318,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: TEAM-002
   title: Team registration & approval
@@ -2071,6 +2336,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: TEAM-003
   title: Logo
@@ -2088,6 +2354,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: TEAM-004
   title: Squad management
@@ -2105,6 +2372,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: TEAM-005
   title: Player transfers
@@ -2122,6 +2390,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: TEAM-006
   title: Playing XI
@@ -2139,6 +2408,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: TEAM-007
   title: Captain designation
@@ -2156,6 +2426,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: TOURNAMENT-001
   title: Tournament creation
@@ -2173,6 +2444,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: TOURNAMENT-002
   title: Seasons
@@ -2190,6 +2462,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: TOURNAMENT-003
   title: Lifecycle
@@ -2207,6 +2480,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: TOURNAMENT-004
   title: Registration windows
@@ -2224,6 +2498,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: TOURNAMENT-005
   title: Eligibility configuration
@@ -2241,6 +2516,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: TOURNAMENT-006
   title: Tournament rules
@@ -2258,6 +2534,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: TOURNAMENT-007
   title: Grounds & venues
@@ -2275,6 +2552,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: TOURNAMENT-008
   title: Announcements
@@ -2292,6 +2570,7 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null
 - id: TOURNAMENT-009
   title: History & archive
@@ -2309,4 +2588,5 @@
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null
     release: null

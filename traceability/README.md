@@ -36,6 +36,7 @@ infer yet (files, PRs pre-CI).
     e2eTests: []
     prs: []
     qaSignoff: null
+    review: null            # Vikram's review report / verdict ref
     release: null
 ```
 

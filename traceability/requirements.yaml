@@ -1,0 +1,2862 @@
+- id: NFR-001
+  title: TypeScript strict mode
+  spec: specs/cross-cutting/non-functional.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: NFR-002
+  title: Mobile-first responsive
+  spec: specs/cross-cutting/non-functional.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: NFR-003
+  title: Performance budgets
+  spec: specs/cross-cutting/non-functional.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: NFR-004
+  title: Installable PWA
+  spec: specs/cross-cutting/non-functional.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: NFR-005
+  title: Availability target
+  spec: specs/cross-cutting/non-functional.md
+  status: Proposed |
+  priority: P1
+  class: Proposed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: NFR-006
+  title: Maintainability
+  spec: specs/cross-cutting/non-functional.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: NFR-007
+  title: Testability
+  spec: specs/cross-cutting/non-functional.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: NFR-008
+  title: Internationalization readiness
+  spec: specs/cross-cutting/non-functional.md
+  status: Proposed |
+  priority: P1
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: NFR-009
+  title: Low-bandwidth tolerance
+  spec: specs/cross-cutting/non-functional.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: NFR-010
+  title: Data durability
+  spec: specs/cross-cutting/non-functional.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: NFR-011
+  title: Scalability path
+  spec: specs/cross-cutting/non-functional.md
+  status: Proposed |
+  priority: P2
+  class: Proposed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: NFR-012
+  title: Zero recurring cost for first deployment
+  spec: specs/cross-cutting/non-functional.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: LOG-001
+  title: Structured logging
+  spec: specs/cross-cutting/observability.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: LOG-002
+  title: Correlation
+  spec: specs/cross-cutting/observability.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: LOG-003
+  title: Business event logging
+  spec: specs/cross-cutting/observability.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: LOG-004
+  title: Failure & anomaly logging
+  spec: specs/cross-cutting/observability.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: LOG-005
+  title: Never-logged data
+  spec: specs/cross-cutting/observability.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: LOG-006
+  title: Audit separation
+  spec: specs/cross-cutting/observability.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: RES-001
+  title: Self-recovering services
+  spec: specs/cross-cutting/resilience.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: RES-002
+  title: Bounded automatic retries
+  spec: specs/cross-cutting/resilience.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: RES-003
+  title: Graceful degradation
+  spec: specs/cross-cutting/resilience.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: RES-004
+  title: Self-healing derived data
+  spec: specs/cross-cutting/resilience.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: RES-005
+  title: Health surfaces
+  spec: specs/cross-cutting/resilience.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: RES-006
+  title: Stuck-state detection & repair
+  spec: specs/cross-cutting/resilience.md
+  status: Proposed |
+  priority: P1
+  class: Proposed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: RES-007
+  title: Client-side self-healing
+  spec: specs/cross-cutting/resilience.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: RES-008
+  title: Self-healing events are observable
+  spec: specs/cross-cutting/resilience.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: SEC-001
+  title: Server-side authorization everywhere
+  spec: specs/cross-cutting/security-privacy.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: SEC-002
+  title: Public serializers are whitelists
+  spec: specs/cross-cutting/security-privacy.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: SEC-003
+  title: OTP protections
+  spec: specs/cross-cutting/security-privacy.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: SEC-004
+  title: General rate limiting
+  spec: specs/cross-cutting/security-privacy.md
+  status: Proposed |
+  priority: P1
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: SEC-005
+  title: Credential & secret hygiene
+  spec: specs/cross-cutting/security-privacy.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: SEC-006
+  title: Audit integrity
+  spec: specs/cross-cutting/security-privacy.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: SEC-007
+  title: Transport & session security
+  spec: specs/cross-cutting/security-privacy.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: SEC-008
+  title: Upload safety
+  spec: specs/cross-cutting/security-privacy.md
+  status: Proposed |
+  priority: P1
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: SEC-009
+  title: Data minimization
+  spec: specs/cross-cutting/security-privacy.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: SEC-010
+  title: Input validation
+  spec: specs/cross-cutting/security-privacy.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: UX-001
+  title: Scoring screen (highest-stakes UI)
+  spec: specs/cross-cutting/ui-ux.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: UX-002
+  title: Public match view
+  spec: specs/cross-cutting/ui-ux.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: UX-003
+  title: Public pages, low bandwidth
+  spec: specs/cross-cutting/ui-ux.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: UX-004
+  title: Navigation
+  spec: specs/cross-cutting/ui-ux.md
+  status: Proposed |
+  priority: P1
+  class: Proposed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: UX-005
+  title: Forms (registration, team/tournament setup)
+  spec: specs/cross-cutting/ui-ux.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: UX-006
+  title: Accessibility
+  spec: specs/cross-cutting/ui-ux.md
+  status: Proposed |
+  priority: P1
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: UX-007
+  title: Loading & empty states
+  spec: specs/cross-cutting/ui-ux.md
+  status: Proposed |
+  priority: P1
+  class: Proposed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: UX-008
+  title: Language & readability
+  spec: specs/cross-cutting/ui-ux.md
+  status: Proposed |
+  priority: P1
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: AUCTION-001
+  title: Player pool
+  spec: specs/domains/auction.md
+  status: Proposed |
+  priority: P2
+  class: Future Enhancement
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: AUCTION-002
+  title: Purse & base price
+  spec: specs/domains/auction.md
+  status: Proposed |
+  priority: P2
+  class: Future Enhancement
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: AUCTION-003
+  title: Live bidding
+  spec: specs/domains/auction.md
+  status: Proposed |
+  priority: P2
+  class: Future Enhancement
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: AUCTION-004
+  title: Outcomes
+  spec: specs/domains/auction.md
+  status: Proposed |
+  priority: P2
+  class: Future Enhancement
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: AUCTION-005
+  title: Squad restrictions during auction
+  spec: specs/domains/auction.md
+  status: Proposed |
+  priority: P2
+  class: Future Enhancement
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: AUCTION-006
+  title: Public auction dashboard
+  spec: specs/domains/auction.md
+  status: Proposed |
+  priority: P2
+  class: Future Enhancement
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: AUTH-001
+  title: Phone OTP registration/login
+  spec: specs/domains/auth.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: AUTH-002
+  title: Session model
+  spec: specs/domains/auth.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: AUTH-003
+  title: Logout and session termination
+  spec: specs/domains/auth.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: AUTH-004
+  title: Public access without login
+  spec: specs/domains/auth.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: AUTH-005
+  title: Profile fields required at first login
+  spec: specs/domains/auth.md
+  status: Proposed |
+  priority: P1
+  class: Proposed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: AUTH-006
+  title: OTP delivery failure handling
+  spec: specs/domains/auth.md
+  status: Proposed |
+  priority: P1
+  class: Proposed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: AUTH-007
+  title: Account deactivation
+  spec: specs/domains/auth.md
+  status: Proposed |
+  priority: P1
+  class: Proposed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: AUTH-008
+  title: Multiple roles per user
+  spec: specs/domains/auth.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: AUTH-009
+  title: Role assignment
+  spec: specs/domains/auth.md
+  status: Proposed |
+  priority: P0
+  class: Proposed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: AUTH-010
+  title: Tournament-scoped permissions
+  spec: specs/domains/auth.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: AUTH-011
+  title: Team-scoped permissions
+  spec: specs/domains/auth.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: AUTH-012
+  title: Match-scoped permissions
+  spec: specs/domains/auth.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: AUTH-013
+  title: Permission model
+  spec: specs/domains/auth.md
+  status: Proposed |
+  priority: P0
+  class: Proposed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: AUTH-014
+  title: Scorer assignment and reassignment
+  spec: specs/domains/auth.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: AUTH-015
+  title: Administrative audit history
+  spec: specs/domains/auth.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: AUTH-016
+  title: Override actions
+  spec: specs/domains/auth.md
+  status: Proposed |
+  priority: P1
+  class: Proposed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: AUTH-017
+  title: Account management
+  spec: specs/domains/auth.md
+  status: Proposed |
+  priority: P1
+  class: Proposed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: RULE-001
+  title: Configurable rules profile
+  spec: specs/domains/cricket-rules.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: RULE-002
+  title: Tennis-ball default profile
+  spec: specs/domains/cricket-rules.md
+  status: Proposed |
+  priority: P0
+  class: Open Question
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: RULE-003
+  title: Runs and boundaries
+  spec: specs/domains/cricket-rules.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: RULE-004
+  title: Extras
+  spec: specs/domains/cricket-rules.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: RULE-005
+  title: Wickets & dismissal types
+  spec: specs/domains/cricket-rules.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: RULE-006
+  title: Strike rotation
+  spec: specs/domains/cricket-rules.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: RULE-007
+  title: Free hit
+  spec: specs/domains/cricket-rules.md
+  status: Proposed |
+  priority: P1
+  class: Proposed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: RULE-008
+  title: Super over
+  spec: specs/domains/cricket-rules.md
+  status: Proposed |
+  priority: P1
+  class: Proposed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: RULE-009
+  title: Abandoned / no-result matches
+  spec: specs/domains/cricket-rules.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: RULE-010
+  title: Last-man batting
+  spec: specs/domains/cricket-rules.md
+  status: Proposed |
+  priority: P2
+  class: Future Enhancement
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: RULE-011
+  title: Minimum overs for a result
+  spec: specs/domains/cricket-rules.md
+  status: Proposed |
+  priority: P1
+  class: Proposed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: RULE-012
+  title: Bowling constraints
+  spec: specs/domains/cricket-rules.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: RULE-013
+  title: Innings/match end conditions
+  spec: specs/domains/cricket-rules.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: RULE-014
+  title: Profile versioning & audit
+  spec: specs/domains/cricket-rules.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: FIXTURE-001
+  title: Supported formats (MVP)
+  spec: specs/domains/fixtures.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: FIXTURE-002
+  title: Automatic fixture generation
+  spec: specs/domains/fixtures.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: FIXTURE-003
+  title: Manual fixture editing
+  spec: specs/domains/fixtures.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: FIXTURE-004
+  title: Match scheduling
+  spec: specs/domains/fixtures.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: FIXTURE-005
+  title: Rescheduling
+  spec: specs/domains/fixtures.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: FIXTURE-006
+  title: Conflict detection
+  spec: specs/domains/fixtures.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: FIXTURE-007
+  title: Knockout progression
+  spec: specs/domains/fixtures.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: SCORE-001
+  title: Delivery recording
+  spec: specs/domains/live-scoring.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: SCORE-002
+  title: Idempotency
+  spec: specs/domains/live-scoring.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: SCORE-003
+  title: Transactional consistency
+  spec: specs/domains/live-scoring.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: SCORE-004
+  title: Concurrent write protection
+  spec: specs/domains/live-scoring.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: SCORE-005
+  title: Scorer state visibility
+  spec: specs/domains/live-scoring.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: SCORE-006
+  title: Innings management
+  spec: specs/domains/live-scoring.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: SCORE-007
+  title: Batsman/bowler selection
+  spec: specs/domains/live-scoring.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: SCORE-008
+  title: Partnerships & commentary
+  spec: specs/domains/live-scoring.md
+  status: Proposed |
+  priority: P1
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: SCORE-009
+  title: Undo
+  spec: specs/domains/live-scoring.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: SCORE-010
+  title: Correction
+  spec: specs/domains/live-scoring.md
+  status: Proposed |
+  priority: P1
+  class: Proposed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: SCORE-011
+  title: Scoring audit history
+  spec: specs/domains/live-scoring.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: SCORE-012
+  title: Crash recovery & reconnection
+  spec: specs/domains/live-scoring.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: SCORE-013
+  title: Pending queue (MVP offline tolerance)
+  spec: specs/domains/live-scoring.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: MATCH-001
+  title: Toss
+  spec: specs/domains/live-scoring.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: MATCH-002
+  title: Playing squad lock
+  spec: specs/domains/live-scoring.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: MATCH-003
+  title: Match start
+  spec: specs/domains/live-scoring.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: MATCH-004
+  title: Interruptions
+  spec: specs/domains/live-scoring.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: MATCH-005
+  title: Scorer reassignment
+  spec: specs/domains/live-scoring.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: MATCH-006
+  title: Result calculation
+  spec: specs/domains/live-scoring.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: MATCH-007
+  title: Result approval
+  spec: specs/domains/live-scoring.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: MATCH-008
+  title: Shareable match link
+  spec: specs/domains/live-scoring.md
+  status: Proposed |
+  priority: P1
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: PLAYER-001
+  title: Player profile
+  spec: specs/domains/players.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: PLAYER-002
+  title: Photograph
+  spec: specs/domains/players.md
+  status: Proposed |
+  priority: P1
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: PLAYER-003
+  title: Tournament registration request
+  spec: specs/domains/players.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: PLAYER-004
+  title: Approval / rejection
+  spec: specs/domains/players.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: PLAYER-005
+  title: Player availability
+  spec: specs/domains/players.md
+  status: Proposed |
+  priority: P1
+  class: Proposed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: PLAYER-006
+  title: Player history
+  spec: specs/domains/players.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: PLAYER-007
+  title: Career statistics
+  spec: specs/domains/players.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: PLAYER-008
+  title: Player card
+  spec: specs/domains/players.md
+  status: Proposed |
+  priority: P2
+  class: Proposed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: PLAYER-009
+  title: Privacy split
+  spec: specs/domains/players.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: PLAYER-010
+  title: Eligibility per tournament
+  spec: specs/domains/players.md
+  status: Proposed |
+  priority: P1
+  class: Proposed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: POINTS-001
+  title: Table columns
+  spec: specs/domains/points-table.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: POINTS-002
+  title: Configurable points
+  spec: specs/domains/points-table.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: POINTS-003
+  title: No-result / abandoned handling
+  spec: specs/domains/points-table.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: POINTS-004
+  title: Net Run Rate
+  spec: specs/domains/points-table.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: POINTS-005
+  title: Tie-breaking order
+  spec: specs/domains/points-table.md
+  status: Proposed |
+  priority: P0
+  class: Proposed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: POINTS-006
+  title: Qualification
+  spec: specs/domains/points-table.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: PUBLIC-001
+  title: Public home
+  spec: specs/domains/public-experience.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: PUBLIC-002
+  title: Live match view
+  spec: specs/domains/public-experience.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: PUBLIC-003
+  title: Ball-by-ball commentary
+  spec: specs/domains/public-experience.md
+  status: Proposed |
+  priority: P1
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: PUBLIC-004
+  title: Match lists
+  spec: specs/domains/public-experience.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: PUBLIC-005
+  title: Fixtures
+  spec: specs/domains/public-experience.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: PUBLIC-006
+  title: Public player & team pages
+  spec: specs/domains/public-experience.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: PUBLIC-007
+  title: Points table & leaderboards
+  spec: specs/domains/public-experience.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: PUBLIC-008
+  title: Shareable links
+  spec: specs/domains/public-experience.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: STAT-001
+  title: Computation trigger
+  spec: specs/domains/statistics.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: STAT-002
+  title: Batting statistics
+  spec: specs/domains/statistics.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: STAT-003
+  title: Bowling statistics
+  spec: specs/domains/statistics.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: STAT-004
+  title: Fielding statistics
+  spec: specs/domains/statistics.md
+  status: Proposed |
+  priority: P1
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: STAT-005
+  title: Partnerships
+  spec: specs/domains/statistics.md
+  status: Proposed |
+  priority: P1
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: STAT-006
+  title: Orange Cap (most runs)
+  spec: specs/domains/statistics.md
+  status: Proposed |
+  priority: P1
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: STAT-007
+  title: Purple Cap (most wickets)
+  spec: specs/domains/statistics.md
+  status: Proposed |
+  priority: P1
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: STAT-008
+  title: Player of the Match
+  spec: specs/domains/statistics.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: STAT-009
+  title: Player of the Tournament / MVP
+  spec: specs/domains/statistics.md
+  status: Proposed |
+  priority: P2
+  class: Future Enhancement
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: STAT-010
+  title: Player rankings
+  spec: specs/domains/statistics.md
+  status: Proposed |
+  priority: P2
+  class: Future Enhancement
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: TEAM-001
+  title: Team creation
+  spec: specs/domains/teams.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: TEAM-002
+  title: Team registration & approval
+  spec: specs/domains/teams.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: TEAM-003
+  title: Logo
+  spec: specs/domains/teams.md
+  status: Proposed |
+  priority: P1
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: TEAM-004
+  title: Squad management
+  spec: specs/domains/teams.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: TEAM-005
+  title: Player transfers
+  spec: specs/domains/teams.md
+  status: Proposed |
+  priority: P2
+  class: Proposed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: TEAM-006
+  title: Playing XI
+  spec: specs/domains/teams.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: TEAM-007
+  title: Captain designation
+  spec: specs/domains/teams.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: TOURNAMENT-001
+  title: Tournament creation
+  spec: specs/domains/tournaments.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: TOURNAMENT-002
+  title: Seasons
+  spec: specs/domains/tournaments.md
+  status: Proposed |
+  priority: P1
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: TOURNAMENT-003
+  title: Lifecycle
+  spec: specs/domains/tournaments.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: TOURNAMENT-004
+  title: Registration windows
+  spec: specs/domains/tournaments.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: TOURNAMENT-005
+  title: Eligibility configuration
+  spec: specs/domains/tournaments.md
+  status: Proposed |
+  priority: P1
+  class: Proposed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: TOURNAMENT-006
+  title: Tournament rules
+  spec: specs/domains/tournaments.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: TOURNAMENT-007
+  title: Grounds & venues
+  spec: specs/domains/tournaments.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: TOURNAMENT-008
+  title: Announcements
+  spec: specs/domains/tournaments.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: TOURNAMENT-009
+  title: History & archive
+  spec: specs/domains/tournaments.md
+  status: Proposed |
+  priority: P1
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null

@@ -1,10 +1,20 @@
 # Apna11 Sports
 
-Apna Maidan, Apni Pehchaan — a grassroots sports tournament management
-platform for cricket tournaments in villages and local communities in India.
+Apna Maidan, Apni Pehchaan — a grassroots cricket tournament management
+platform for villages and local communities in India.
 
-This repository is documentation-first: product specifications, engineering
-standards and the AI-assisted development workflow live under `specs/`,
-`knowledge-base/`, `workflows/` and `decisions/`. See `specs/INDEX.md` for
-the specification index and `PRODUCT_OWNER_GUIDE.md` for how to operate the
-engineering workflow.
+Specification-driven: product behaviour is defined by approved specs in
+`specs/`; engineering happens through three AI personas
+(`.agents/skills/`): Arjun (developer), Kavya (QA), Vikram (review/DevOps).
+
+Start here:
+
+- `PRODUCT_OWNER_GUIDE.md` — operate the workflow without context loss
+- `specs/INDEX.md` — specification index
+- `knowledge-base/INDEX.md` — conventions & context
+- `decisions/` — PO decisions, open questions, ADRs
+- `workflows/` — spec-sync + persona handoff design
+- `traceability/` — requirement registry & RTM framework
+- `templates/` — reusable document templates
+
+Status: documentation foundation — no application code yet.

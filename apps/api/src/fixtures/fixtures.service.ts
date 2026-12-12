@@ -3,6 +3,7 @@ import { PrismaService } from "../prisma/prisma.service";
 import { PermissionService, assertPermission } from "../auth/permissions";
 import { AuditService } from "../audit/audit.service";
 import { Errors } from "../common/domain-error";
+import { assertTournamentPublished } from "../common/public-guard";
 import {
   detectConflicts, hybrid, knockoutBracket, roundRobin, schedule,
   type Conflict, type GeneratedFixture, type SlotRef,
@@ -215,6 +216,7 @@ export class FixturesService {
 
   /** Public fixture list — only published fixtures, with team names. */
   async listPublic(tournamentId: string) {
+    await assertTournamentPublished(this.prisma, tournamentId);
     const matches = await this.prisma.match.findMany({
       where: { tournamentId, publishedAt: { not: null } },
       orderBy: [{ startsAt: "asc" }, { round: "asc" }],

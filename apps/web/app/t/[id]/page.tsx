@@ -5,6 +5,7 @@ import { api, ApiNotFound } from "../../lib/api";
 import type { Leaderboard, PublicMatch, StandingRow } from "../../lib/types";
 import { MatchRow } from "../../components/MatchRow";
 import { PointsTable, StatsLeaders } from "../../components/TournamentStats";
+import { t as tr } from "../../lib/strings";
 
 /** PUBLIC-004/005/007 — fixtures grouped by stage, points table, leaders, teams, announcements. */
 
@@ -69,7 +70,7 @@ export default async function TournamentPage({ params }: { params: Promise<{ id:
 
       {t.announcements && t.announcements.length > 0 && (
         <section className="space-y-2">
-          <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-400">Announcements</h2>
+          <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-400">{tr("tournament.announcements")}</h2>
           {t.announcements.map((a) => (
             <div key={a.id} className="rounded-xl border border-amber-900/50 bg-amber-950/20 p-3">
               <p className="text-sm font-medium text-amber-200">{a.title}</p>
@@ -80,8 +81,8 @@ export default async function TournamentPage({ params }: { params: Promise<{ id:
       )}
 
       <section className="space-y-6">
-        <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-400">Fixtures</h2>
-        {fixtures.length === 0 && <p className="text-sm text-slate-500">Fixtures not published yet.</p>}
+        <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-400">{tr("tournament.fixtures")}</h2>
+        {fixtures.length === 0 && <p className="text-sm text-slate-500">{tr("home.noFixtures")}</p>}
         {[...groupByStage(fixtures)].map(([stage, ms]) => (
           <div key={stage}>
             <h3 className="mb-2 text-xs font-medium uppercase tracking-wide text-slate-500">{stage}</h3>
@@ -94,7 +95,7 @@ export default async function TournamentPage({ params }: { params: Promise<{ id:
 
       {teams.length > 0 && (
         <section>
-          <h2 className="mb-2 text-sm font-semibold uppercase tracking-wide text-slate-400">Teams</h2>
+          <h2 className="mb-2 text-sm font-semibold uppercase tracking-wide text-slate-400">{tr("tournament.teams")}</h2>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
             {teams.map((team) => (
               <Link

@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { ServiceWorkerRegister } from "./components/ServiceWorkerRegister";
+import { t } from "./lib/strings";
 import "./globals.css";
 
 // NFR-004: installable PWA — manifest + theme; service worker registers
@@ -24,21 +26,22 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             </Link>
             <div className="flex items-center gap-4">
               <Link href="/" className="text-sm text-slate-400 hover:text-slate-200">
-                Tournaments
+                {t("nav.tournaments")}
               </Link>
               <Link href="/score" className="text-sm text-slate-400 hover:text-slate-200">
-                Score
+                {t("nav.score")}
               </Link>
               <Link
                 href="/login"
                 className="rounded-lg bg-amber-500 px-3 py-1.5 text-sm font-semibold text-slate-950 hover:bg-amber-400"
               >
-                Sign in
+                {t("nav.signIn")}
               </Link>
             </div>
           </nav>
         </header>
         <main className="mx-auto max-w-3xl px-4 py-6">{children}</main>
+        <ServiceWorkerRegister />
       </body>
     </html>
   );

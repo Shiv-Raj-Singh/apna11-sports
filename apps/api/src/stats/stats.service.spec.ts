@@ -26,7 +26,7 @@ function svc(db: PrismaMock, states: Record<string, MatchState>): StatsService {
 
 async function seedTournament(db: PrismaMock) {
   await db.tournament.create({
-    data: { id: "t1", config: { points: { win: 2, loss: 0, tie: 1, noResult: 1 }, advanceTopN: 1 } },
+    data: { id: "t1", status: "live", config: { points: { win: 2, loss: 0, tie: 1, noResult: 1 }, advanceTopN: 1 } },
   });
   await db.team.create({ data: { id: "tmA", name: "Alpha", code: "ALP" } });
   await db.team.create({ data: { id: "tmB", name: "Beta", code: "BET" } });
@@ -198,6 +198,7 @@ describe("StatsService materialization (STAT-001..004)", () => {
 
 describe("StatsService leaderboard + career (STAT-002..007)", () => {
   async function seedStats(db: PrismaMock) {
+    await db.tournament.create({ data: { id: "t1", status: "live" } });
     await db.user.create({ data: { id: "u1", name: "Ravi" } });
     await db.user.create({ data: { id: "u2", name: "Amit" } });
     await db.playerProfile.create({ data: { id: "p1", userId: "u1" } });

@@ -9,10 +9,13 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { io } from "socket.io-client";
 import { ApiError, scorerApi, type DeliveryPayload, type Me, type ScorerState } from "../../lib/auth";
 import { api, socketUrl } from "../../lib/api";
+import { drain, enqueue, queueSize } from "../../lib/pending-queue";
 import { matchTitle, teamName } from "../../lib/format";
 import type { PublicMatch } from "../../lib/types";
 import { DeliveryPad } from "./DeliveryPad";
 import { ParticipantPickers } from "./ParticipantPickers";
+import { t } from "../../lib/strings";
+import { PotmPicker } from "./PotmPicker";
 
 interface Props {
   me: Me;
@@ -24,6 +27,7 @@ export function ScorerConsole({ me, initialMatch, initialState }: Props) {
   const [match, setMatch] = useState(initialMatch);
   const [st, setSt] = useState<ScorerState | null>(initialState);
   const [pending, setPending] = useState(0);
+  const [queued, setQueued] = useState(() => queueSize(initialMatch.id));
   const [error, setError] = useState("");
   const busy = useRef(0);
 
@@ -73,6 +77,22 @@ export function ScorerConsole({ me, initialMatch, initialState }: Props) {
     };
   }, [match.id, refresh]);
 
+  // RES-007: failed balls park locally; drain on reconnect under their
+  // idempotency keys — never lost or duplicated.
+  const queueBall = useCallback(
+    (p: DeliveryPayload) => setQueued(enqueue(match.id, p)),
+    [match.id],
+  );
+  useEffect(() => {
+    const flush = async () => {
+      setQueued(await drain(match.id, (p) => scorerApi.delivery(match.id, p)));
+      if (queueSize(match.id) === 0) await refresh();
+    };
+    void flush();
+    window.addEventListener("online", flush);
+    return () => window.removeEventListener("online", flush);
+  }, [match.id, refresh]);
+
   const canApprove = useMemo(
     () =>
       me.roles.some(
@@ -87,14 +107,14 @@ export function ScorerConsole({ me, initialMatch, initialState }: Props) {
 
   return (
     <div className="space-y-4 pb-24">
-      <ScoreStrip match={match} st={st} pending={pending} error={error} />
+      <ScoreStrip match={match} st={st} pending={pending} queued={queued} error={error} />
 
       {st === null || (match.status === "scheduled" && !match.toss) ? (
         <TossPanel match={match} act={act} />
       ) : match.status === "scheduled" || match.status === "toss" ? (
         <StartPanel match={match} act={act} />
       ) : match.status === "live" || match.status === "inningsBreak" ? (
-        <ScoringPanel match={match} st={st} act={act} />
+        <ScoringPanel match={match} st={st} act={act} onQueue={queueBall} />
       ) : match.status === "completed" ? (
         <ResultPanel match={match} st={st} canApprove={canApprove} act={act} />
       ) : (
@@ -110,16 +130,18 @@ function ScoreStrip({
   match,
   st,
   pending,
+  queued,
   error,
 }: {
   match: PublicMatch;
   st: ScorerState | null;
   pending: number;
+  queued: number;
   error: string;
 }) {
   const inn = st?.card?.innings.at(-1);
   return (
-    <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-4">
+    <div aria-live="polite" className="rounded-2xl border border-slate-800 bg-slate-900/60 p-4">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <p className="truncate text-sm font-semibold text-slate-100">{matchTitle(match)}</p>
@@ -127,9 +149,9 @@ function ScoreStrip({
             {[match.stageLabel, `v${st?.version ?? match.version ?? 0}`].filter(Boolean).join(" · ")}
           </p>
         </div>
-        {pending > 0 && (
+        {pending + queued > 0 && (
           <span className="shrink-0 rounded-full bg-amber-500/15 px-2.5 py-1 text-[11px] font-semibold uppercase text-amber-400">
-            {pending} pending
+            {t("score.pending", { count: pending + queued })}
           </span>
         )}
       </div>
@@ -157,7 +179,7 @@ function TossPanel({ match, act }: { match: PublicMatch; act: (fn: () => Promise
   const teams = [match.teamA, match.teamB].filter((t) => t.id);
   return (
     <section className="rounded-2xl border border-slate-800 bg-slate-900/60 p-4">
-      <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-400">Toss</h2>
+      <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-400">{t("score.toss")}</h2>
       <div className="mt-3 grid grid-cols-2 gap-2">
         {teams.map((t) => (
           <button
@@ -180,7 +202,7 @@ function TossPanel({ match, act }: { match: PublicMatch; act: (fn: () => Promise
               decision === d ? "border-amber-500 bg-amber-500/10 text-amber-300" : "border-slate-700 text-slate-300"
             }`}
           >
-            {d === "bat" ? "Bat first" : "Field first"}
+            {t(d === "bat" ? "score.batFirst" : "score.fieldFirst")}
           </button>
         ))}
       </div>
@@ -191,7 +213,7 @@ function TossPanel({ match, act }: { match: PublicMatch; act: (fn: () => Promise
         }}
         className="mt-3 w-full rounded-xl bg-amber-500 py-3 font-semibold text-slate-950 disabled:opacity-40"
       >
-        Record toss
+        {t("score.recordToss")}
       </button>
     </section>
   );
@@ -202,7 +224,7 @@ function TossPanel({ match, act }: { match: PublicMatch; act: (fn: () => Promise
 function StartPanel({ match, act }: { match: PublicMatch; act: (fn: () => Promise<unknown>) => Promise<void> }) {
   return (
     <section className="rounded-2xl border border-slate-800 bg-slate-900/60 p-4">
-      <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-400">Start match</h2>
+      <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-400">{t("score.start")}</h2>
       <p className="mt-2 text-sm text-slate-300">
         Toss: <span className="font-medium">{match.toss?.decision === "bat" ? "bat" : "field"}</span> ·
         XIs: <span className="font-medium">{match.xiCount ?? 0}/22</span>
@@ -223,10 +245,12 @@ function ScoringPanel({
   match,
   st,
   act,
+  onQueue,
 }: {
   match: PublicMatch;
   st: ScorerState;
   act: (fn: () => Promise<unknown>) => Promise<void>;
+  onQueue: (payload: DeliveryPayload) => void;
 }) {
   const card = st.card;
   const inn = card?.innings.at(-1);
@@ -272,9 +296,19 @@ function ScoringPanel({
         ...(wicket ? { wicket } : {}),
         ...(crossed ? { crossedOnWicket: true } : {}),
       };
-      void act(() => scorerApi.delivery(match.id, payload));
+      void act(() =>
+        scorerApi.delivery(match.id, payload).catch((e) => {
+          // Non-ApiError = network down after retries — park the ball,
+          // drain on reconnect (RES-007). ApiError surfaces normally.
+          if (!(e instanceof ApiError)) {
+            onQueue(payload);
+            return;
+          }
+          throw e;
+        }),
+      );
     },
-    [act, match.id, st.next, st.version, striker, nonStriker, bowler, card?.nextBallFreeHit],
+    [act, match.id, onQueue, st.next, st.version, striker, nonStriker, bowler, card?.nextBallFreeHit],
   );
 
   if (!card || !inn) return null;
@@ -338,16 +372,16 @@ function ResultPanel({
 }) {
   return (
     <section className="rounded-2xl border border-slate-800 bg-slate-900/60 p-4">
-      <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-400">Match over</h2>
+      <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-400">{t("score.matchOver")}</h2>
       <p className="mt-2 text-sm text-slate-300">
-        {match.result?.margin ?? st?.card?.result?.margin ?? "Result pending"}
+        {match.result?.margin ?? st?.card?.result?.margin ?? t("score.resultPending")}
       </p>
       {canApprove && !match.result && (
         <button
           onClick={() => void act(() => scorerApi.computeResult(match.id))}
           className="mt-3 w-full rounded-xl border border-slate-700 py-3 text-sm font-medium text-slate-200"
         >
-          Compute provisional result
+          {t("score.computeResult")}
         </button>
       )}
       {canApprove && match.result?.status === "provisional" && (
@@ -355,52 +389,11 @@ function ResultPanel({
           onClick={() => void act(() => scorerApi.approve(match.id))}
           className="mt-3 w-full rounded-xl bg-emerald-500 py-3 font-semibold text-slate-950"
         >
-          Approve result
+          {t("score.approve")}
         </button>
       )}
       {canApprove && match.result && <PotmPicker match={match} st={st} act={act} />}
     </section>
-  );
-}
-
-/** STAT-008: organizer picks Player of the Match from the two XIs (audited). */
-function PotmPicker({
-  match,
-  st,
-  act,
-}: {
-  match: PublicMatch;
-  st: ScorerState | null;
-  act: (fn: () => Promise<unknown>) => Promise<void>;
-}) {
-  const [playerId, setPlayerId] = useState(match.result?.playerOfMatchId ?? "");
-  const roster = [...(st?.xi.teamA ?? []), ...(st?.xi.teamB ?? [])];
-  if (roster.length === 0) return null;
-  const current = match.result?.playerOfMatchId ? st?.names[match.result.playerOfMatchId] : null;
-  return (
-    <div className="mt-3">
-      <label className="text-xs uppercase tracking-wide text-slate-500">Player of the Match</label>
-      <div className="mt-1 flex gap-2">
-        <select
-          value={playerId}
-          onChange={(e) => setPlayerId(e.target.value)}
-          className="min-w-0 flex-1 rounded-xl border border-slate-700 bg-slate-900 px-3 py-2.5 text-sm text-slate-100"
-        >
-          <option value="">— select —</option>
-          {roster.map((p) => (
-            <option key={p.playerId} value={p.playerId}>{p.name}</option>
-          ))}
-        </select>
-        <button
-          disabled={!playerId || playerId === match.result?.playerOfMatchId}
-          onClick={() => void act(() => scorerApi.potm(match.id, playerId))}
-          className="rounded-xl border border-slate-600 px-4 text-sm font-medium text-slate-200 disabled:opacity-40"
-        >
-          Set
-        </button>
-      </div>
-      {current && <p className="mt-1 text-xs text-slate-500">Current: {current}</p>}
-    </div>
   );
 }
 

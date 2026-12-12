@@ -3,9 +3,12 @@ import "dotenv/config";
 import { NestFactory } from "@nestjs/core";
 import { ValidationPipe } from "@nestjs/common";
 import cookieParser from "cookie-parser";
+import type { NextFunction, Request, Response } from "express";
 import { AppModule } from "./app.module";
 import { DomainErrorFilter } from "./common/domain-error.filter";
 import { Errors } from "./common/domain-error";
+import { requestContext } from "./common/request-context";
+import { rateLimit } from "./common/rate-limit";
 
 async function bootstrap() {
   if (process.env.NODE_ENV === "production" && !process.env.JWT_SECRET) {
@@ -14,6 +17,14 @@ async function bootstrap() {
   const app = await NestFactory.create(AppModule);
   app.setGlobalPrefix("api/v1");
   app.use(cookieParser());
+  // LOG-002: traceId on every request before any route handling
+  app.use(requestContext);
+  // SEC-004: write endpoints rate limited; OTP gets a stricter per-IP cap
+  app.use("/api/v1/auth/otp/request", rateLimit({ windowMs: 10 * 60 * 1000, max: 10 }));
+  const writesOnly = rateLimit({ windowMs: 60 * 1000, max: 60 });
+  app.use((req: Request, res: Response, next: NextFunction) =>
+    req.method === "GET" || req.method === "HEAD" ? next() : writesOnly(req, res, next),
+  );
   app.useGlobalPipes(
     new ValidationPipe({
       whitelist: true,

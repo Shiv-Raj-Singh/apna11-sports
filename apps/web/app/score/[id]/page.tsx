@@ -6,6 +6,7 @@ import { ApiError, auth, scorerApi, type Me, type ScorerState } from "../../lib/
 import { api } from "../../lib/api";
 import type { PublicMatch } from "../../lib/types";
 import { ScorerConsole } from "./ScorerConsole";
+import { t } from "../../lib/strings";
 
 export default function ScoreMatchPage() {
   const { id } = useParams<{ id: string }>();
@@ -33,6 +34,6 @@ export default function ScoreMatchPage() {
       <p className="rounded-xl border border-red-900/50 bg-red-950/30 p-4 text-sm text-red-300">{error}</p>
     );
   }
-  if (!data) return <p className="pt-10 text-sm text-slate-400">Loading match…</p>;
+  if (!data) return <p className="pt-10 text-sm text-slate-400">{t("states.loading")} match…</p>;
   return <ScorerConsole me={data.me} initialMatch={data.match} initialState={data.st} />;
 }

@@ -3,26 +3,65 @@
     "name": "Apna11 Sports",
     "tagline": "Village cricket tournaments, live"
   },
+  "nav": {
+    "tournaments": "Tournaments",
+    "score": "Score",
+    "signIn": "Sign in"
+  },
   "home": {
     "heading": "Apna11 Sports",
     "liveHeading": "Live now",
     "sub": "Live scores, tournaments and players — free for every village.",
     "empty": "No tournaments yet — check back soon.",
     "noFixtures": "Fixtures not published yet.",
-    "allResults": "All results"
+    "allResults": "All results",
+    "upcoming": "Upcoming",
+    "results": "Results"
   },
   "match": {
     "scorecard": "Scorecard",
     "commentary": "Commentary",
     "live": "Live",
     "fallback": "Updating every 15s",
+    "reconnecting": "Reconnecting…",
     "needMore": "need {runs} more",
-    "target": "target {target}"
+    "target": "target {target}",
+    "potm": "Player of the Match",
+    "vs": "vs"
   },
   "tournament": {
     "announcements": "Announcements",
     "fixtures": "Fixtures",
-    "teams": "Teams"
+    "teams": "Teams",
+    "pointsTable": "Points table",
+    "statsLeaders": "Stats leaders",
+    "mostRuns": "Most runs",
+    "mostWickets": "Most wickets",
+    "qualified": "Q"
+  },
+  "table": {
+    "team": "Team",
+    "p": "P",
+    "w": "W",
+    "l": "L",
+    "t": "T",
+    "nr": "NR",
+    "pts": "Pts",
+    "nrr": "NRR",
+    "runs": "Runs",
+    "balls": "Balls",
+    "wkts": "Wkts",
+    "avg": "Avg",
+    "eco": "Eco",
+    "player": "Player",
+    "mat": "Mat",
+    "inns": "Inns",
+    "hs": "HS",
+    "sr": "SR",
+    "best": "Best",
+    "ct": "Ct",
+    "st": "St",
+    "ro": "RO"
   },
   "team": {
     "squad": "Squad"
@@ -34,26 +73,92 @@
     "code": "6-digit code",
     "send": "Send code",
     "verify": "Verify & sign in",
-    "signOut": "Sign out"
+    "signOut": "Sign out",
+    "changePhone": "Change phone number",
+    "somethingWrong": "Something went wrong"
   },
   "score": {
     "myMatches": "My matches",
     "noneAssigned": "No matches assigned to you yet — ask your tournament organizer.",
     "toss": "Toss",
+    "tossWon": "{team} won the toss — chose to {decision}",
+    "bat": "bat",
+    "field": "field",
     "start": "Start match",
     "striker": "Striker",
     "nonStriker": "Non-striker",
     "bowler": "Bowler",
     "undo": "Undo",
+    "undoConfirm": "Undo the last ball?",
     "pause": "Pause",
     "resume": "Resume play",
     "approve": "Approve result",
-    "inningsBreak": "Innings break — pick the new batsmen and bowler to start innings 2"
+    "inningsBreak": "Innings break — pick the new batsmen and bowler to start innings 2",
+    "pending": "{count} pending",
+    "computeResult": "Compute result",
+    "potm": "Player of the match",
+    "setPotm": "Set POTM",
+    "wide": "Wide",
+    "noBall": "No ball",
+    "wicket": "Wicket",
+    "freeHit": "Free hit",
+    "runsScored": "Runs scored",
+    "batFirst": "Bat first",
+    "fieldFirst": "Field first",
+    "recordToss": "Record toss",
+    "matchOver": "Match over",
+    "resultPending": "Result pending"
   },
   "player": {
     "village": "Village",
     "batting": "Batting",
     "bowling": "Bowling",
-    "category": "Category"
+    "category": "Category",
+    "career": "Career",
+    "matches": "Matches",
+    "average": "Average",
+    "strikeRate": "Strike rate",
+    "wickets": "Wickets",
+    "economy": "Economy",
+    "catches": "Catches",
+    "innings": "Innings",
+    "runs": "Runs"
+  },
+  "states": {
+    "loading": "Loading",
+    "error": "Something went wrong",
+    "errorSub": "The page failed to load — this is usually temporary.",
+    "retry": "Try again",
+    "offline": "You're offline",
+    "offlineSub": "Live scores need a connection — check your network and try again."
+  },
+  "scorecard": {
+    "empty": "Scorecard will appear once play begins.",
+    "batter": "Batter",
+    "bowler": "Bowler",
+    "runs": "R",
+    "balls": "B",
+    "fours": "4s",
+    "sixes": "6s",
+    "overs": "O",
+    "wkts": "W",
+    "econ": "Econ",
+    "extras": "Extras",
+    "total": "Total",
+    "partnerships": "Partnerships",
+    "fow": "Fall of wickets"
+  },
+  "commentary": {
+    "empty": "Commentary starts with the first ball."
+  },
+  "scorer": {
+    "pick": "— pick —",
+    "wicket": "Wicket",
+    "runsBeforeWicket": "Runs completed before the wicket",
+    "fielder": "Fielder",
+    "none": "— none —",
+    "confirm": "Confirm",
+    "cancel": "Cancel",
+    "crossed": "Batters crossed before the wicket"
   }
 }

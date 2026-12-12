@@ -3,6 +3,7 @@ import { PrismaService } from "../prisma/prisma.service";
 import { AuditService } from "../audit/audit.service";
 import { PermissionService, assertPermission, hasPermission } from "../auth/permissions";
 import { Errors } from "../common/domain-error";
+import { assertTournamentPublished } from "../common/public-guard";
 
 function config(t: { config: unknown }): { squadSize: number; playingSquadSize: number; squadLockDate?: string } {
   const c = (t.config ?? {}) as Record<string, unknown>;
@@ -205,6 +206,7 @@ export class TeamsService {
   }
 
   async listForTournament(tournamentId: string) {
+    await assertTournamentPublished(this.prisma, tournamentId);
     return this.prisma.team.findMany({
       where: { tournamentId },
       select: { id: true, name: true, code: true, status: true, village: true, logoUrl: true },

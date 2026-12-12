@@ -6,7 +6,10 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files:
+      - "apps/api/tsconfig.json"
+      - "apps/web/tsconfig.json"
+      - "packages/scoring-engine/tsconfig.json"
     endpoints: []
     entities: []
     unitTests: []
@@ -42,7 +45,9 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files:
+      - "apps/web/app/lib/api.ts"
+      - "apps/api/src/fixtures/fixtures.service.ts"
     endpoints: []
     entities: []
     unitTests: []
@@ -60,10 +65,14 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files:
+      - "apps/web/public/manifest.webmanifest"
+      - "apps/web/public/sw.js"
+      - "apps/web/app/components/ServiceWorkerRegister.tsx"
+      - "apps/web/app/offline/page.tsx"
     endpoints: []
     entities: []
-    unitTests: []
+    unitTests: ["app/manifest.test.ts"]
     integrationTests: []
     e2eTests: []
     prs: []
@@ -132,7 +141,9 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files:
+      - "apps/web/messages/en.json"
+      - "apps/web/app/lib/strings.ts"
     endpoints: []
     entities: []
     unitTests: []
@@ -150,10 +161,12 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files:
+      - "apps/web/app/lib/live.ts"
+      - "apps/web/app/lib/pending-queue.ts"
     endpoints: []
     entities: []
-    unitTests: []
+    unitTests: ["app/lib/pending-queue.test.ts"]
     integrationTests: []
     e2eTests: []
     prs: []
@@ -168,7 +181,10 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files:
+      - "specs/operations/disaster-recovery.md"
+      - "knowledge-base/process/troubleshooting.md"
+      - "apps/api/src/scripts/reconcile.ts"
     endpoints: []
     entities: []
     unitTests: []
@@ -222,7 +238,7 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files: ["apps/api/src/common/request-context.ts"]
     endpoints: []
     entities: []
     unitTests: []
@@ -240,7 +256,10 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files:
+      - "apps/api/src/common/request-context.ts"
+      - "apps/api/src/common/domain-error.filter.ts"
+      - "apps/api/src/main.ts"
     endpoints: []
     entities: []
     unitTests: []
@@ -258,7 +277,10 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files:
+      - "apps/api/src/auth/otp.service.ts"
+      - "apps/api/src/stats/stats.service.ts"
+      - "apps/api/src/matches/match-lifecycle.service.ts"
     endpoints: []
     entities: []
     unitTests: []
@@ -276,7 +298,10 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files:
+      - "apps/api/src/stats/stats.service.ts"
+      - "apps/api/src/matches/match-lifecycle.service.ts"
+      - "apps/api/src/scripts/reconcile.ts"
     endpoints: []
     entities: []
     unitTests: []
@@ -294,7 +319,9 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files:
+      - "apps/api/src/auth/otp.service.ts"
+      - "apps/api/src/common/request-context.ts"
     endpoints: []
     entities: []
     unitTests: []
@@ -312,7 +339,7 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files: ["apps/api/src/audit/audit.service.ts"]
     endpoints: []
     entities: []
     unitTests: []
@@ -330,10 +357,12 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files:
+      - "apps/web/app/lib/pending-queue.ts"
+      - "apps/api/src/matches/scoring.service.ts"
     endpoints: []
     entities: []
-    unitTests: []
+    unitTests: ["app/lib/pending-queue.test.ts"]
     integrationTests: []
     e2eTests: []
     prs: []
@@ -348,10 +377,12 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files:
+      - "apps/web/app/lib/pending-queue.ts"
+      - "apps/web/app/lib/auth.ts"
     endpoints: []
     entities: []
-    unitTests: []
+    unitTests: ["app/lib/pending-queue.test.ts"]
     integrationTests: []
     e2eTests: []
     prs: []
@@ -366,7 +397,10 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files:
+      - "apps/web/app/lib/live.ts"
+      - "apps/api/src/matches/match-lifecycle.service.ts"
+      - "apps/web/app/offline/page.tsx"
     endpoints: []
     entities: []
     unitTests: []
@@ -384,7 +418,10 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files:
+      - "apps/api/src/scripts/reconcile.ts"
+      - "apps/api/src/stats/stats.service.ts"
+      - "apps/api/prisma/migrations/000000000007_epic8_resilience/migration.sql"
     endpoints: []
     entities: []
     unitTests: []
@@ -402,10 +439,12 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
-    endpoints: []
+    files: ["apps/api/src/health/health.controller.ts"]
+    endpoints:
+      - "GET /api/v1/health"
+      - "GET /api/v1/ready"
     entities: []
-    unitTests: []
+    unitTests: ["src/health/health.controller.test.ts"]
     integrationTests: []
     e2eTests: []
     prs: []
@@ -420,7 +459,7 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files: ["apps/api/src/scripts/reconcile.ts"]
     endpoints: []
     entities: []
     unitTests: []
@@ -438,10 +477,13 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files:
+      - "apps/web/app/lib/pending-queue.ts"
+      - "apps/web/app/score/[id]/ScorerConsole.tsx"
+      - "apps/web/app/lib/auth.ts"
     endpoints: []
     entities: []
-    unitTests: []
+    unitTests: ["app/lib/pending-queue.test.ts"]
     integrationTests: []
     e2eTests: []
     prs: []
@@ -456,7 +498,10 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files:
+      - "apps/api/src/scripts/reconcile.ts"
+      - "apps/api/src/matches/match-lifecycle.service.ts"
+      - "apps/api/src/stats/stats.service.ts"
     endpoints: []
     entities: []
     unitTests: []
@@ -474,10 +519,12 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files:
+      - "apps/api/src/common/public-guard.ts"
+      - "apps/api/src/tournaments/tournaments.service.ts"
     endpoints: []
     entities: []
-    unitTests: []
+    unitTests: ["src/common/hardening.spec.ts"]
     integrationTests: []
     e2eTests: []
     prs: []
@@ -492,10 +539,12 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files:
+      - "apps/api/src/fixtures/fixtures.service.ts"
+      - "apps/api/src/matches/match-lifecycle.service.ts"
     endpoints: []
     entities: []
-    unitTests: []
+    unitTests: ["src/common/hardening.spec.ts"]
     integrationTests: []
     e2eTests: []
     prs: []
@@ -510,10 +559,13 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files:
+      - "apps/api/src/auth/otp.service.ts"
+      - "apps/api/src/main.ts"
+      - "apps/api/src/common/rate-limit.ts"
     endpoints: []
     entities: []
-    unitTests: []
+    unitTests: ["src/common/hardening.spec.ts"]
     integrationTests: []
     e2eTests: []
     prs: []
@@ -528,10 +580,12 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files:
+      - "apps/api/src/common/rate-limit.ts"
+      - "apps/api/src/main.ts"
     endpoints: []
     entities: []
-    unitTests: []
+    unitTests: ["src/common/hardening.spec.ts"]
     integrationTests: []
     e2eTests: []
     prs: []
@@ -546,7 +600,9 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files:
+      - ".github/workflows/ci.yml"
+      - "apps/api/src/main.ts"
     endpoints: []
     entities: []
     unitTests: []
@@ -582,7 +638,7 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files: ["apps/api/src/auth/auth.controller.ts"]
     endpoints: []
     entities: []
     unitTests: []
@@ -636,7 +692,9 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files:
+      - "apps/api/src/main.ts"
+      - "apps/api/src/matches/dto.ts"
     endpoints: []
     entities: []
     unitTests: []
@@ -749,7 +807,11 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files:
+      - "apps/web/app/score/[id]/DeliveryPad.tsx"
+      - "apps/web/app/m/[id]/MatchView.tsx"
+      - "apps/web/app/error.tsx"
+      - "apps/web/app/loading.tsx"
     endpoints: []
     entities: []
     unitTests: []
@@ -767,7 +829,11 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files:
+      - "apps/web/app/loading.tsx"
+      - "apps/web/app/error.tsx"
+      - "apps/web/app/offline/page.tsx"
+      - "apps/web/app/components/CommentaryFeed.tsx"
     endpoints: []
     entities: []
     unitTests: []
@@ -785,7 +851,9 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files:
+      - "apps/web/messages/en.json"
+      - "apps/web/app/lib/strings.ts"
     endpoints: []
     entities: []
     unitTests: []

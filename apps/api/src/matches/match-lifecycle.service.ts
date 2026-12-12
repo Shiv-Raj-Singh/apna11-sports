@@ -1,4 +1,4 @@
-import { forwardRef, Inject, Injectable } from "@nestjs/common";
+import { forwardRef, Inject, Injectable, Logger } from "@nestjs/common";
 import { PrismaService } from "../prisma/prisma.service";
 import { PermissionService, assertPermission, hasPermission } from "../auth/permissions";
 import { AuditService } from "../audit/audit.service";
@@ -21,6 +21,8 @@ const TRANSITIONS: Record<string, string[]> = {
 
 @Injectable()
 export class MatchLifecycleService {
+  private readonly logger = new Logger(MatchLifecycleService.name);
+
   constructor(
     private readonly prisma: PrismaService,
     private readonly perms: PermissionService,
@@ -170,8 +172,18 @@ export class MatchLifecycleService {
     await this.transitionTo(actorId, m, "resultApproved", {});
     const propagated = await this.fixtures.propagateResult(matchId, winnerId ?? result.winnerId, loserId);
     // STAT-001: stats + standings materialize on approval (idempotent).
-    await this.stats.recomputeMatch(matchId);
-    await this.audit.record({ actorId, action: "match.result_approved", target: matchId, after: { winnerId, margin, propagated } });
+    // RES-003: a recompute failure must not fail the approval — the result
+    // already committed; the reconcile sweep repairs the missing stamp.
+    let statsRecomputed = true;
+    try {
+      await this.stats.recomputeMatch(matchId);
+    } catch (err) {
+      statsRecomputed = false;
+      this.logger.warn(
+        JSON.stringify({ event: "stats.recompute_failed", matchId, healing: "reconcile-sweep", err: String(err) }),
+      );
+    }
+    await this.audit.record({ actorId, action: "match.result_approved", target: matchId, after: { winnerId, margin, propagated, statsRecomputed } });
     return { result: approved, propagated };
   }
 

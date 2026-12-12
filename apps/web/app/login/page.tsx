@@ -3,6 +3,7 @@
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useState } from "react";
 import { ApiError, auth } from "../lib/auth";
+import { t } from "../lib/strings";
 
 /** AUTH-001 login: phone → OTP → session. Dev OTP code is 123456. */
 function LoginForm() {
@@ -29,7 +30,7 @@ function LoginForm() {
         return;
       }
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : "Something went wrong");
+      setError(err instanceof ApiError ? err.message : t("auth.somethingWrong"));
     } finally {
       setBusy(false);
     }
@@ -37,12 +38,12 @@ function LoginForm() {
 
   return (
     <div className="mx-auto max-w-sm pt-10">
-      <h1 className="text-2xl font-bold text-slate-100">Sign in</h1>
-      <p className="mt-1 text-sm text-slate-400">Scorer, organizer or admin — OTP to your phone.</p>
+      <h1 className="text-2xl font-bold text-slate-100">{t("auth.signIn")}</h1>
+      <p className="mt-1 text-sm text-slate-400">{t("auth.sub")}</p>
       <form onSubmit={submit} className="mt-8 space-y-4">
         {step === "phone" ? (
           <label className="block">
-            <span className="text-sm text-slate-400">Phone number</span>
+            <span className="text-sm text-slate-400">{t("auth.phone")}</span>
             <input
               type="tel"
               value={phone}
@@ -55,7 +56,7 @@ function LoginForm() {
           </label>
         ) : (
           <label className="block">
-            <span className="text-sm text-slate-400">6-digit code sent to {phone}</span>
+            <span className="text-sm text-slate-400">{t("auth.code")} · {phone}</span>
             <input
               type="text"
               inputMode="numeric"
@@ -75,7 +76,7 @@ function LoginForm() {
           disabled={busy}
           className="w-full rounded-lg bg-amber-500 py-3 text-base font-semibold text-slate-950 transition hover:bg-amber-400 disabled:opacity-50"
         >
-          {busy ? "…" : step === "phone" ? "Send code" : "Verify & sign in"}
+          {busy ? "…" : t(step === "phone" ? "auth.send" : "auth.verify")}
         </button>
         {step === "otp" && (
           <button
@@ -87,7 +88,7 @@ function LoginForm() {
             }}
             className="w-full text-sm text-slate-400 hover:text-slate-200"
           >
-            ← change number
+            {t("auth.changePhone")}
           </button>
         )}
       </form>

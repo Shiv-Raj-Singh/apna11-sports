@@ -6,6 +6,7 @@
  * try one silent refresh then surface failure to the caller.
  */
 import type { CommentaryRow, MatchCard } from "./types";
+import { withRetry } from "./pending-queue";
 
 const BASE = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000/api/v1";
 
@@ -120,9 +121,12 @@ export const scorerApi = {
   state: (matchId: string) => call<ScorerState>(`/matches/${matchId}/state`),
   history: (matchId: string) => call(`/matches/${matchId}/history`),
   delivery: (matchId: string, d: DeliveryPayload) =>
-    post<{ delivery: unknown; version: number; card: MatchCard; replayed?: boolean }>(
-      `/matches/${matchId}/deliveries`,
-      d,
+    // RES-002: idempotency key makes bounded retry safe
+    withRetry(() =>
+      post<{ delivery: unknown; version: number; card: MatchCard; replayed?: boolean }>(
+        `/matches/${matchId}/deliveries`,
+        d,
+      ),
     ),
   undo: (matchId: string, expectedVersion: number) =>
     post<{ version: number; card: MatchCard }>(`/matches/${matchId}/undo`, { expectedVersion }),

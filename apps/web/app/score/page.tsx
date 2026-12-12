@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { ApiError, auth, type Me } from "../lib/auth";
 import { api } from "../lib/api";
 import { isLive, matchTitle, statusLabel } from "../lib/format";
+import { t } from "../lib/strings";
 import type { PublicMatch } from "../lib/types";
 
 /** Scorer console home — matches the signed-in user is assigned to score. */
@@ -33,13 +34,13 @@ export default function ScoreHome() {
   }, [router]);
 
   if (error) return <p className="pt-10 text-sm text-red-400">{error}</p>;
-  if (!me) return <p className="pt-10 text-sm text-slate-400">Loading…</p>;
+  if (!me) return <p className="pt-10 text-sm text-slate-400">{t("states.loading")}…</p>;
 
   return (
     <div className="space-y-6">
       <header className="flex items-center justify-between">
         <div>
-          <h1 className="text-xl font-bold text-slate-100">My matches</h1>
+          <h1 className="text-xl font-bold text-slate-100">{t("score.myMatches")}</h1>
           <p className="mt-0.5 text-sm text-slate-400">{me.name || "scorer"}</p>
         </div>
         <button
@@ -48,12 +49,12 @@ export default function ScoreHome() {
           }}
           className="text-xs text-slate-500 hover:text-slate-300"
         >
-          Sign out
+          {t("auth.signOut")}
         </button>
       </header>
       {matches.length === 0 ? (
         <p className="rounded-xl border border-slate-800 bg-slate-900/50 p-4 text-sm text-slate-400">
-          No matches assigned to you yet — ask your tournament organizer.
+          {t("score.noneAssigned")}
         </p>
       ) : (
         <ul className="space-y-2">

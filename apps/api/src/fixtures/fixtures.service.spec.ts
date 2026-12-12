@@ -24,7 +24,7 @@ function setup(db: PrismaMock) {
 }
 
 async function seed(db: PrismaMock, nTeams = 4) {
-  await db.tournament.create({ data: { id: "t1", rulesProfileId: "rp1" } });
+  await db.tournament.create({ data: { id: "t1", rulesProfileId: "rp1", status: "scheduled" } });
   await db.rulesProfile.create({ data: { id: "rp1" } });
   await db.roleGrant.create({
     data: { userId: "admin", role: "tournamentAdmin", scopeType: "tournament", scopeId: "t1" },

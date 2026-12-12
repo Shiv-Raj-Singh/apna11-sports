@@ -18,6 +18,9 @@ related-specs: [SPEC-NFR, SPEC-HLD]
 4. Domain purity: scoring engine has zero I/O — if it imports Prisma,
    HTTP or Socket.IO, it's wrong.
 5. Fail visibly, retry idempotently: never swallow errors in the write path.
+5b. Self-healing by design: components detect failure, recover
+    automatically where safe, degrade gracefully otherwise, and always
+    log the recovery — silent repair is prohibited (RES-*).
 6. Small diffs, one concern per PR; comments explain "why" only when the
    code can't.
 7. Public/private serialization is a security boundary, not a convenience.
@@ -32,3 +35,7 @@ related-specs: [SPEC-NFR, SPEC-HLD]
 - "Temporarily" skipping authZ checks "just for the scorer route".
 - Editing acceptance criteria during implementation instead of asking.
 - Retry storms: retries without idempotency keys or jitter.
+- Self-repair without a log event — healing without visibility is
+  indistinguishable from corruption (RES-008).
+- Treating `console.log` as observability — logs are structured,
+  correlated by `traceId`, and free of secrets/PII (LOG-*).

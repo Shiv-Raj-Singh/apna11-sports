@@ -28,6 +28,8 @@ flowchart TD
 | Contract | OpenAPI schema tests + public-serializer whitelist tests | SEC-002 enforcement |
 | E2E | Playwright | J1–J6 journeys, mobile viewport emulation |
 | Concurrency | targeted integration tests | duplicate delivery, version conflict, scorer reassignment |
+| Resilience | chaos-style integration tests | process kill mid-write, dependency outage, reconnect/resync, reconciliation repair (RES-*) |
+| Logging | assertions on emitted events | self-healing + business events are logged, secrets absent (LOG-*) |
 | Accessibility | axe in E2E | public pages WCAG AA basics |
 
 ## Coverage targets (risk-based, not blanket)

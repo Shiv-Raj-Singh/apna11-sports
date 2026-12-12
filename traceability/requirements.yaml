@@ -196,6 +196,258 @@
     qaSignoff: null
     review: null
     release: null
+- id: LOG-001
+  title: Structured logging
+  spec: specs/cross-cutting/observability.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: LOG-002
+  title: Correlation
+  spec: specs/cross-cutting/observability.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: LOG-003
+  title: Business event logging
+  spec: specs/cross-cutting/observability.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: LOG-004
+  title: Failure & anomaly logging
+  spec: specs/cross-cutting/observability.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: LOG-005
+  title: Never-logged data
+  spec: specs/cross-cutting/observability.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: LOG-006
+  title: Audit separation
+  spec: specs/cross-cutting/observability.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: RES-001
+  title: Self-recovering services
+  spec: specs/cross-cutting/resilience.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: RES-002
+  title: Bounded automatic retries
+  spec: specs/cross-cutting/resilience.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: RES-003
+  title: Graceful degradation
+  spec: specs/cross-cutting/resilience.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: RES-004
+  title: Self-healing derived data
+  spec: specs/cross-cutting/resilience.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: RES-005
+  title: Health surfaces
+  spec: specs/cross-cutting/resilience.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: RES-006
+  title: Stuck-state detection & repair
+  spec: specs/cross-cutting/resilience.md
+  status: Proposed |
+  priority: P1
+  class: Proposed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: RES-007
+  title: Client-side self-healing
+  spec: specs/cross-cutting/resilience.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
+- id: RES-008
+  title: Self-healing events are observable
+  spec: specs/cross-cutting/resilience.md
+  status: Proposed |
+  priority: P0
+  class: Confirmed
+  dependsOn: []
+  links:
+    files: []
+    endpoints: []
+    entities: []
+    unitTests: []
+    integrationTests: []
+    e2eTests: []
+    prs: []
+    qaSignoff: null
+    review: null
+    release: null
 - id: SEC-001
   title: Server-side authorization everywhere
   spec: specs/cross-cutting/security-privacy.md

@@ -54,6 +54,8 @@ the prefix, never reused (deprecated IDs stay reserved).
 | NFR | Non-functional requirements | `specs/cross-cutting/non-functional.md` |
 | SEC | Security & privacy requirements | `specs/cross-cutting/security-privacy.md` |
 | UX | UI/UX requirements | `specs/cross-cutting/ui-ux.md` |
+| RES | Resilience & self-healing | `specs/cross-cutting/resilience.md` |
+| LOG | Logging & observability | `specs/cross-cutting/observability.md` |
 
 New prefixes require an edit to this registry and the spec index.
 

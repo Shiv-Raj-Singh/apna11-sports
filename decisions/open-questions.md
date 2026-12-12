@@ -61,5 +61,7 @@ the spec + log it in DECISION_LOG.md.
 |---|---|---|
 | OQ-OPS-01 | Hosting platform? | Decide at deploy; see deployment-strategy comparison |
 | OQ-OPS-02 | SMS/OTP provider + budget? | Decide before public launch; dev uses fixed OTP |
+| OQ-RES-01 | Reconciliation sweep cadence? | Hourly + on-demand trigger |
+| OQ-RES-02 | Auto-restart policy / backoff ceiling? | Platform default; tune at deploy |
 | OQ-API-01 | Validation lib: class-validator vs zod? | zod (shareable with web) |
 | OQ-TOURNAMENT-01 | Entry-fee fields now? | Simple paid/unpaid flag |

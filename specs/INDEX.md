@@ -47,10 +47,11 @@ Machine-readable registry: `traceability/requirements.yaml`.
 | [Non-functional requirements](cross-cutting/non-functional.md) | NFR | Performance, availability, scale targets, i18n | Proposed |
 | [Security & privacy](cross-cutting/security-privacy.md) | SEC | AuthZ enforcement, PII, rate limits, audit | Proposed |
 | [UI/UX](cross-cutting/ui-ux.md) | UX | Scoring screen, public views, a11y, forms, low-bandwidth | Proposed |
+| [Resilience & self-healing](cross-cutting/resilience.md) | RES | Auto-recovery, graceful degradation, repair sweeps | Proposed |
 | [Real-time communication](cross-cutting/realtime.md) | — | Socket.IO design, channels, fan-out | Proposed |
 | [Offline & sync](cross-cutting/offline-sync.md) | — | MVP tolerance vs Phase-2 full offline | Proposed |
 | [Error handling](cross-cutting/error-handling.md) | — | Error format, codes, client behaviour | Proposed |
-| [Observability](cross-cutting/observability.md) | — | Logging, metrics, monitoring | Proposed |
+| [Observability](cross-cutting/observability.md) | LOG | Structured logging, correlation, metrics, alerting | Proposed |
 | [API design](api/api-design.md) | — | REST conventions + initial contract surface | Proposed |
 
 ## Architecture & design

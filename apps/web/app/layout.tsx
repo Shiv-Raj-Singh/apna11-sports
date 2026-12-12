@@ -22,9 +22,20 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             <Link href="/" className="font-bold tracking-tight text-slate-100">
               Apna<span className="text-amber-400">11</span>
             </Link>
-            <Link href="/" className="text-sm text-slate-400 hover:text-slate-200">
-              Tournaments
-            </Link>
+            <div className="flex items-center gap-4">
+              <Link href="/" className="text-sm text-slate-400 hover:text-slate-200">
+                Tournaments
+              </Link>
+              <Link href="/score" className="text-sm text-slate-400 hover:text-slate-200">
+                Score
+              </Link>
+              <Link
+                href="/login"
+                className="rounded-lg bg-amber-500 px-3 py-1.5 text-sm font-semibold text-slate-950 hover:bg-amber-400"
+              >
+                Sign in
+              </Link>
+            </div>
           </nav>
         </header>
         <main className="mx-auto max-w-3xl px-4 py-6">{children}</main>

@@ -38,7 +38,7 @@ export function useLiveMatch(matchId: string, initial: PublicMatch) {
       socket.emit("subscribe", { matchId });
     });
     socket.on("disconnect", () => setConnected(false));
-    socket.on(`match:${matchId}:update`, () => {
+    socket.on("update", () => {
       // event carries card+version; refetch for the full public view
       void apply();
     });

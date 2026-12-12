@@ -28,7 +28,7 @@ export interface PublicMatch {
   teamA: TeamRef;
   teamB: TeamRef;
   venue: VenueRef | null;
-  result: { winnerId: string | null; margin: string | null; status: string } | null;
+  result: { winnerId: string | null; margin: string | null; status: string; playerOfMatchId?: string | null } | null;
   toss?: { winnerId: string; decision: string } | null;
   xiCount?: number;
   version?: number;
@@ -86,6 +86,17 @@ export interface MatchCard {
   commentary?: string;
 }
 
+/** STAT-005 — partnerships derived from the delivery log. */
+export interface PartnershipInnings {
+  innings: number;
+  partnerships: {
+    wicketNo: number;
+    pair: { playerId: string; name: string }[];
+    runs: number;
+    balls: number;
+  }[];
+}
+
 export interface CommentaryRow {
   seq: number;
   innings: number;
@@ -131,4 +142,66 @@ export interface PlayerPublic {
   bowlingStyle: string | null;
   category: string | null;
   photoUrl: string | null;
+}
+
+/** POINTS-001 — materialized league table row (public). */
+export interface StandingRow {
+  rank: number;
+  teamId: string;
+  name: string;
+  code: string;
+  played: number;
+  won: number;
+  lost: number;
+  tied: number;
+  noResult: number;
+  points: number;
+  nrr: number;
+  qualified: boolean;
+}
+
+/** STAT-006/007 — tournament career leaderboards (public). */
+export interface LeaderboardRow {
+  playerId: string;
+  name: string;
+  team: string;
+  matches: number;
+  innings: number;
+  runs: number;
+  balls: number;
+  notOuts: number;
+  highScore: number;
+  average: number;
+  strikeRate: number;
+  fours: number;
+  sixes: number;
+  ballsBowled: number;
+  overs: string;
+  runsConceded: number;
+  wickets: number;
+  maidens: number;
+  economy: number;
+  bowlingAverage: number | null;
+  best: string | null;
+  catches: number;
+  runOuts: number;
+  stumpings: number;
+}
+
+export interface Leaderboard {
+  batting: LeaderboardRow[];
+  bowling: LeaderboardRow[];
+  fielding: LeaderboardRow[];
+}
+
+/** STAT-002 — career roll-up for the player page. */
+export interface PlayerCareer {
+  matches: number;
+  innings: number;
+  runs: number;
+  average: number | null;
+  strikeRate: number | null;
+  wickets: number;
+  economy: number | null;
+  catches: number;
 }

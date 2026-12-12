@@ -1,10 +1,11 @@
-import { Injectable } from "@nestjs/common";
+import { forwardRef, Inject, Injectable } from "@nestjs/common";
 import { PrismaService } from "../prisma/prisma.service";
 import { PermissionService, assertPermission, hasPermission } from "../auth/permissions";
 import { AuditService } from "../audit/audit.service";
 import { Errors } from "../common/domain-error";
 import { FixturesService, publicMatch } from "../fixtures/fixtures.service";
 import { ScoringService } from "./scoring.service";
+import { StatsService } from "../stats/stats.service";
 
 /** MATCH-003 legal transitions. */
 const TRANSITIONS: Record<string, string[]> = {
@@ -26,6 +27,8 @@ export class MatchLifecycleService {
     private readonly audit: AuditService,
     private readonly fixtures: FixturesService,
     private readonly scoring: ScoringService,
+    @Inject(forwardRef(() => StatsService))
+    private readonly stats: StatsService,
   ) {}
 
   /** Scorer (match-scoped delivery:create) or tournament admin stepping in. */
@@ -166,8 +169,27 @@ export class MatchLifecycleService {
     });
     await this.transitionTo(actorId, m, "resultApproved", {});
     const propagated = await this.fixtures.propagateResult(matchId, winnerId ?? result.winnerId, loserId);
+    // STAT-001: stats + standings materialize on approval (idempotent).
+    await this.stats.recomputeMatch(matchId);
     await this.audit.record({ actorId, action: "match.result_approved", target: matchId, after: { winnerId, margin, propagated } });
     return { result: approved, propagated };
+  }
+
+  /** STAT-008: organizer selects Player of the Match (audited). */
+  async setPlayerOfMatch(actorId: string, matchId: string, playerId: string) {
+    const m = await this.mustMatch(matchId);
+    await assertPermission(this.perms, actorId, "result:approve", "tournament", m.tournamentId);
+    const result = await this.prisma.matchResult.findUnique({ where: { matchId } });
+    if (!result) throw Errors.validationFailed(["no result yet"]);
+    const xi = await this.prisma.playingXi.findFirst({ where: { matchId, playerId } });
+    if (!xi) throw Errors.validationFailed(["player must be in the match XI"]);
+    const before = result.playerOfMatchId;
+    await this.prisma.matchResult.update({
+      where: { matchId },
+      data: { playerOfMatchId: playerId },
+    });
+    await this.audit.record({ actorId, action: "match.potm_set", target: matchId, before: { playerId: before }, after: { playerId } });
+    return { playerOfMatchId: playerId };
   }
 
   /** MATCH-007: reopening a completed match — audited admin action. */

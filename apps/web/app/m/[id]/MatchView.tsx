@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { api } from "../../lib/api";
 import { isLive, matchTitle, statusLabel, teamName } from "../../lib/format";
 import { useLiveMatch } from "../../lib/live";
-import type { CommentaryRow, PublicMatch } from "../../lib/types";
+import type { CommentaryRow, PartnershipInnings, PublicMatch } from "../../lib/types";
 import { CommentaryFeed } from "../../components/CommentaryFeed";
 import { Scorecard } from "../../components/Scorecard";
 
@@ -13,20 +13,30 @@ import { Scorecard } from "../../components/Scorecard";
  * then scorecard + ball-by-ball commentary. Live updates via socket,
  * 15s polling fallback (PUBLIC-002).
  */
-export function MatchView({ initial, commentary }: { initial: PublicMatch; commentary: CommentaryRow[] }) {
+export function MatchView({
+  initial,
+  commentary,
+  partnerships,
+}: {
+  initial: PublicMatch;
+  commentary: CommentaryRow[];
+  partnerships: PartnershipInnings[];
+}) {
   const { match, connected } = useLiveMatch(initial.id, initial);
   const [rows, setRows] = useState(commentary);
+  const [partners, setPartners] = useState(partnerships);
   const [tab, setTab] = useState<"scorecard" | "commentary">("scorecard");
 
   const live = isLive(match);
 
-  // refresh commentary whenever the match version advances
+  // refresh commentary + partnerships whenever the match version advances
   const version = match.version;
   const seenVersion = useRef(version);
   useEffect(() => {
     if (version !== seenVersion.current) {
       seenVersion.current = version;
       void api.commentary(match.id).then(setRows).catch(() => undefined);
+      void api.partnerships(match.id).then(setPartners).catch(() => undefined);
     }
   }, [version, match.id]);
 
@@ -49,7 +59,7 @@ export function MatchView({ initial, commentary }: { initial: PublicMatch; comme
         ))}
       </div>
       <div className="mt-4">
-        {tab === "scorecard" ? <Scorecard match={match} /> : <CommentaryFeed rows={rows} />}
+        {tab === "scorecard" ? <Scorecard match={match} partnerships={partners} /> : <CommentaryFeed rows={rows} />}
       </div>
     </div>
   );
@@ -81,6 +91,11 @@ function ScoreHeader({ match, connected, live }: { match: PublicMatch; connected
         </p>
       )}
       {match.result?.margin && <p className="mt-1 text-sm font-medium text-emerald-400">{match.result.margin}</p>}
+      {match.result?.playerOfMatchId && match.names?.[match.result.playerOfMatchId] && (
+        <p className="mt-1 text-xs text-slate-400">
+          Player of the Match · {match.names[match.result.playerOfMatchId]}
+        </p>
+      )}
       {live && (
         <p className="mt-2 inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wide">
           <span className={`h-1.5 w-1.5 rounded-full ${connected ? "bg-emerald-400" : "animate-pulse bg-amber-400"}`} />

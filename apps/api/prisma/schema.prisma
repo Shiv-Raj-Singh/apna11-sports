@@ -297,6 +297,7 @@ model Match {
   events       MatchEvent[]
   result       MatchResult?
   playingXi    PlayingXi[]
+  playerStats  MatchPlayerStat[]
 
   @@index([tournamentId])
   @@map("matches")
@@ -354,6 +355,7 @@ model MatchResult {
   status      String    @default("provisional") // provisional | approved
   approvedBy  String?   @map("approved_by")
   approvedAt  DateTime? @map("approved_at")
+  playerOfMatchId String? @map("player_of_match_id")
   createdAt   DateTime  @default(now()) @map("created_at")
 
   match    Match @relation(fields: [matchId], references: [id])
@@ -390,4 +392,56 @@ model AuditEvent {
 
   @@index([actorId])
   @@map("audit_events")
+}
+
+// ---------- Epic 7: computed outcomes (POINTS-*/STAT-*) ----------
+
+/** STAT-001..004: per-player per-match stats, materialized at result approval. */
+model MatchPlayerStat {
+  id            String  @id @default(uuid())
+  matchId       String  @map("match_id")
+  tournamentId  String  @map("tournament_id")
+  teamId        String  @map("team_id")
+  playerId      String  @map("player_id")
+  runs          Int     @default(0)
+  balls         Int     @default(0)
+  fours         Int     @default(0)
+  sixes         Int     @default(0)
+  notOut        Boolean @default(false) @map("not_out")
+  ballsBowled   Int     @default(0) @map("balls_bowled")
+  runsConceded  Int     @default(0) @map("runs_conceded")
+  wicketsTaken  Int     @default(0) @map("wickets_taken")
+  maidens       Int     @default(0)
+  catches       Int     @default(0)
+  runOuts       Int     @default(0) @map("run_outs")
+  stumpings     Int     @default(0)
+  createdAt     DateTime @default(now()) @map("created_at")
+
+  match  Match @relation(fields: [matchId], references: [id])
+
+  @@unique([matchId, playerId])
+  @@index([tournamentId, playerId])
+  @@map("match_player_stats")
+}
+
+/** POINTS-001..006: league standings, recomputed wholesale on approval. */
+model TournamentStanding {
+  id            String   @id @default(uuid())
+  tournamentId  String   @map("tournament_id")
+  teamId        String   @map("team_id")
+  played        Int      @default(0)
+  won           Int      @default(0)
+  lost          Int      @default(0)
+  tied          Int      @default(0)
+  noResult      Int      @default(0) @map("no_result")
+  points        Int      @default(0)
+  runsFor       Int      @default(0) @map("runs_for")
+  ballsFaced    Int      @default(0) @map("balls_faced")
+  runsAgainst   Int      @default(0) @map("runs_against")
+  ballsBowled   Int      @default(0) @map("balls_bowled")
+  qualified     Boolean  @default(false)
+  updatedAt     DateTime @updatedAt @map("updated_at")
+
+  @@unique([tournamentId, teamId])
+  @@map("tournament_standings")
 }

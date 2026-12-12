@@ -136,4 +136,6 @@ export const scorerApi = {
   approve: (matchId: string, winnerId?: string, margin?: string) =>
     post(`/matches/${matchId}/result/approve`, { winnerId, margin }),
   commentary: (matchId: string) => call<CommentaryRow[]>(`/matches/${matchId}/commentary`),
+  potm: (matchId: string, playerId: string) =>
+    post(`/matches/${matchId}/player-of-match`, { playerId }),
 };

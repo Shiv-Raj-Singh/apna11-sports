@@ -78,11 +78,12 @@
     files: *id001
     endpoints: []
     entities: []
-    unitTests: *id002
+    unitTests:
+    - apps/web/app/manifest.test.ts
     integrationTests: []
     e2eTests: []
     prs: *id003
-    qaSignoff: null
+    qaSignoff: PR#3 comment 2026-12-12
     review: null
     release: null
 - id: NFR-005
@@ -114,11 +115,12 @@
     files: *id001
     endpoints: []
     entities: []
-    unitTests: *id002
+    unitTests:
+    - packages/scoring-engine/src/boundary.test.ts
     integrationTests: []
     e2eTests: []
     prs: *id003
-    qaSignoff: null
+    qaSignoff: PR#3 comment 2026-12-12
     review: null
     release: null
 - id: NFR-007
@@ -186,11 +188,12 @@
     files: *id001
     endpoints: []
     entities: []
-    unitTests: *id002
+    unitTests:
+    - apps/api/src/schema-invariants.test.ts
     integrationTests: []
     e2eTests: []
     prs: *id003
-    qaSignoff: null
+    qaSignoff: PR#3 comment 2026-12-12
     review: null
     release: null
 - id: NFR-011

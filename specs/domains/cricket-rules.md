@@ -32,23 +32,23 @@ Separation lets the engine be unit-tested exhaustively and reused
   to matches not yet started (audited).
 
 ### RULE-002 — Tennis-ball default profile
-- **Status:** Proposed | **Priority:** P0 | **Class:** Open Question
-- Tennis-ball cricket is the starting profile (PO decision). **All
-  concrete values below are proposed defaults awaiting PO confirmation:**
+- **Status:** Proposed | **Priority:** P0 | **Class:** Confirmed
+- Tennis-ball cricket is the starting profile. **PO-confirmed
+  (D-011):**
 
-| Parameter | Proposed default | Notes |
+| Parameter | Value | Status |
 |---|---|---|
-| Overs per innings | 10 | local standard varies 6–20 |
-| Balls per over | 6 | |
-| Players per side | 11 | |
-| Max overs per bowler | ceil(total/5) | e.g. 2 in a 10-over game |
-| Powerplay | none | tennis-ball usually skips |
-| Wide | 1 run + extra ball | rebowled |
-| No-ball | 1 run + extra ball + free hit | local variation: +2? |
-| Free hit | off no-ball only, run-out/stumped allowed | |
-| Byes / leg byes | allowed | some local rules exclude leg byes |
-| LBW | **disabled** | tennis-ball tournaments rarely use it |
-| Last-man batting | disabled | |
+| Overs per innings | **configurable per tournament** (no fixed default) | Confirmed |
+| Balls per over | 6 | Proposed |
+| Players per side | 11 | Proposed |
+| Max overs per bowler | ceil(total/5) | Proposed |
+| Powerplay | none | Proposed |
+| Wide | 1 run + extra ball | Proposed |
+| No-ball | 1 run + extra ball + **free hit** | Confirmed |
+| Free hit | enabled — follows no-ball | Confirmed |
+| Byes / leg-byes / penalty runs | **not automated** — no engine rule types; umpire/scorer record such runs manually (interpretation — confirm: scored as normal runs or a manual correction entry) | Confirmed pending interpretation |
+| LBW | **disabled** | Confirmed |
+| Last-man batting | disabled | Proposed |
 | Tie resolution | super over, else shared/replay | OQ-RULE-02 |
 
 ### RULE-003 — Runs and boundaries
@@ -60,8 +60,10 @@ Separation lets the engine be unit-tested exhaustively and reused
 
 ### RULE-004 — Extras
 - **Status:** Proposed | **Priority:** P0 | **Class:** Confirmed
-- Wide, no-ball, byes, leg byes, penalty runs (0–5 configurable),
-  per-config which extras rebowl the delivery and which credit the bowler.
+- Wide, no-ball are engine-supported extras (per RULE-002 profile).
+  Byes, leg-byes and penalty runs have **no engine types** — umpire/
+  scorer handle them manually (per D-011; scorer records the resulting
+  runs via normal delivery or documented manual-correction entry).
 
 ### RULE-005 — Wickets & dismissal types
 - **Status:** Proposed | **Priority:** P0 | **Class:** Confirmed
@@ -131,7 +133,11 @@ These live as test scenarios in the engine test suite; each maps to
 RULE IDs in `traceability/`.
 
 ## Open questions
-- OQ-RULE-01: confirm every proposed default in RULE-002 table.
+- OQ-RULE-01: PARTIALLY RESOLVED by D-011 — remaining: typical overs
+  value to pre-fill at tournament setup; confirm how manual extras
+  (byes/leg-byes/penalty) are entered (normal runs vs correction entry);
+  confirm remaining Proposed rows (balls/over=6, players=11, bowler cap,
+  wide=1+rebowl).
 - OQ-RULE-02: super-over-tie and abandoned-match resolution.
 - OQ-RULE-03: boundary-only vs all-run scoring needed at MVP?
 - OQ-RULE-04: cheap interrupted-match target rule (average run rate)

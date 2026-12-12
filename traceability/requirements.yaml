@@ -1227,7 +1227,7 @@
   spec: specs/domains/cricket-rules.md
   status: Proposed |
   priority: P0
-  class: Open Question
+  class: Confirmed
   dependsOn: []
   links:
     files: []

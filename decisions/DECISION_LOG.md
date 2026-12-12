@@ -86,3 +86,20 @@ Status: requirement confirmed (NFR-012). Provider selection
 PROPOSALS pending verification/approval — OQ-OPS-01, OQ-OPS-02.
 Affects: NFR-012, AUTH-001, AUTH-006, deployment-strategy,
 match-day-readiness, OQ-OPS-01/02/03.
+
+### D-011 — 2026-12-12 — Tennis-ball rules defaults (PO verbal, encoded)
+
+Decision (PO message, encoded verbatim-intent):
+- Format: tennis ball — confirmed.
+- Overs per innings: configurable per tournament — confirmed.
+- LBW: disabled — confirmed.
+- No-ball: enabled, 1 run + extra ball + free hit — confirmed.
+- Free hit: enabled — confirmed.
+- Byes / leg-byes / penalty runs: NOT automated in the engine — handled
+  manually by umpire/scorer — confirmed (interpretation of "no ni runs
+  that can be handled by umpires and scorers"; PO to confirm entry
+  mechanics: normal-runs vs manual-correction entry).
+Still proposed (unanswered): balls/over=6, players=11, max bowler overs,
+wide=1+rebowl, powerplay=none, tie/washout policy (OQ-RULE-02),
+typical overs default for tournament setup.
+Affects: RULE-002, RULE-004, OQ-RULE-01.

@@ -28,6 +28,14 @@ export class ScorerAssignmentService {
     return match.activeScorerId;
   }
 
+  /** Same, with the scorer's display name for the manage console. */
+  async activeScorerDetail(matchId: string): Promise<{ scorerId: string | null; scorerName: string | null }> {
+    const scorerId = await this.activeScorer(matchId);
+    if (!scorerId) return { scorerId: null, scorerName: null };
+    const user = await this.prisma.user.findUnique({ where: { id: scorerId }, select: { name: true } });
+    return { scorerId, scorerName: user?.name ?? null };
+  }
+
   /**
    * Assign or reassign the match scorer. Caller must hold scorer:assign
    * on the match's tournament (organizer / tournamentAdmin per matrix).

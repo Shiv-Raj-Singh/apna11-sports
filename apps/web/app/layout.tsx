@@ -21,6 +21,7 @@ const NAV: { href: string; key: string }[] = [
   { href: "/how-it-works", key: "nav.howItWorks" },
   { href: "/docs", key: "nav.docs" },
   { href: "/about", key: "nav.about" },
+  { href: "/profile", key: "nav.profile" },
 ];
 
 const FOOTER_COLS: { head: string; links: { href: string; key: string }[] }[] = [

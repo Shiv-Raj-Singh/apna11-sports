@@ -54,11 +54,34 @@ function doFetch(path: string, init?: RequestInit) {
   });
 }
 
+export interface PlayerProfile {
+  id: string;
+  village: string | null;
+  battingStyle: string | null;
+  bowlingStyle: string | null;
+  category: string | null;
+  bio: string | null;
+  dob: string | null;
+  photoUrl: string | null;
+}
+
+export interface PlayerHistory {
+  registrations: {
+    id: string;
+    status: string;
+    availability?: string | null;
+    tournament: { id: string; name: string; season: string | null };
+  }[];
+  squads: { team: { id: string; name: string; tournamentId: string } }[];
+  appearances: { matchId: string; teamId: string; role: string | null }[];
+}
+
 export interface Me {
   id: string;
   name: string;
   status: string;
   roles: { role: string; scopeType: string; scopeId: string }[];
+  profile: PlayerProfile | null;
   profileComplete: boolean;
 }
 
@@ -72,6 +95,9 @@ export const auth = {
     }),
   me: () => call<Me>("/users/me"),
   updateMe: (name: string) => call<Me>("/users/me", { method: "PATCH", body: JSON.stringify({ name }) }),
+  playerHistory: () => call<PlayerHistory>("/players/me/history"),
+  savePlayerProfile: (p: Record<string, string | undefined>) =>
+    call<PlayerProfile>("/players/me/profile", { method: "PATCH", body: JSON.stringify(p) }),
   logout: () => call("/auth/logout", { method: "POST" }),
 };
 

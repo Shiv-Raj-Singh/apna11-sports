@@ -10,7 +10,8 @@
     "features": "Features",
     "howItWorks": "How it works",
     "docs": "Docs",
-    "about": "About"
+    "about": "About",
+    "profile": "Profile"
   },
   "home": {
     "heading": "Apna11 Sports",
@@ -492,5 +493,73 @@
     "aboutLink": "About Apna11",
     "signIn": "Scorer sign in",
     "rights": "Built for the game."
+  },
+  "profile": {
+    "title": "My profile",
+    "account": "Account",
+    "name": "Name",
+    "status": "Status",
+    "phone": "Phone",
+    "roles": "Roles & access",
+    "noRoles": "No roles assigned yet — ask your organizer to add you.",
+    "playerDetails": "Player details",
+    "village": "Village",
+    "batting": "Batting style",
+    "bowling": "Bowling style",
+    "category": "Category",
+    "bio": "Bio",
+    "dob": "Date of birth",
+    "publicPage": "View public profile",
+    "editProfile": "Edit player details",
+    "save": "Save",
+    "saved": "Saved",
+    "editName": "Edit",
+    "history": "Tournament history",
+    "registrations": "Registrations",
+    "squads": "Squads",
+    "appearances": "Playing XI appearances",
+    "noHistory": "No tournament history yet.",
+    "career": "Career statistics",
+    "matches": "Matches",
+    "innings": "Innings",
+    "runs": "Runs",
+    "average": "Average",
+    "strikeRate": "Strike rate",
+    "wickets": "Wickets",
+    "economy": "Economy",
+    "catches": "Catches",
+    "scoreAMatch": "Score a match",
+    "myTournaments": "My tournament",
+    "signOut": "Sign out",
+    "signedOut": "Signed out",
+    "needLogin": "Sign in to see your profile.",
+    "goLogin": "Go to sign in",
+    "loading": "Loading your profile…",
+    "role": {
+      "superAdmin": "Platform admin",
+      "tournamentAdmin": "Tournament admin",
+      "organizer": "Organizer",
+      "teamOwner": "Team owner",
+      "captain": "Captain",
+      "scorer": "Scorer",
+      "umpire": "Umpire",
+      "player": "Player",
+      "teamAdmin": "Team admin",
+      "platformAdmin": "Platform admin"
+    },
+    "scope": {
+      "tournament": "Tournament",
+      "match": "Match",
+      "team": "Team",
+      "platform": "Whole platform",
+      "self": "Self"
+    },
+    "regStatus": {
+      "pending": "Pending approval",
+      "approved": "Approved",
+      "rejected": "Rejected",
+      "withdrawn": "Withdrawn"
+    },
+    "noPlayer": "No player profile yet — add your details and you will appear on the public player pages."
   }
 }

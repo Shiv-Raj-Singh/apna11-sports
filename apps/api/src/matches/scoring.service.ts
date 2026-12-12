@@ -328,8 +328,10 @@ export class ScoringService {
         return row;
       });
     } catch (e) {
-      // concurrent duplicate key: the other write won — return it (SCORE-002)
-      if (isP2002(e)) {
+      // SCORE-002: a concurrent write may have committed our key first
+      // (P2002 on insert, or its version bump beat ours). If the key
+      // exists now, the retry contract says return that record.
+      if (isP2002(e) || (e instanceof DomainError && e.code === "VERSION_CONFLICT")) {
         const row = await this.prisma.delivery.findUnique({
           where: { idempotencyKey: input.idempotencyKey },
         });

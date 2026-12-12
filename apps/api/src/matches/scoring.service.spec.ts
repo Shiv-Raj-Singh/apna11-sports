@@ -193,6 +193,83 @@ describe("ScoringService.recordDelivery", () => {
   });
 });
 
+describe("ScoringService innings/match boundary", () => {
+  const MINI = { ...PROFILE, id: "rp-mini", oversPerInnings: 1, ballsPerOver: 3, bowlerOverCap: 1 };
+
+  async function seedMini(db: PrismaMock) {
+    await db.rulesProfile.create({ data: MINI });
+    await db.tournament.create({ data: { id: "tm" } });
+    await db.match.create({
+      data: {
+        id: "mm", tournamentId: "tm", teamAId: "ma", teamBId: "mb",
+        status: "live", version: 0, activeScorerId: "u-scorer",
+        rulesProfileId: "rp-mini", tossWinnerId: "ma", tossDecision: "bat",
+        publishedAt: new Date(),
+      },
+    });
+    await db.user.create({ data: { id: "u-scorer", name: "Scorer" } });
+    for (const p of ["ma1", "ma2", "ma3", "ma4"]) {
+      await db.playingXi.create({ data: { matchId: "mm", teamId: "ma", playerId: p } });
+    }
+    for (const p of ["mb1", "mb2", "mb3", "mb4"]) {
+      await db.playingXi.create({ data: { matchId: "mm", teamId: "mb", playerId: p } });
+    }
+  }
+
+  const mb = (key: string, v: number, innings: number, ball: number, runs: number, striker: string, nonStriker: string, bowler: string): DeliveryInput => ({
+    idempotencyKey: key, expectedVersion: v, innings, over: 0, ball,
+    strikerId: striker, nonStrikerId: nonStriker, bowlerId: bowler, runsOffBat: runs,
+  });
+
+  it("SCORE-006: innings completion writes innings_break event + status", async () => {
+    const db = prismaMock();
+    const { svc } = setup(db);
+    await seedMini(db);
+    await svc.recordDelivery("u-scorer", "mm", mb("k1", 0, 1, 1, 4, "ma1", "ma2", "mb1"));
+    await svc.recordDelivery("u-scorer", "mm", mb("k2", 1, 1, 2, 1, "ma1", "ma2", "mb1"));
+    await svc.recordDelivery("u-scorer", "mm", mb("k3", 2, 1, 3, 6, "ma2", "ma1", "mb1"));
+    const m = await db.match.findUnique({ where: { id: "mm" } });
+    expect(m!.status).toBe("inningsBreak");
+    const ev = await db.matchEvent.findMany({ where: { matchId: "mm", type: "innings_break" } });
+    expect(ev).toHaveLength(1);
+  });
+
+  it("MATCH-006: terminal state upserts a provisional result row", async () => {
+    const db = prismaMock();
+    const { svc } = setup(db);
+    await seedMini(db);
+    for (const [k, v, i, b, r, s, n] of [
+      ["a", 0, 1, 1, 4, "ma1", "ma2"], ["b", 1, 1, 2, 1, "ma1", "ma2"], ["c", 2, 1, 3, 6, "ma2", "ma1"],
+      ["d", 3, 2, 1, 6, "mb1", "mb2"], ["e", 4, 2, 2, 4, "mb1", "mb2"], ["f", 5, 2, 3, 3, "mb1", "mb2"],
+    ] as const) {
+      await svc.recordDelivery("u-scorer", "mm", mb(k, v, i, b, r, s, n, i === 1 ? "mb1" : "ma1"));
+    }
+    const m = await db.match.findUnique({ where: { id: "mm" } });
+    expect(m!.status).toBe("completed");
+    const r = await db.matchResult.findUnique({ where: { matchId: "mm" } });
+    expect(r!.status).toBe("provisional");
+    expect(r!.winnerId).toBe("mb");
+  });
+
+  it("SCORE-010: undo on reopened match clears the provisional result", async () => {
+    const db = prismaMock();
+    const { svc } = setup(db);
+    await seedMini(db);
+    for (const [k, v, i, b, r, s, n] of [
+      ["a", 0, 1, 1, 4, "ma1", "ma2"], ["b", 1, 1, 2, 1, "ma1", "ma2"], ["c", 2, 1, 3, 6, "ma2", "ma1"],
+      ["d", 3, 2, 1, 6, "mb1", "mb2"], ["e", 4, 2, 2, 4, "mb1", "mb2"], ["f", 5, 2, 3, 3, "mb1", "mb2"],
+    ] as const) {
+      await svc.recordDelivery("u-scorer", "mm", mb(k, v, i, b, r, s, n, i === 1 ? "mb1" : "ma1"));
+    }
+    // admin reopens -> live; scorer undoes the winning ball
+    await db.match.update({ where: { id: "mm" }, data: { status: "live" } });
+    const res = await svc.undo("u-scorer", "mm", 6);
+    expect(res.card.phase).toBe("live");
+    const r = await db.matchResult.findUnique({ where: { matchId: "mm" } });
+    expect(r).toBeNull();
+  });
+});
+
 describe("ScoringService.undo", () => {
   it("SCORE-009: reversal voids latest delivery; replay equals prior state", async () => {
     const db = prismaMock();

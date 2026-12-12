@@ -1246,11 +1246,12 @@
     - packages/scoring-engine/src/innings.test.ts
     - packages/scoring-engine/src/boundary.test.ts
     - packages/scoring-engine/src/index.test.ts
+    - packages/scoring-engine/src/qa-probes.test.ts
     integrationTests: []
     e2eTests: []
     prs:
     - feat/epic-2-scoring-engine
-    qaSignoff: null
+    qaSignoff: PR#5 Kavya sign-off 2026-12-12 (commit pending)
     review: null
     release: null
 - id: RULE-003
@@ -1269,7 +1270,7 @@
     e2eTests: []
     prs:
     - feat/epic-2-scoring-engine
-    qaSignoff: null
+    qaSignoff: PR#5 Kavya sign-off 2026-12-12 (commit pending)
     review: null
     release: null
 - id: RULE-004
@@ -1288,7 +1289,7 @@
     e2eTests: []
     prs:
     - feat/epic-2-scoring-engine
-    qaSignoff: null
+    qaSignoff: PR#5 Kavya sign-off 2026-12-12 (commit pending)
     review: null
     release: null
 - id: RULE-005
@@ -1307,7 +1308,7 @@
     e2eTests: []
     prs:
     - feat/epic-2-scoring-engine
-    qaSignoff: null
+    qaSignoff: PR#5 Kavya sign-off 2026-12-12 (commit pending)
     review: null
     release: null
 - id: RULE-006
@@ -1326,7 +1327,7 @@
     e2eTests: []
     prs:
     - feat/epic-2-scoring-engine
-    qaSignoff: null
+    qaSignoff: PR#5 Kavya sign-off 2026-12-12 (commit pending)
     review: null
     release: null
 - id: RULE-007
@@ -1345,7 +1346,7 @@
     e2eTests: []
     prs:
     - feat/epic-2-scoring-engine
-    qaSignoff: null
+    qaSignoff: PR#5 Kavya sign-off 2026-12-12 (commit pending)
     review: null
     release: null
 - id: RULE-008
@@ -1364,7 +1365,7 @@
     e2eTests: []
     prs:
     - feat/epic-2-scoring-engine
-    qaSignoff: null
+    qaSignoff: PR#5 Kavya sign-off 2026-12-12 (commit pending)
     review: null
     release: null
 - id: RULE-009
@@ -1437,7 +1438,7 @@
     e2eTests: []
     prs:
     - feat/epic-2-scoring-engine
-    qaSignoff: null
+    qaSignoff: PR#5 Kavya sign-off 2026-12-12 (commit pending)
     review: null
     release: null
 - id: RULE-013
@@ -1456,7 +1457,7 @@
     e2eTests: []
     prs:
     - feat/epic-2-scoring-engine
-    qaSignoff: null
+    qaSignoff: PR#5 Kavya sign-off 2026-12-12 (commit pending)
     review: null
     release: null
 - id: RULE-014
@@ -1475,7 +1476,7 @@
     e2eTests: []
     prs:
     - feat/epic-2-scoring-engine
-    qaSignoff: null
+    qaSignoff: PR#5 Kavya sign-off 2026-12-12 (commit pending)
     review: null
     release: null
 - id: FEE-001
@@ -1728,7 +1729,7 @@
     e2eTests: []
     prs:
     - feat/epic-2-scoring-engine
-    qaSignoff: null
+    qaSignoff: PR#5 Kavya sign-off 2026-12-12 (commit pending)
     review: null
     release: null
 - id: SCORE-002
@@ -1819,7 +1820,7 @@
     e2eTests: []
     prs:
     - feat/epic-2-scoring-engine
-    qaSignoff: null
+    qaSignoff: PR#5 Kavya sign-off 2026-12-12 (commit pending)
     review: null
     release: null
 - id: SCORE-007
@@ -1838,7 +1839,7 @@
     e2eTests: []
     prs:
     - feat/epic-2-scoring-engine
-    qaSignoff: null
+    qaSignoff: PR#5 Kavya sign-off 2026-12-12 (commit pending)
     review: null
     release: null
 - id: SCORE-008
@@ -1857,7 +1858,7 @@
     e2eTests: []
     prs:
     - feat/epic-2-scoring-engine
-    qaSignoff: null
+    qaSignoff: PR#5 Kavya sign-off 2026-12-12 (commit pending)
     review: null
     release: null
 - id: SCORE-009
@@ -1876,7 +1877,7 @@
     e2eTests: []
     prs:
     - feat/epic-2-scoring-engine
-    qaSignoff: null
+    qaSignoff: PR#5 Kavya sign-off 2026-12-12 (commit pending)
     review: null
     release: null
 - id: SCORE-010
@@ -2057,7 +2058,7 @@
     e2eTests: []
     prs:
     - feat/epic-2-scoring-engine
-    qaSignoff: null
+    qaSignoff: PR#5 Kavya sign-off 2026-12-12 (commit pending)
     review: null
     release: null
 - id: MATCH-007

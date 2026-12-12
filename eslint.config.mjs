@@ -12,11 +12,13 @@ export default [
     languageOptions: {
       parser: tsparser,
       parserOptions: { sourceType: "module", ecmaVersion: 2022 },
-      globals: { ...globals.node },
+      globals: { ...globals.node, ...globals.browser },
     },
     plugins: { "@typescript-eslint": tseslint },
     rules: {
       ...tseslint.configs.recommended.rules,
+      // tsc checks undefined identifiers; no-undef can't see TS types
+      "no-undef": "off",
       "@typescript-eslint/no-explicit-any": "error",
       "@typescript-eslint/no-non-null-assertion": "warn",
       "no-console": "error",

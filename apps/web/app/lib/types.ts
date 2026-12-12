@@ -71,6 +71,18 @@ export interface InningsCard {
 export interface MatchCard {
   phase: string;
   innings: InningsCard[];
+  current?: {
+    inningsIndex: number;
+    strikerId: string | null;
+    nonStrikerId: string | null;
+    target: number | null;
+    requiredRunRate: number | null;
+    ballsRemaining: number;
+  };
+  result?: { winnerId: string | null; margin: string | null } | null;
+  awaitingBatsman?: boolean;
+  awaitingBowler?: boolean;
+  nextBallFreeHit?: boolean;
   commentary?: string;
 }
 

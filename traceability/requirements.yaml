@@ -654,8 +654,13 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
-    endpoints: []
+    files:
+    - apps/web/app/score/[id]/DeliveryPad.tsx
+    - apps/web/app/score/[id]/ScorerConsole.tsx
+    - apps/web/app/score/[id]/ParticipantPickers.tsx
+    endpoints:
+    - "POST /matches/{id}/deliveries"
+    - "POST /matches/{id}/undo"
     entities: []
     unitTests: []
     integrationTests: []
@@ -1944,10 +1949,13 @@
   links:
     files:
     - apps/api/src/matches/scoring.service.ts
-    endpoints: []
+    endpoints:
+    - "GET /matches/{id}/state"
+    - "GET /matches/{id}"
     entities:
     - MatchEvent (innings_break)
-    unitTests: []
+    unitTests:
+    - apps/api/src/matches/scoring.service.spec.ts
     integrationTests: []
     e2eTests: []
     prs:
@@ -1965,7 +1973,9 @@
   links:
     files:
     - apps/api/src/matches/scoring.service.ts
-    endpoints: []
+    endpoints:
+    - "GET /matches/{id}/state"
+    - "GET /matches/{id}"
     entities: []
     unitTests:
     - apps/api/src/matches/scoring.service.spec.ts
@@ -1987,10 +1997,13 @@
     files:
     - apps/api/src/matches/commentary.ts
     - apps/api/src/matches/scoring.service.ts
-    endpoints: []
+    endpoints:
+    - "GET /matches/{id}/state"
+    - "GET /matches/{id}"
     entities:
     - Delivery.note
-    unitTests: []
+    unitTests:
+    - apps/api/src/matches/scoring.service.spec.ts
     integrationTests: []
     e2eTests: []
     prs:
@@ -2036,7 +2049,8 @@
     - "POST /matches/:id/undo"
     - "POST /matches/:id/deliveries"
     entities: []
-    unitTests: []
+    unitTests:
+    - apps/api/src/matches/scoring.service.spec.ts
     integrationTests: []
     e2eTests: []
     prs:
@@ -2105,7 +2119,8 @@
     - "POST /matches/:id/deliveries"
     - "GET /matches/:id/state"
     entities: []
-    unitTests: []
+    unitTests:
+    - apps/api/src/matches/scoring.service.spec.ts
     integrationTests: []
     e2eTests: []
     prs:

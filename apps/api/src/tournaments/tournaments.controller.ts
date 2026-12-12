@@ -1,5 +1,5 @@
-import { Body, Controller, Get, Param, Patch, Post, Req, UseGuards } from "@nestjs/common";
-import { IsIn, IsNotEmpty, IsOptional, IsString } from "class-validator";
+import { Body, Controller, Delete, Get, Param, Patch, Post, Req, UseGuards } from "@nestjs/common";
+import { IsIn, IsNotEmpty, IsObject, IsOptional, IsString } from "class-validator";
 import { JwtAuthGuard, requireUserId, type AuthedRequest } from "../auth/jwt-auth.guard";
 import { TournamentsService, type TournamentInput } from "./tournaments.service";
 
@@ -17,6 +17,23 @@ class CreateTournamentDto {
   @IsString() @IsOptional() teamRegOpenAt?: string;
   @IsString() @IsOptional() teamRegCloseAt?: string;
   @IsString() @IsOptional() rulesProfileId?: string;
+  @IsObject() @IsOptional() config?: object;
+}
+
+class UpdateTournamentDto {
+  @IsString() @IsOptional() name?: string;
+  @IsString() @IsOptional() village?: string;
+  @IsString() @IsOptional() season?: string;
+  @IsString() @IsOptional() description?: string;
+  @IsString() @IsOptional() rulesText?: string;
+  @IsString() @IsOptional() eligibilityText?: string;
+  @IsString() @IsOptional() startDate?: string;
+  @IsString() @IsOptional() endDate?: string;
+  @IsString() @IsOptional() playerRegOpenAt?: string;
+  @IsString() @IsOptional() playerRegCloseAt?: string;
+  @IsString() @IsOptional() teamRegOpenAt?: string;
+  @IsString() @IsOptional() teamRegCloseAt?: string;
+  @IsObject() @IsOptional() config?: object;
 }
 
 class StatusDto {
@@ -55,7 +72,7 @@ export class TournamentsController {
 
   @Patch(":id")
   @UseGuards(JwtAuthGuard)
-  async update(@Req() req: AuthedRequest, @Param("id") id: string, @Body() dto: CreateTournamentDto) {
+  async update(@Req() req: AuthedRequest, @Param("id") id: string, @Body() dto: UpdateTournamentDto) {
     return { ok: true, data: await this.svc.update(requireUserId(req), id, dto) };
   }
 
@@ -75,5 +92,17 @@ export class TournamentsController {
   @UseGuards(JwtAuthGuard)
   async announce(@Req() req: AuthedRequest, @Param("id") id: string, @Body() dto: AnnounceDto) {
     return { ok: true, data: await this.svc.announce(requireUserId(req), id, dto.title, dto.body) };
+  }
+
+  @Patch(":id/announcements/:announcementId")
+  @UseGuards(JwtAuthGuard)
+  async editAnnouncement(@Req() req: AuthedRequest, @Param("id") id: string, @Param("announcementId") announcementId: string, @Body() dto: AnnounceDto) {
+    return { ok: true, data: await this.svc.editAnnouncement(requireUserId(req), id, announcementId, dto.title, dto.body) };
+  }
+
+  @Delete(":id/announcements/:announcementId")
+  @UseGuards(JwtAuthGuard)
+  async deleteAnnouncement(@Req() req: AuthedRequest, @Param("id") id: string, @Param("announcementId") announcementId: string) {
+    return { ok: true, data: await this.svc.deleteAnnouncement(requireUserId(req), id, announcementId) };
   }
 }

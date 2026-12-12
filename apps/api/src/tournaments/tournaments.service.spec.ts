@@ -57,4 +57,41 @@ describe("TournamentsService (TOURNAMENT-001/003/004)", () => {
     await expect(svc.assertRegistrationOpen(t.id as string, "player")).rejects.toThrow();
     await expect(svc.assertRegistrationOpen(t.id as string, "team")).resolves.toBeTruthy(); // team window unset
   });
+
+  it("update: partial fields incl. config + season persist (DEF-008/009)", async () => {
+    const db = prismaMock();
+    const svc = setup(db);
+    const t = await svc.create("u-org", { name: "Cup" });
+    const out = await svc.update("u-org", t.id as string, {
+      season: "2026",
+      config: { squadSize: 18, playingSquadSize: 11, squadLockDate: "2030-01-01" },
+    });
+    expect(out.season).toBe("2026");
+    expect(out.name).toBe("Cup"); // unchanged
+    expect((out.config as { squadSize: number }).squadSize).toBe(18);
+    expect(db.auditEvent.rows.at(-1)!.action).toBe("tournament.updated");
+  });
+
+  it("announcements: create -> edit -> delete, all audited (TOURNAMENT-008)", async () => {
+    const db = prismaMock();
+    const svc = setup(db);
+    const t = await svc.create("u-org", { name: "Cup" });
+    const a = await svc.announce("u-org", t.id as string, "t1", "b1");
+    await svc.editAnnouncement("u-org", t.id as string, a.id as string, "t2", "b2");
+    await svc.deleteAnnouncement("u-org", t.id as string, a.id as string);
+    expect(db.announcement.rows).toHaveLength(0);
+    const actions = db.auditEvent.rows.map((r) => r.action);
+    expect(actions).toContain("announcement.updated");
+    expect(actions).toContain("announcement.deleted");
+  });
+
+  it("announcement edit/delete: non-admin rejected, wrong tournament 404", async () => {
+    const db = prismaMock();
+    const svc = setup(db);
+    const t = await svc.create("u-org", { name: "Cup" });
+    const t2 = await svc.create("u-org", { name: "Cup2" });
+    const a = await svc.announce("u-org", t.id as string, "t", "b");
+    await expect(svc.editAnnouncement("rando", t.id as string, a.id as string, "x", "y")).rejects.toThrow();
+    await expect(svc.deleteAnnouncement("u-org", t2.id as string, a.id as string)).rejects.toThrow();
+  });
 });

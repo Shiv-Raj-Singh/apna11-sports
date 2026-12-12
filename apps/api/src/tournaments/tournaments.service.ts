@@ -112,6 +112,7 @@ export class TournamentsService {
       where: { id },
       data: {
         ...(input.name !== undefined ? { name: input.name } : {}),
+        ...(input.season !== undefined ? { season: input.season } : {}),
         ...(input.village !== undefined ? { village: input.village } : {}),
         ...(input.description !== undefined ? { description: input.description } : {}),
         ...(input.rulesText !== undefined ? { rulesText: input.rulesText } : {}),
@@ -167,6 +168,24 @@ export class TournamentsService {
     });
     await this.audit.record({ actorId, action: "announcement.created", target: a.id, after: { title } });
     return a;
+  }
+
+  async editAnnouncement(actorId: string, tournamentId: string, announcementId: string, title: string, body: string) {
+    await this.assertAdmin(actorId, tournamentId);
+    const before = await this.prisma.announcement.findUnique({ where: { id: announcementId } });
+    if (!before || before.tournamentId !== tournamentId) throw Errors.notFound("announcement");
+    const a = await this.prisma.announcement.update({ where: { id: announcementId }, data: { title, body } });
+    await this.audit.record({ actorId, action: "announcement.updated", target: a.id, before, after: { title, body } });
+    return a;
+  }
+
+  async deleteAnnouncement(actorId: string, tournamentId: string, announcementId: string) {
+    await this.assertAdmin(actorId, tournamentId);
+    const before = await this.prisma.announcement.findUnique({ where: { id: announcementId } });
+    if (!before || before.tournamentId !== tournamentId) throw Errors.notFound("announcement");
+    await this.prisma.announcement.delete({ where: { id: announcementId } });
+    await this.audit.record({ actorId, action: "announcement.deleted", target: announcementId, before });
+    return { deleted: true };
   }
 
   async assertAdmin(actorId: string, tournamentId: string, action = "tournament:manage") {

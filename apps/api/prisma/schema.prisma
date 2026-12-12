@@ -28,6 +28,7 @@ model User {
   ownedTeams     Team[]             @relation("TeamOwner")
   scorerMatches  Match[]            @relation("ActiveScorer")
   approvedResults MatchResult[]     @relation("ResultApprover")
+  recordedDeliveries Delivery[]     @relation("RecordedDeliveries")
 
   @@map("users")
 }
@@ -124,8 +125,18 @@ model RulesProfile {
   noBallRuns     Int     @default(1) @map("no_ball_runs")
   noBallRebowl   Boolean @default(true) @map("no_ball_rebowl")
   freeHit        Boolean @default(true) @map("free_hit")
+  freeHitDismissals Json  @default("[\"runOut\",\"stumped\"]") @map("free_hit_dismissals")
   lbwEnabled     Boolean @default(false) @map("lbw_enabled")
   lastManBatting Boolean @default(false) @map("last_man_batting")
+  boundaryFour   Int     @default(4) @map("boundary_four")
+  boundarySix    Int     @default(6) @map("boundary_six")
+  allRunOnly     Boolean @default(false) @map("all_run_only")
+  crossOnWicket  Boolean @default(false) @map("cross_on_wicket")
+  noConsecutiveOvers Boolean @default(true) @map("no_consecutive_overs")
+  minOversForResult Int? @default(5) @map("min_overs_for_result")
+  superOverEnabled Boolean @default(true) @map("super_over_enabled")
+  superOverOvers Int     @default(1) @map("super_over_overs")
+  superOverWickets Int   @default(2) @map("super_over_wickets")
   createdAt      DateTime @default(now()) @map("created_at")
   updatedAt      DateTime @updatedAt @map("updated_at")
 
@@ -292,23 +303,30 @@ model Match {
 }
 
 model Delivery {
-  id             String   @id @default(uuid())
-  matchId        String   @map("match_id")
-  innings        Int
-  over           Int
-  ball           Int
-  strikerId      String?  @map("striker_id")
-  nonStrikerId   String?  @map("non_striker_id")
-  bowlerId       String?  @map("bowler_id")
-  runs           Int      @default(0)
-  extras         Json?    // { type, runs } — byes/leg-byes manual per D-011
-  wicket         Json?    // { kind, outPlayerId, fielderId }
-  idempotencyKey String   @unique @map("idempotency_key")
-  undoneBy       String?  @map("undone_by")
-  createdAt      DateTime @default(now()) @map("created_at")
+  id              String   @id @default(uuid())
+  matchId         String   @map("match_id")
+  seq             Int      // append order within match — replay is deterministic on it
+  innings         Int
+  over            Int
+  ball            Int
+  strikerId       String?  @map("striker_id")
+  nonStrikerId    String?  @map("non_striker_id")
+  bowlerId        String?  @map("bowler_id")
+  runs            Int      @default(0)
+  extras          Json?    // { type, runs } — byes/leg-byes manual per D-011
+  wicket          Json?    // { kind, outPlayerId, fielderIds }
+  freeHit         Boolean  @default(false) @map("free_hit")
+  crossedOnWicket Boolean  @default(false) @map("crossed_on_wicket")
+  note            String?  // SCORE-008 scorer free-text
+  recordedBy      String?  @map("recorded_by") // SCORE-001 recording scorer
+  idempotencyKey  String   @unique @map("idempotency_key")
+  undoneBy        String?  @map("undone_by")
+  createdAt       DateTime @default(now()) @map("created_at")
 
-  match Match @relation(fields: [matchId], references: [id])
+  match   Match @relation(fields: [matchId], references: [id])
+  scorer  User? @relation("RecordedDeliveries", fields: [recordedBy], references: [id])
 
+  @@unique([matchId, seq])
   @@index([matchId])
   @@map("deliveries")
 }

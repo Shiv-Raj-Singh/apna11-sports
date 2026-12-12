@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { MatchLifecycleService } from "./match-lifecycle.service";
+import { ScoringService } from "./scoring.service";
+import { RealtimeService } from "../realtime/realtime.service";
 import { FixturesService } from "../fixtures/fixtures.service";
 import { PermissionService } from "../auth/permissions";
 import { AuditService } from "../audit/audit.service";
@@ -18,12 +20,21 @@ async function expectValidation(p: Promise<unknown>, pattern: RegExp) {
   throw new Error("expected rejection");
 }
 
+function rtStub() {
+  return {
+    matchUpdate: () => {},
+    tournamentUpdate: () => {},
+    hasListeners: () => false,
+  } as unknown as RealtimeService;
+}
+
 function setup(db: PrismaMock) {
   const perms = new PermissionService(db as unknown as PrismaService);
   const audit = new AuditService(db as unknown as PrismaService);
   const prisma = db as unknown as PrismaService;
   const fixtures = new FixturesService(prisma, perms, audit);
-  return new MatchLifecycleService(prisma, perms, audit, fixtures);
+  const scoring = new ScoringService(prisma, perms, audit, rtStub());
+  return new MatchLifecycleService(prisma, perms, audit, fixtures, scoring);
 }
 
 async function seed(db: PrismaMock) {

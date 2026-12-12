@@ -3472,9 +3472,20 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files:
+      - apps/api/src/scripts/seed-demo.ts
+      - apps/api/src/scripts/demo-data.ts
+      - apps/api/src/scripts/match-sim.ts
+      - apps/api/package.json
+      - package.json
     endpoints: []
-    entities: []
+    entities:
+      - demo-tournament
+      - demo-team-*
+      - demo-venue-*
+      - demo-m*
+      - demo-sf*
+      - demo-final
     unitTests: []
     integrationTests: []
     e2eTests: []
@@ -3490,9 +3501,15 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
-    endpoints: []
-    entities: []
+    files:
+      - apps/api/src/scripts/demo-data.ts
+    endpoints:
+      - GET /api/v1/players/:id
+    entities:
+      - demo-p-*
+      - demo-u-*
+      - squad_members
+      - tournament_registrations
     unitTests: []
     integrationTests: []
     e2eTests: []
@@ -3508,9 +3525,17 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
-    endpoints: []
-    entities: []
+    files:
+      - apps/api/src/scripts/match-sim.ts
+      - apps/api/src/scripts/seed-demo.ts
+    endpoints:
+      - GET /api/v1/matches/demo-m3
+      - GET /api/v1/matches/demo-m3/state
+      - POST /api/v1/matches/demo-m3/deliveries
+    entities:
+      - deliveries
+      - match_events
+      - playing_xi
     unitTests: []
     integrationTests: []
     e2eTests: []
@@ -3526,9 +3551,13 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
-    endpoints: []
-    entities: []
+    files:
+      - apps/api/src/scripts/match-sim.ts
+    endpoints:
+      - GET /api/v1/matches/demo-m1
+      - GET /api/v1/matches/demo-m2
+    entities:
+      - match_results
     unitTests: []
     integrationTests: []
     e2eTests: []
@@ -3544,7 +3573,8 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files:
+      - README.md
     endpoints: []
     entities: []
     unitTests: []
@@ -3562,9 +3592,11 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files:
+      - apps/api/src/scripts/seed-demo.ts
     endpoints: []
-    entities: []
+    entities:
+      - demo-*
     unitTests: []
     integrationTests: []
     e2eTests: []

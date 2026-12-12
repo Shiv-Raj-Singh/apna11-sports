@@ -1,0 +1,75 @@
+# Product Owner Decision Log
+
+Append-only record of PO decisions. Every spec approval, scope change and
+rule confirmation lands here with rationale. Format:
+
+```
+### D-NNN — <date> — <title>
+Decision: what was decided.
+Context: why it came up.
+Rationale: why this option.
+Affects: requirement IDs / specs / ADRs touched.
+```
+
+---
+
+### D-001 — 2026-12-12 — Operating model
+
+Decision: Solo-maintainer; PO is final approver. Personas run in
+sequential Devin sessions, manually triggered. Handoffs record
+requirement IDs + spec commit + implementation PR commit. PR changes
+after QA → rerun affected tests on the new commit.
+Affects: workflows/persona-handoff.md, all skills.
+
+### D-002 — 2026-12-12 — Approval mechanism
+
+Decision: spec frontmatter `status: Approved` + commit = approval;
+rationale recorded here. Phase-1 specs stay Proposed/Open Question.
+Affects: requirements-standard.md, all specs.
+
+### D-003 — 2026-12-12 — MVP scope
+
+Decision: approved MVP list in `specs/product/mvp-scope.md`; auction
+optional; payments/notifications/native/multi-sport deferred.
+Affects: PRD §3, backlog.
+
+### D-004 — 2026-12-12 — Single tournament focus, multi-tenant model
+
+Decision: first UX = one organizer/tournament/village; schema keeps
+series/village/season scoping.
+Affects: TOURNAMENT-*, AUTH scoping.
+
+### D-005 — 2026-12-12 — One active scorer with reassignment
+
+Decision: exactly one authorized scorer per match; organizer may reassign
+with audited handoff; concurrent scoring = future.
+Affects: AUTH-014, SCORE-004, MATCH-005.
+
+### D-006 — 2026-12-12 — Offline scope split (L1 now, L2 Phase 2)
+
+Decision: MVP = crash recovery + pending/confirmed visibility + idempotent
+retries; full offline sync deferred. PO to flag venue connectivity risk
+before first tournament.
+Affects: SCORE-005/012/013, offline-sync.md.
+
+### D-007 — 2026-12-12 — Tech stack baseline
+
+Decision: approved stack per ADR-0001..0005 (pnpm/Turborepo monorepo,
+NestJS modular monolith, Next.js PWA, Postgres+Prisma, Socket.IO
+single-process). AWS hosting options compared; choice deferred.
+Fixed OTP dev-only; Redis deferred.
+Affects: ADR-0001..0005, deployment-strategy.
+
+### D-008 — 2026-12-12 — Tennis-ball default profile
+
+Decision: tennis-ball cricket is the default rules profile; concrete
+values (overs, LBW, no-ball, free hit) remain Open Questions until PO
+confirms actual tournament rules; DLS out of MVP; rain → split points
+or replay (proposed options).
+Affects: RULE-002, RULE-009, POINTS-003, open-questions.md.
+
+### D-009 — 2026-12-12 — Player onboarding & language
+
+Decision: player self-registration via OTP + organizer approval; English
+UI with i18n-ready architecture; Hindi Phase 2.
+Affects: AUTH-001, PLAYER-003/004, NFR-008.

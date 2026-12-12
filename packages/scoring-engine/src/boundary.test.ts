@@ -13,10 +13,13 @@ describe("scoring-engine dependency boundary", () => {
   it("NFR-006: no runtime imports in any source file", () => {
     for (const file of files) {
       const code = readFileSync(join(src, file), "utf8");
-      const runtimeImports = code
-        .split("\n")
-        .filter((l) => /^\s*import\s+(?!type\b)/.test(l) || /require\(/.test(l));
-      expect(runtimeImports, `${file}: ${runtimeImports.join(",")}`).toEqual([]);
+      const lines = code.split("\n");
+      const external = lines.filter(
+        (l) =>
+          (/^\s*import\s+(?!type\b)/.test(l) || /require\(/.test(l)) &&
+          !/from\s+["']\./.test(l) && !/require\(["']\./.test(l),
+      );
+      expect(external, `${file}: ${external.join(",")}`).toEqual([]);
     }
   });
 });

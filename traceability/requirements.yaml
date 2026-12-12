@@ -1230,13 +1230,26 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files: &id001
+    - packages/scoring-engine/src/types.ts
+    - packages/scoring-engine/src/engine.ts
+    - packages/scoring-engine/src/lifecycle.ts
+    - packages/scoring-engine/src/replay.ts
+    - packages/scoring-engine/src/derive.ts
+    - packages/scoring-engine/src/profile.ts
+    - packages/scoring-engine/src/errors.ts
     endpoints: []
     entities: []
-    unitTests: []
+    unitTests: &id002
+    - packages/scoring-engine/src/engine.test.ts
+    - packages/scoring-engine/src/edge-cases.test.ts
+    - packages/scoring-engine/src/innings.test.ts
+    - packages/scoring-engine/src/boundary.test.ts
+    - packages/scoring-engine/src/index.test.ts
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-2-scoring-engine
     qaSignoff: null
     review: null
     release: null
@@ -1248,13 +1261,14 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files: *id001
     endpoints: []
     entities: []
-    unitTests: []
+    unitTests: *id002
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-2-scoring-engine
     qaSignoff: null
     review: null
     release: null
@@ -1266,13 +1280,14 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files: *id001
     endpoints: []
     entities: []
-    unitTests: []
+    unitTests: *id002
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-2-scoring-engine
     qaSignoff: null
     review: null
     release: null
@@ -1284,13 +1299,14 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files: *id001
     endpoints: []
     entities: []
-    unitTests: []
+    unitTests: *id002
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-2-scoring-engine
     qaSignoff: null
     review: null
     release: null
@@ -1302,13 +1318,14 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files: *id001
     endpoints: []
     entities: []
-    unitTests: []
+    unitTests: *id002
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-2-scoring-engine
     qaSignoff: null
     review: null
     release: null
@@ -1320,13 +1337,14 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files: *id001
     endpoints: []
     entities: []
-    unitTests: []
+    unitTests: *id002
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-2-scoring-engine
     qaSignoff: null
     review: null
     release: null
@@ -1338,13 +1356,14 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files: *id001
     endpoints: []
     entities: []
-    unitTests: []
+    unitTests: *id002
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-2-scoring-engine
     qaSignoff: null
     review: null
     release: null
@@ -1410,13 +1429,14 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files: *id001
     endpoints: []
     entities: []
-    unitTests: []
+    unitTests: *id002
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-2-scoring-engine
     qaSignoff: null
     review: null
     release: null
@@ -1428,13 +1448,14 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files: *id001
     endpoints: []
     entities: []
-    unitTests: []
+    unitTests: *id002
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-2-scoring-engine
     qaSignoff: null
     review: null
     release: null
@@ -1446,13 +1467,14 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files: *id001
     endpoints: []
     entities: []
-    unitTests: []
+    unitTests: *id002
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-2-scoring-engine
     qaSignoff: null
     review: null
     release: null
@@ -1698,13 +1720,14 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files: *id001
     endpoints: []
     entities: []
-    unitTests: []
+    unitTests: *id002
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-2-scoring-engine
     qaSignoff: null
     review: null
     release: null
@@ -1788,13 +1811,14 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files: *id001
     endpoints: []
     entities: []
-    unitTests: []
+    unitTests: *id002
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-2-scoring-engine
     qaSignoff: null
     review: null
     release: null
@@ -1806,13 +1830,14 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files: *id001
     endpoints: []
     entities: []
-    unitTests: []
+    unitTests: *id002
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-2-scoring-engine
     qaSignoff: null
     review: null
     release: null
@@ -1824,13 +1849,14 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files: *id001
     endpoints: []
     entities: []
-    unitTests: []
+    unitTests: *id002
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-2-scoring-engine
     qaSignoff: null
     review: null
     release: null
@@ -1842,13 +1868,14 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files: *id001
     endpoints: []
     entities: []
-    unitTests: []
+    unitTests: *id002
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-2-scoring-engine
     qaSignoff: null
     review: null
     release: null
@@ -2022,13 +2049,14 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files: *id001
     endpoints: []
     entities: []
-    unitTests: []
+    unitTests: *id002
     integrationTests: []
     e2eTests: []
-    prs: []
+    prs:
+    - feat/epic-2-scoring-engine
     qaSignoff: null
     review: null
     release: null

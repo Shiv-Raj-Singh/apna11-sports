@@ -32,6 +32,9 @@ function sweep(windowMs: number) {
 export function rateLimit(opts: RateLimitOptions) {
   const keyFn = opts.key ?? ((req: Request) => req.ip ?? "unknown");
   return (req: Request, res: Response, next: NextFunction) => {
+    // CORS preflight is not a write — throttling it would block the real
+    // request even when the client is under the limit.
+    if (req.method === "OPTIONS") return next();
     sweep(opts.windowMs);
     const key = keyFn(req);
     const now = Date.now();

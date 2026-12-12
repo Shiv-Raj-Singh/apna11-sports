@@ -17,6 +17,12 @@ async function bootstrap() {
   const app = await NestFactory.create(AppModule);
   app.setGlobalPrefix("api/v1");
   app.use(cookieParser());
+  // CORS before the limiters — a throttled request must still carry
+  // Access-Control headers or the browser hides the real status.
+  app.enableCors({
+    origin: process.env.WEB_ORIGIN ?? "http://localhost:3000",
+    credentials: true,
+  });
   // LOG-002: traceId on every request before any route handling
   app.use(requestContext);
   // SEC-004: write endpoints rate limited; OTP gets a stricter per-IP cap
@@ -39,10 +45,6 @@ async function bootstrap() {
     }),
   );
   app.useGlobalFilters(new DomainErrorFilter());
-  app.enableCors({
-    origin: process.env.WEB_ORIGIN ?? "http://localhost:3000",
-    credentials: true,
-  });
   const port = Number(process.env.PORT ?? 4000);
   await app.listen(port);
 }

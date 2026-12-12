@@ -108,6 +108,19 @@ describe("MatchLifecycleService (MATCH-001/003/004/006/007)", () => {
     expect(db.auditEvent.rows.at(-1)!.action).toBe("match.reopened");
   });
 
+  it("approve with non-participant winner rejected; draft match 404s publicly", async () => {
+    const db = prismaMock();
+    await seed(db);
+    const svc = setup(db);
+    await db.match.update({ where: { id: "m1" }, data: { status: "completed" } });
+    await svc.computeResult("admin", "m1");
+    await expect(svc.approveResult("admin", "m1", "stranger-team")).rejects.toThrow();
+    await expect(svc.getPublic("m1")).rejects.toThrow(); // unpublished draft invisible (FIXTURE-002)
+    await db.match.update({ where: { id: "m1" }, data: { publishedAt: new Date() } });
+    const pub = await svc.getPublic("m1");
+    expect(pub.id).toBe("m1");
+  });
+
   it("illegal transitions rejected (MATCH-003)", async () => {
     const db = prismaMock();
     await seed(db);

@@ -148,6 +148,9 @@ export class MatchLifecycleService {
     const result = await this.prisma.matchResult.findUnique({ where: { matchId } });
     if (!result) throw Errors.validationFailed(["compute the provisional result first"]);
     if (result.status === "approved") throw Errors.validationFailed(["result already approved"]);
+    if (winnerId !== undefined && winnerId !== m.teamAId && winnerId !== m.teamBId) {
+      throw Errors.validationFailed(["winner must be one of the two teams"]);
+    }
     const loserId = winnerId ? (winnerId === m.teamAId ? m.teamBId : m.teamAId) : null;
     const approved = await this.prisma.matchResult.update({
       where: { matchId },
@@ -191,7 +194,8 @@ export class MatchLifecycleService {
       where: { id: matchId },
       include: { teamA: true, teamB: true, venue: true, result: true },
     });
-    if (!m) throw Errors.notFound("match");
+    // unpublished fixtures stay draft-invisible (FIXTURE-002), id-known or not
+    if (!m || m.publishedAt === null) throw Errors.notFound("match");
     const xi = await this.prisma.playingXi.findMany({ where: { matchId } });
     return { ...publicMatch(m), toss: m.tossWinnerId ? { winnerId: m.tossWinnerId, decision: m.tossDecision } : null, xiCount: xi.length };
   }

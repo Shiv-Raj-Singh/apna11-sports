@@ -2,7 +2,7 @@
 spec: SPEC-UX
 title: UI/UX Specifications
 version: 0.1.0
-status: Proposed
+status: Approved
 owner: Shiv Raj Singh
 last-reviewed: 2026-12-12
 domains: [UX]
@@ -28,7 +28,7 @@ Android, unstable networks, low software literacy (see
 ## Requirements
 
 ### UX-001 — Scoring screen (highest-stakes UI)
-- **Status:** Proposed | **Priority:** P0 | **Class:** Confirmed
+- **Status:** Approved | **Priority:** P0 | **Class:** Confirmed
 - **Business rules:**
   1. One-handed operation: primary action (record ball) reachable
      bottom-third of screen.
@@ -43,39 +43,39 @@ Android, unstable networks, low software literacy (see
     within 3 s they see confirmed OR a visible pending indicator.
 
 ### UX-002 — Public match view
-- **Status:** Proposed | **Priority:** P0 | **Class:** Confirmed
+- **Status:** Approved | **Priority:** P0 | **Class:** Confirmed
 - Score-first layout (score > overs > batsmen/bowler > recent balls);
   auto-updating without pull-to-refresh; "reconnecting" state shown,
   never stale-silent (realtime spec).
 
 ### UX-003 — Public pages, low bandwidth
-- **Status:** Proposed | **Priority:** P0 | **Class:** Confirmed
+- **Status:** Approved | **Priority:** P0 | **Class:** Confirmed
 - Server-rendered, ETag-cacheable, ≤50 KB scorecard payload (NFR-003);
   no autoplay media; images lazy-loaded and compressed.
 
 ### UX-004 — Navigation
-- **Status:** Proposed | **Priority:** P1 | **Class:** Proposed
+- **Status:** Approved | **Priority:** P1 | **Class:** Proposed
 - ≤3 taps from home to: live match, points table, a team's fixtures.
   Bottom-nav on mobile; back button never traps.
 
 ### UX-005 — Forms (registration, team/tournament setup)
-- **Status:** Proposed | **Priority:** P0 | **Class:** Confirmed
+- **Status:** Approved | **Priority:** P0 | **Class:** Confirmed
 - One question per screen-section; inline validation on blur;
   errors cite the field in plain language; progress preserved on
   navigation loss (draft state).
 
 ### UX-006 — Accessibility
-- **Status:** Proposed | **Priority:** P1 | **Class:** Confirmed
+- **Status:** Approved | **Priority:** P1 | **Class:** Confirmed
 - WCAG AA targets on public pages: contrast, focus order, labels,
   keyboard navigation; axe-checked in E2E (test-strategy).
 
 ### UX-007 — Loading & empty states
-- **Status:** Proposed | **Priority:** P1 | **Class:** Proposed
+- **Status:** Approved | **Priority:** P1 | **Class:** Proposed
 - Every async surface shows loading skeleton or explicit empty state —
   never a blank screen; error states offer retry.
 
 ### UX-008 — Language & readability
-- **Status:** Proposed | **Priority:** P1 | **Class:** Confirmed
+- **Status:** Approved | **Priority:** P1 | **Class:** Confirmed
 - Plain short English (Hindi-ready strings); cricket terms used
   consistently per glossary; numbers formatted per locale.
 

@@ -2,7 +2,7 @@
 spec: SPEC-API
 title: API Design & Initial Contract Surface
 version: 0.1.0
-status: Proposed
+status: Approved
 owner: Shiv Raj Singh
 last-reviewed: 2026-12-12
 ---

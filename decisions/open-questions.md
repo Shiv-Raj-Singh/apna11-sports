@@ -1,5 +1,9 @@
 # Open Questions — Consolidated PO Decision List
 
+> **2026-12-12 (D-014): PO approved the spec set — every proposed answer
+> below is CONFIRMED unless noted.** Items remain listed here as the
+> record of what was decided; truly-new questions append below.
+
 Everything needing a Product Owner decision, consolidated. Each links to
 its spec and carries our recommendation. Answering = reply + we update
 the spec + log it in DECISION_LOG.md.

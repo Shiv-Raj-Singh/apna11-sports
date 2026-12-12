@@ -2,7 +2,7 @@
 spec: SPEC-FEES
 title: Fees & Pricing Layer
 version: 0.1.0
-status: Proposed
+status: Approved
 owner: Shiv Raj Singh
 last-reviewed: 2026-12-12
 domains: [FEE]
@@ -16,7 +16,7 @@ swap, not a rebuild. **MVP: catalog + config exist; collection is OFF.**
 ## Requirements
 
 ### FEE-001 — Configurable fee catalog
-- **Status:** Proposed | **Priority:** P1 | **Class:** Confirmed
+- **Status:** Approved | **Priority:** P1 | **Class:** Confirmed
 - **Description:** every chargeable action has a configurable price,
   stored per tournament (organizer-adjustable within platform bounds),
   with a platform default. Currency: INR; integer paise internally.
@@ -25,7 +25,7 @@ swap, not a rebuild. **MVP: catalog + config exist; collection is OFF.**
   2. Price changes apply to future actions only (no retroactive fees).
 
 ### FEE-002 — Placeholder pricing (launch catalog)
-- **Status:** Proposed | **Priority:** P1 | **Class:** Proposed
+- **Status:** Approved | **Priority:** P1 | **Class:** Proposed
 - Deliberately cheap placeholders (D-012) — real pricing decided later:
 
 | Feature | Default fee |
@@ -40,14 +40,14 @@ swap, not a rebuild. **MVP: catalog + config exist; collection is OFF.**
   and at what price before any collection is enabled.
 
 ### FEE-003 — Collection disabled in MVP
-- **Status:** Proposed | **Priority:** P0 | **Class:** Confirmed
+- **Status:** Approved | **Priority:** P0 | **Class:** Confirmed
 - No payment gateway in MVP. The catalog exists in data + config; actions
   carry a `feeStatus` (`notApplicable | pending | waived | paid`) that
   stays `notApplicable`/manual until a gateway lands. Organizer may mark
   `waived`/`paid` manually (covers cash-on-ground reality, audited).
 
 ### FEE-004 — Payment-record model (gateway-ready)
-- **Status:** Proposed | **Priority:** P1 | **Class:** Proposed
+- **Status:** Approved | **Priority:** P1 | **Class:** Proposed
 - A `payments` record per fee action: action type, actor, tournament,
   amount, status, provider, provider_ref, audit trail — the shape a
   gateway will populate later. MVP writes manual-status records only.
@@ -59,7 +59,7 @@ swap, not a rebuild. **MVP: catalog + config exist; collection is OFF.**
   zero domain rework. Details: [future-modules](future-modules.md).
 
 ### FEE-006 — Free-tier boundary
-- **Status:** Proposed | **Priority:** P0 | **Class:** Confirmed
+- **Status:** Approved | **Priority:** P0 | **Class:** Confirmed
 - Public viewing, scorecards, tables, profiles and all PUBLIC-*
   functionality can never be gated by fees — hard rule (SEC-002 public
   surface stays open).

@@ -121,3 +121,23 @@ the constraint that EVERY parameter is configurable per tournament/
 organizer. Default is a starting point, never a lock.
 Affects: RULE-002 (all rows now Confirmed/configurable); OQ-RULE-01
 resolved except manual-extras entry mechanics.
+
+### D-014 — 2026-12-12 — PO approves the specification set
+
+Decision: all specifications and requirements approved. Every `Proposed`
+default and open-question proposal stands as confirmed:
+- ₹0 stack (OQ-OPS-01): Vercel Hobby + Render Free + Neon Free
+- Assisted OTP via organizer (OQ-OPS-02)
+- Photo storage: Cloudflare R2 free (OQ-OPS-03)
+- Fees: placeholder catalog (OQ-FEE-01); fee recipient + blocking
+  semantics decided when collection enables (OQ-FEE-02/03 stay parked)
+- Manual extras entry: dedicated manual-correction entry with audit
+  note (keeps extras honest on the scorecard; OQ-RULE-01 final item)
+- All remaining OQs (AUTH/PLAYER/TEAM/FIXTURE/POINTS/SCORE/STAT/RES/API/
+  TOURNAMENT): proposed answers confirmed
+- Tie/washout policy (OQ-RULE-02, OQ-POINTS-01): tournament-configurable,
+  default seeding-advance for knockout washouts
+Future Enhancement items (auction, last-man, gateway, rankings) remain
+class FE — approved designs, not MVP scope.
+Affects: every requirement (155 Approved, 10 parked FE); all spec
+frontmatter → Approved.

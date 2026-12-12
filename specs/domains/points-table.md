@@ -2,7 +2,7 @@
 spec: SPEC-POINTS
 title: Points Table
 version: 0.1.0
-status: Proposed
+status: Approved
 owner: Shiv Raj Singh
 last-reviewed: 2026-12-12
 domains: [POINTS]
@@ -15,25 +15,25 @@ Applies to league/round-robin stages. Recomputed on result approval.
 ## Requirements
 
 ### POINTS-001 — Table columns
-- **Status:** Proposed | **Priority:** P0 | **Class:** Confirmed
+- **Status:** Approved | **Priority:** P0 | **Class:** Confirmed
 - Played, Won, Lost, Tied, No Result, Points, NRR. Sorted by points,
   then NRR, then tie-breakers (POINTS-005).
 
 ### POINTS-002 — Configurable points
-- **Status:** Proposed | **Priority:** P0 | **Class:** Confirmed
+- **Status:** Approved | **Priority:** P0 | **Class:** Confirmed
 - Tournament config: `winPts` (default 2), `tiePts` (1), `noResultPts`
   (1), `lossPts` (0). Stored on the tournament; changing mid-tournament
   recomputes the whole table (audited).
 
 ### POINTS-003 — No-result / abandoned handling
-- **Status:** Proposed | **Priority:** P0 | **Class:** Confirmed
+- **Status:** Approved | **Priority:** P0 | **Class:** Confirmed
 - Abandoned (no play) and no-result (insufficient play, RULE-009) award
   `noResultPts` each. **Open Question** OQ-POINTS-01: for knockout no
   results — replay or advance-by-seeding? (Proposed: tournament config
   chooses; default seeding-advance.)
 
 ### POINTS-004 — Net Run Rate
-- **Status:** Proposed | **Priority:** P0 | **Class:** Confirmed
+- **Status:** Approved | **Priority:** P0 | **Class:** Confirmed
 - `NRR = (runs scored / overs faced) − (runs conceded / overs bowled)`,
   aggregated across all league matches, overs in balls.
 - **Business rules (standard cricket convention):**
@@ -43,13 +43,13 @@ Applies to league/round-robin stages. Recomputed on result approval.
 - Displayed to 3 decimals, half-up.
 
 ### POINTS-005 — Tie-breaking order
-- **Status:** Proposed | **Priority:** P0 | **Class:** Proposed
+- **Status:** Approved | **Priority:** P0 | **Class:** Proposed
 - Default order: points → NRR → head-to-head → most wins →
   tournament-configured fallback (seed/draw of lots recorded in audit).
   **Open Question** OQ-POINTS-02: confirm order for the first tournament.
 
 ### POINTS-006 — Qualification
-- **Status:** Proposed | **Priority:** P0 | **Class:** Confirmed
+- **Status:** Approved | **Priority:** P0 | **Class:** Confirmed
 - Tournament config: top-N advance to knockout; qualified teams marked on
   table; seeds feed FIXTURE-007 bracket propagation.
 

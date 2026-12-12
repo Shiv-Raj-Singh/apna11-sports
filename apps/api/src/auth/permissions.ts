@@ -1,5 +1,6 @@
 import { Injectable } from "@nestjs/common";
 import { PrismaService } from "../prisma/prisma.service";
+import { Errors } from "../common/domain-error";
 
 export type ScopeType = "global" | "tournament" | "team" | "match" | "self";
 export type Role =
@@ -85,4 +86,21 @@ export class PermissionService {
       select: { role: true, scopeType: true, scopeId: true },
     });
   }
+}
+
+/** Throws forbidden unless actor holds `action` at `scopeType:scopeId`
+ * (or is a global superAdmin). Shared by domain services that resolve
+ * scope server-side rather than via the route guard. */
+export async function assertPermission(
+  perms: PermissionService,
+  userId: string,
+  action: string,
+  scopeType: ScopeType,
+  scopeId: string,
+): Promise<void> {
+  const grants = await perms.grantsFor(userId);
+  const ok =
+    grants.some((g) => g.role === "superAdmin" && g.scopeType === "global") ||
+    hasPermission(grants, action, scopeType, scopeId);
+  if (!ok) throw Errors.forbidden();
 }

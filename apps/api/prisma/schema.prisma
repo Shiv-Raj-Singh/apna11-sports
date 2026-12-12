@@ -86,6 +86,7 @@ model PlayerProfile {
   battingStyle String?  @map("batting_style")
   bowlingStyle String?  @map("bowling_style")
   category     String?  // batsman | bowler | allrounder | keeper
+  bio          String?
   dob          DateTime?
   createdAt    DateTime @default(now()) @map("created_at")
   updatedAt    DateTime @updatedAt @map("updated_at")
@@ -139,7 +140,17 @@ model Tournament {
   seriesId       String?  @map("series_id")
   name           String
   season         String?
-  status         String   @default("draft") // draft | open | live | completed
+  status         String   @default("draft") // draft|registration|scheduled|live|completed|archived
+  village        String?
+  description    String?
+  rulesText      String?  @map("rules_text")
+  eligibilityText String? @map("eligibility_text")
+  startDate      DateTime? @map("start_date")
+  endDate        DateTime? @map("end_date")
+  playerRegOpenAt  DateTime? @map("player_reg_open_at")
+  playerRegCloseAt DateTime? @map("player_reg_close_at")
+  teamRegOpenAt    DateTime? @map("team_reg_open_at")
+  teamRegCloseAt   DateTime? @map("team_reg_close_at")
   rulesProfileId String   @map("rules_profile_id")
   config         Json?    // squad size, points, format — RULE-002/TOURNAMENT-*
   createdAt      DateTime @default(now()) @map("created_at")
@@ -173,8 +184,10 @@ model TournamentRegistration {
   id           String   @id @default(uuid())
   tournamentId String   @map("tournament_id")
   playerId     String   @map("player_id")
-  status       String   @default("pending") // pending | approved | rejected
+  status       String   @default("pending") // pending|approved|rejected|withdrawn
   reason       String?
+  availability      String  @default("available") // available|unavailable|injured (PLAYER-005)
+  availabilityNote  String? @map("availability_note")
   createdAt    DateTime @default(now()) @map("created_at")
   updatedAt    DateTime @updatedAt @map("updated_at")
 
@@ -191,6 +204,9 @@ model Team {
   name         String
   code         String
   logoUrl      String?  @map("logo_url")
+  status       String   @default("pending") // pending|approved|rejected|withdrawn (TEAM-002)
+  village      String?
+  feeStatus    String   @default("unpaid") @map("fee_status") // OQ-TOURNAMENT-01
   ownerId      String?  @map("owner_id")
   createdAt    DateTime @default(now()) @map("created_at")
   updatedAt    DateTime @updatedAt @map("updated_at")
@@ -211,6 +227,7 @@ model SquadMember {
   teamId    String   @map("team_id")
   playerId  String   @map("player_id")
   jerseyNo  Int?     @map("jersey_no")
+  jerseyName String?  @map("jersey_name")
   status    String   @default("active") // active | withdrawn
   createdAt DateTime @default(now()) @map("created_at")
 

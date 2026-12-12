@@ -29,3 +29,11 @@ related-specs: [SPEC-OFFLINE, SPEC-DEPLOY]
 - **Automation is design-stage.** Persona triggering is manual; the
   GitHub Actions/Devin-API sync is specified, not operational
   (`workflows/spec-sync.md`).
+
+## DEF-001 — PWA install incomplete (open)
+
+NFR-004 requires manifest + service worker + offline shell; Epic 0
+shipped manifest only. Browsers will not offer "install" until a
+service worker registers, and no offline shell exists. Routed to the
+offline-sync / PWA hardening epic — must land before any offline or
+installability claim is made to users. Owner: Arjun when epic scheduled.

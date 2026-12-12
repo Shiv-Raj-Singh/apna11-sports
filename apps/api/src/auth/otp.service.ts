@@ -59,11 +59,14 @@ export class OtpService {
     const devFixed = isDev ? process.env.OTP_DEV_CODE : undefined;
     const code = devFixed ?? String(randomInt(0, 1_000_000)).padStart(6, "0");
 
+    const assisted = this.sender.channel === "assisted";
     const challenge = await this.prisma.otpChallenge.create({
       data: {
         phoneHash,
         codeHash: this.codeHash(phone, code),
         expiresAt: new Date(now + OTP_TTL_MS),
+        // assisted mode only: organizer sees phone + code to relay (AUTH-001)
+        ...(assisted ? { assistPhone: phone, assistCode: code } : {}),
       },
     });
 
@@ -109,7 +112,7 @@ export class OtpService {
 
     await this.prisma.otpChallenge.update({
       where: { id: challenge.id },
-      data: { usedAt: new Date() },
+      data: { usedAt: new Date(), assistCode: null }, // burn the displayed code
     });
     this.logger.log(JSON.stringify({ event: "otp.verified", phoneHash }));
     return true;
@@ -121,7 +124,7 @@ export class OtpService {
       where: { usedAt: null, expiresAt: { gt: new Date() } },
       orderBy: { createdAt: "desc" },
       take: limit,
-      select: { id: true, phoneHash: true, expiresAt: true, createdAt: true },
+      select: { id: true, assistPhone: true, assistCode: true, expiresAt: true, createdAt: true },
     });
   }
 }

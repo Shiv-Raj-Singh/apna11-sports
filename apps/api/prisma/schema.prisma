@@ -56,6 +56,8 @@ model OtpChallenge {
   expiresAt DateTime  @map("expires_at")
   attempts  Int       @default(0)
   usedAt    DateTime? @map("used_at")
+  assistPhone String?  @map("assist_phone") // assisted-OTP only (AUTH-001/OQ-OPS-02)
+  assistCode  String?  @map("assist_code")  // cleared on burn
   createdAt DateTime  @default(now()) @map("created_at")
 
   @@index([phoneHash])

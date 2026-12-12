@@ -8,6 +8,9 @@ import { DomainErrorFilter } from "./common/domain-error.filter";
 import { Errors } from "./common/domain-error";
 
 async function bootstrap() {
+  if (process.env.NODE_ENV === "production" && !process.env.JWT_SECRET) {
+    throw new Error("JWT_SECRET must be set in production");
+  }
   const app = await NestFactory.create(AppModule);
   app.setGlobalPrefix("api/v1");
   app.use(cookieParser());

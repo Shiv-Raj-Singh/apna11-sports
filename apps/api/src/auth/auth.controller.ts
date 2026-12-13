@@ -75,6 +75,24 @@ const COOKIE_OPTS = {
   path: "/",
 };
 
+/** AUTH-019.3: wrong-password throttle per identifier+IP. */
+const pwFails = new Map<string, { count: number; resetAt: number }>();
+function pwThrottleKey(identifier: string, ip: string) {
+  return `${identifier.toLowerCase()}:${ip}`;
+}
+function pwCheck(identifier: string, ip: string): boolean {
+  const e = pwFails.get(pwThrottleKey(identifier, ip));
+  return !e || e.count < 10 || Date.now() > e.resetAt;
+}
+function pwFail(identifier: string, ip: string) {
+  const k = pwThrottleKey(identifier, ip);
+  const e = pwFails.get(k);
+  pwFails.set(k, {
+    count: (e && Date.now() <= e.resetAt ? e.count : 0) + 1,
+    resetAt: Date.now() + 10 * 60 * 1000,
+  });
+}
+
 const PAID_ROLE_FEES: Record<string, number> = {
   player: 200, // ₹2 (FEE-002)
   organizer: 500, // ₹5 incl. tournament capability (FEE-002/009)
@@ -261,15 +279,23 @@ export class AuthController {
 
   @Post("login")
   @HttpCode(200)
-  async login(@Body() dto: PasswordLoginDto, @Res({ passthrough: true }) res: Response) {
+  async login(
+    @Body() dto: PasswordLoginDto,
+    @Res({ passthrough: true }) res: Response,
+    @Req() req: AuthedRequest,
+  ) {
     const id = dto.identifier.trim();
+    const ip = req.ip ?? "unknown";
+    if (!pwCheck(id, ip)) throw Errors.otpRateLimited();
     const isEmail = id.includes("@");
     const user = await this.prisma.user.findFirst({
       where: isEmail ? { email: id.toLowerCase() } : { phone: normalizePhone(id) },
     });
     if (!user || !user.passwordHash || !(await bcrypt.compare(dto.password, user.passwordHash))) {
+      pwFail(id, ip);
       throw Errors.badCredentials(); // generic — no enumeration (AUTH-019.3)
     }
+    pwFails.delete(pwThrottleKey(id, ip));
     this.gateStatus(user.status);
     await this.issueSession(res, user.id);
     return {

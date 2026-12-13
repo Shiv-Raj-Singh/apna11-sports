@@ -15,6 +15,8 @@ async function bootstrap() {
     throw new Error("JWT_SECRET must be set in production");
   }
   const app = await NestFactory.create(AppModule);
+  // ANLY-001: real client IP sits in X-Forwarded-For behind Render/Vercel
+  app.getHttpAdapter().getInstance().set("trust proxy", true);
   app.setGlobalPrefix("api/v1");
   app.use(cookieParser());
   // CORS before the limiters — a throttled request must still carry

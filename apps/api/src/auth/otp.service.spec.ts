@@ -58,7 +58,7 @@ describe("OtpService (AUTH-001/018/020/021)", () => {
     const db = prismaMock();
     const s = senders();
     const res = await service(db, s).request("+919876543210");
-    expect(res.delivery).toBe("organizer");
+    expect(res.delivery).toBe("assisted");
     expect(res.devCode).toBeUndefined();
     const c = db.otpChallenge.rows[0]!;
     expect(c.channel).toBe("assisted");
@@ -89,7 +89,7 @@ describe("OtpService (AUTH-001/018/020/021)", () => {
       data: { phoneHash: hash("+910"), codeHash: "x", channel: "firebase", expiresAt: new Date() },
     });
     const res = await service(db, s).request("+919876543210");
-    expect(res.delivery).toBe("organizer");
+    expect(res.delivery).toBe("assisted");
     expect(s.firebase.send).not.toHaveBeenCalled();
   });
 
@@ -100,7 +100,7 @@ describe("OtpService (AUTH-001/018/020/021)", () => {
     s.firebase.enabled = vi.fn().mockReturnValue(true);
     s.firebase.send = vi.fn().mockRejectedValue(new Error("provider down"));
     const res = await service(db, s).request("+919876543210");
-    expect(res.delivery).toBe("organizer");
+    expect(res.delivery).toBe("assisted");
     expect(db.otpChallenge.rows[0]!.channel).toBe("assisted");
   });
 
@@ -205,6 +205,6 @@ describe("OtpService (AUTH-001/018/020/021)", () => {
     });
     const rows = await service(db, senders()).pendingChallenges();
     expect(rows).toHaveLength(1);
-    expect(rows[0]!.assistPhone).toBe("+911");
+    expect(rows[0]!.assistPhone).toBe("•••+911"); // masked to last 4 (AUTH-023)
   });
 });

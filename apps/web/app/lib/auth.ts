@@ -94,7 +94,7 @@ export interface OtpRequestResult {
   next?: string;
   challengeId?: string;
   expiresInSec?: number;
-  delivery?: "sms" | "organizer" | "console" | "email";
+  delivery?: "sms" | "assisted" | "console" | "email";
   devCode?: string;
 }
 

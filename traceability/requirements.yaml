@@ -3758,7 +3758,7 @@
   priority: P0
   class: Confirmed
   dependsOn: [AUTH-001, FEE-007, FEE-008, ADMIN-002]
-  links: {files: ["apps/api/src/auth/auth.controller.ts","apps/web/app/register/page.tsx"], endpoints: ["POST /auth/register","POST /auth/register/verify","POST /auth/register/payment","POST /auth/register/status"], entities: ["users","otp_challenges","payment_requests"], unitTests: ["apps/api/src/auth/otp.service.spec.ts"], integrationTests: ["apps/api/src/test/auth.e2e.spec.ts"], e2eTests: [], prs: [], qaSignoff: null, review: null, release: null}
+  links: {files: ["apps/api/src/auth/auth.controller.ts","apps/web/app/register/page.tsx"], endpoints: ["POST /auth/register","POST /auth/register/verify","POST /auth/register/payment","POST /auth/register/status"], entities: ["users","otp_challenges","payment_requests"], unitTests: ["apps/api/src/auth/otp.service.spec.ts"], integrationTests: ["apps/api/src/test/auth.e2e.spec.ts"], e2eTests: ["apps/api/src/test/identity.e2e.spec.ts"], prs: [], qaSignoff: null, review: null, release: null}
 - id: AUTH-019
   title: Password sign-in (email or phone)
   spec: specs/domains/auth.md
@@ -3798,7 +3798,7 @@
   priority: P0
   class: Confirmed
   dependsOn: [FEE-004]
-  links: {files: ["apps/api/src/payments/payments.controller.ts","apps/web/app/register/page.tsx"], endpoints: ["POST /payments/phonepe/checkout (flagged off)"], entities: ["payment_requests.method"], unitTests: [], integrationTests: [], e2eTests: [], prs: [], qaSignoff: null, review: null, release: null}
+  links: {files: ["apps/api/src/payments/payments.controller.ts","apps/web/app/register/page.tsx"], endpoints: ["POST /payments/phonepe/checkout (flagged off)"], entities: ["payment_requests.method"], unitTests: [], integrationTests: ["apps/api/src/test/identity.e2e.spec.ts"], e2eTests: [], prs: [], qaSignoff: null, review: null, release: null}
 - id: FEE-008
   title: Payment request + approval queue
   spec: specs/domains/fees-pricing.md
@@ -3806,7 +3806,7 @@
   priority: P0
   class: Confirmed
   dependsOn: [FEE-007, ADMIN-006]
-  links: {files: ["apps/api/src/payments/payments.controller.ts","apps/api/src/admin/admin.service.ts"], endpoints: ["GET /payments/mine","POST /payments/request","GET /admin/payments","POST /admin/payments/:id/approve","POST /admin/payments/:id/reject"], entities: ["payment_requests"], unitTests: [], integrationTests: [], e2eTests: [], prs: [], qaSignoff: null, review: null, release: null}
+  links: {files: ["apps/api/src/payments/payments.controller.ts","apps/api/src/admin/admin.service.ts"], endpoints: ["GET /payments/mine","POST /payments/request","GET /admin/payments","POST /admin/payments/:id/approve","POST /admin/payments/:id/reject"], entities: ["payment_requests"], unitTests: [], integrationTests: ["apps/api/src/test/identity.e2e.spec.ts"], e2eTests: [], prs: [], qaSignoff: null, review: null, release: null}
 - id: FEE-009
   title: Tournament-creation capability folded into organizer fee
   spec: specs/domains/fees-pricing.md
@@ -3814,7 +3814,7 @@
   priority: P1
   class: Confirmed
   dependsOn: [FEE-002]
-  links: {files: ["apps/api/src/payments/payments.controller.ts"], endpoints: ["POST /payments/request"], entities: ["users.can_create_tournament"], unitTests: [], integrationTests: [], e2eTests: [], prs: [], qaSignoff: null, review: null, release: null}
+  links: {files: ["apps/api/src/payments/payments.controller.ts"], endpoints: ["POST /payments/request"], entities: ["users.can_create_tournament"], unitTests: [], integrationTests: ["apps/api/src/test/identity.e2e.spec.ts"], e2eTests: [], prs: [], qaSignoff: null, review: null, release: null}
 - id: ADMIN-001
   title: User management CRUD
   spec: specs/domains/admin-console.md
@@ -3822,7 +3822,7 @@
   priority: P0
   class: Confirmed
   dependsOn: [AUTH-013]
-  links: {files: ["apps/api/src/admin/admin.controller.ts","apps/web/app/admin/page.tsx"], endpoints: ["GET /admin/users","GET /admin/users/:id"], entities: ["users"], unitTests: [], integrationTests: [], e2eTests: [], prs: [], qaSignoff: null, review: null, release: null}
+  links: {files: ["apps/api/src/admin/admin.controller.ts","apps/web/app/admin/page.tsx"], endpoints: ["GET /admin/users","GET /admin/users/:id"], entities: ["users"], unitTests: [], integrationTests: ["apps/api/src/test/identity.e2e.spec.ts"], e2eTests: [], prs: [], qaSignoff: null, review: null, release: null}
 - id: ADMIN-002
   title: Suspend / activate / remove accounts
   spec: specs/domains/admin-console.md
@@ -3830,7 +3830,7 @@
   priority: P0
   class: Confirmed
   dependsOn: [AUTH-007, AUTH-015]
-  links: {files: ["apps/api/src/admin/admin.controller.ts"], endpoints: ["POST /admin/users"], entities: ["users","role_grants"], unitTests: [], integrationTests: [], e2eTests: [], prs: [], qaSignoff: null, review: null, release: null}
+  links: {files: ["apps/api/src/admin/admin.controller.ts"], endpoints: ["POST /admin/users"], entities: ["users","role_grants"], unitTests: [], integrationTests: ["apps/api/src/test/identity.e2e.spec.ts"], e2eTests: [], prs: [], qaSignoff: null, review: null, release: null}
 - id: ADMIN-003
   title: Role management
   spec: specs/domains/admin-console.md
@@ -3838,7 +3838,7 @@
   priority: P0
   class: Confirmed
   dependsOn: [AUTH-009, AUTH-013]
-  links: {files: ["apps/api/src/admin/admin.controller.ts"], endpoints: ["POST /admin/users/:id/status"], entities: ["users.status"], unitTests: [], integrationTests: [], e2eTests: [], prs: [], qaSignoff: null, review: null, release: null}
+  links: {files: ["apps/api/src/admin/admin.controller.ts"], endpoints: ["POST /admin/users/:id/status"], entities: ["users.status"], unitTests: [], integrationTests: ["apps/api/src/test/identity.e2e.spec.ts"], e2eTests: [], prs: [], qaSignoff: null, review: null, release: null}
 - id: ADMIN-004
   title: Password reset & share (must-change)
   spec: specs/domains/admin-console.md
@@ -3846,7 +3846,7 @@
   priority: P0
   class: Confirmed
   dependsOn: [AUTH-019]
-  links: {files: ["apps/api/src/admin/admin.service.ts","apps/web/app/change-password/page.tsx"], endpoints: ["POST /admin/users/:id/password","POST /auth/password/change"], entities: ["users.must_change_password"], unitTests: [], integrationTests: [], e2eTests: [], prs: [], qaSignoff: null, review: null, release: null}
+  links: {files: ["apps/api/src/admin/admin.service.ts","apps/web/app/change-password/page.tsx"], endpoints: ["POST /admin/users/:id/password","POST /auth/password/change"], entities: ["users.must_change_password"], unitTests: [], integrationTests: ["apps/api/src/test/identity.e2e.spec.ts"], e2eTests: [], prs: [], qaSignoff: null, review: null, release: null}
 - id: ADMIN-005
   title: Invites
   spec: specs/domains/admin-console.md
@@ -3854,7 +3854,7 @@
   priority: P1
   class: Confirmed
   dependsOn: [AUTH-018]
-  links: {files: ["apps/api/src/admin/admin.controller.ts"], endpoints: ["POST /admin/users/:id/roles","PATCH /admin/users/:id"], entities: ["role_grants"], unitTests: [], integrationTests: [], e2eTests: [], prs: [], qaSignoff: null, review: null, release: null}
+  links: {files: ["apps/api/src/admin/admin.controller.ts"], endpoints: ["POST /admin/users/:id/roles","PATCH /admin/users/:id"], entities: ["role_grants"], unitTests: [], integrationTests: ["apps/api/src/test/identity.e2e.spec.ts"], e2eTests: [], prs: [], qaSignoff: null, review: null, release: null}
 - id: ADMIN-006
   title: Approvals queue
   spec: specs/domains/admin-console.md
@@ -3862,7 +3862,7 @@
   priority: P0
   class: Confirmed
   dependsOn: [FEE-008]
-  links: {files: ["apps/api/src/admin/admin.controller.ts"], endpoints: ["GET /admin/payments","POST /admin/payments/:id/approve","POST /admin/payments/:id/reject"], entities: ["payment_requests"], unitTests: [], integrationTests: [], e2eTests: [], prs: [], qaSignoff: null, review: null, release: null}
+  links: {files: ["apps/api/src/admin/admin.controller.ts"], endpoints: ["GET /admin/payments","POST /admin/payments/:id/approve","POST /admin/payments/:id/reject"], entities: ["payment_requests"], unitTests: [], integrationTests: ["apps/api/src/test/identity.e2e.spec.ts"], e2eTests: [], prs: [], qaSignoff: null, review: null, release: null}
 - id: ADMIN-007
   title: Identity uniqueness (phone + email)
   spec: specs/domains/admin-console.md
@@ -3870,7 +3870,7 @@
   priority: P0
   class: Confirmed
   dependsOn: [AUTH-018]
-  links: {files: ["apps/api/src/admin/admin.controller.ts","apps/web/app/admin/page.tsx"], endpoints: ["GET /admin/visitors"], entities: ["visitor_logs"], unitTests: [], integrationTests: [], e2eTests: [], prs: [], qaSignoff: null, review: null, release: null}
+  links: {files: ["apps/api/src/admin/admin.controller.ts","apps/web/app/admin/page.tsx"], endpoints: ["GET /admin/visitors"], entities: ["visitor_logs"], unitTests: [], integrationTests: ["apps/api/src/test/identity.e2e.spec.ts"], e2eTests: [], prs: [], qaSignoff: null, review: null, release: null}
 - id: ANLY-001
   title: Visitor logging
   spec: specs/domains/admin-console.md
@@ -3878,7 +3878,7 @@
   priority: P1
   class: Confirmed
   dependsOn: []
-  links: {files: ["apps/api/src/analytics/analytics.controller.ts","apps/web/app/components/VisitPing.tsx"], endpoints: ["POST /analytics/visit"], entities: ["visitor_logs"], unitTests: [], integrationTests: [], e2eTests: [], prs: [], qaSignoff: null, review: null, release: null}
+  links: {files: ["apps/api/src/analytics/analytics.controller.ts","apps/web/app/components/VisitPing.tsx"], endpoints: ["POST /analytics/visit"], entities: ["visitor_logs"], unitTests: [], integrationTests: ["apps/api/src/test/identity.e2e.spec.ts"], e2eTests: [], prs: [], qaSignoff: null, review: null, release: null}
 - id: ANLY-002
   title: Visitor analytics view
   spec: specs/domains/admin-console.md
@@ -3886,7 +3886,7 @@
   priority: P1
   class: Confirmed
   dependsOn: [ANLY-001, ADMIN-001]
-  links: {files: ["apps/api/src/admin/admin.service.ts","apps/web/app/admin/page.tsx"], endpoints: ["GET /admin/visitors"], entities: ["visitor_logs"], unitTests: [], integrationTests: [], e2eTests: [], prs: [], qaSignoff: null, review: null, release: null}
+  links: {files: ["apps/api/src/admin/admin.service.ts","apps/web/app/admin/page.tsx"], endpoints: ["GET /admin/visitors"], entities: ["visitor_logs"], unitTests: [], integrationTests: ["apps/api/src/test/identity.e2e.spec.ts"], e2eTests: [], prs: [], qaSignoff: null, review: null, release: null}
 - id: PLAYER-011
   title: Profile avatar — upload or role-based default
   spec: specs/domains/players.md
@@ -3894,4 +3894,4 @@
   priority: P1
   class: Confirmed
   dependsOn: [PLAYER-001, PLAYER-002]
-  links: {files: ["apps/api/src/users/users.controller.ts","apps/api/src/users/avatars.controller.ts","apps/web/app/components/Avatar.tsx","apps/web/app/components/AvatarUpload.tsx"], endpoints: ["POST /users/me/avatar","DELETE /users/me/avatar","GET /avatars/:userId"], entities: ["users.avatar_data"], unitTests: [], integrationTests: [], e2eTests: [], prs: [], qaSignoff: null, review: null, release: null}
+  links: {files: ["apps/api/src/users/users.controller.ts","apps/api/src/users/avatars.controller.ts","apps/web/app/components/Avatar.tsx","apps/web/app/components/AvatarUpload.tsx"], endpoints: ["POST /users/me/avatar","DELETE /users/me/avatar","GET /avatars/:userId"], entities: ["users.avatar_data"], unitTests: [], integrationTests: ["apps/api/src/test/identity.e2e.spec.ts"], e2eTests: [], prs: [], qaSignoff: null, review: null, release: null}

@@ -16,7 +16,7 @@ const RESEND_WINDOW_MS = 60 * 60 * 1000;
 const RESEND_MAX_PER_WINDOW = 5;
 
 export type OtpPurpose = "login" | "register" | "password_reset";
-export type OtpDelivery = "sms" | "organizer" | "console" | "email";
+export type OtpDelivery = "sms" | "assisted" | "console" | "email";
 
 /**
  * AUTH-001/020/021: 6-digit, 10-min, single-use, hashed OTPs for login,
@@ -150,7 +150,7 @@ export class OtpService {
 
     this.logger.log(JSON.stringify({ event: "otp.requested", phoneHash, purpose, channel }));
     const delivery: OtpDelivery =
-      channel === "firebase" ? "sms" : channel === "console" ? "console" : "organizer";
+      channel === "firebase" ? "sms" : channel === "console" ? "console" : "assisted";
     const res: { challengeId: string; expiresInSec: number; delivery: OtpDelivery; devCode?: string } = {
       challengeId: challenge.id,
       expiresInSec: OTP_TTL_MS / 1000,
@@ -282,7 +282,7 @@ export class OtpService {
 
   /** AUTH-023: organizer-visible pending challenges (assisted relay). */
   async pendingChallenges(limit = 50) {
-    return this.prisma.otpChallenge.findMany({
+    const rows = await this.prisma.otpChallenge.findMany({
       where: { usedAt: null, expiresAt: { gt: new Date() }, channel: "assisted" },
       orderBy: { createdAt: "desc" },
       take: limit,
@@ -296,5 +296,11 @@ export class OtpService {
         createdAt: true,
       },
     });
+    // AUTH-023: phone masked to last 4 — enough for the payer/user to
+    // identify their own code when asking the organizer for it.
+    return rows.map((r) => ({
+      ...r,
+      assistPhone: r.assistPhone ? `•••${r.assistPhone.slice(-4)}` : null,
+    }));
   }
 }

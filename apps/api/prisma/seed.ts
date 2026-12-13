@@ -47,7 +47,12 @@ async function main() {
     const password = process.env.ADMIN_PASSWORD;
     const admin = await prisma.user.upsert({
       where: { phone },
-      update: email ? { email } : {},
+      update: {
+        ...(email ? { email } : {}),
+        ...(password
+          ? { passwordHash: await bcrypt.hash(password, 10), mustChangePassword: true }
+          : {}),
+      },
       create: {
         phone,
         email,

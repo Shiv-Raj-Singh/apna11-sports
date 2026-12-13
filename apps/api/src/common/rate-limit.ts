@@ -15,27 +15,29 @@ export interface RateLimitOptions {
   key?: (req: Request) => string;
 }
 
-const buckets = new Map<string, Bucket>();
-let lastSweep = Date.now();
-
-function sweep(windowMs: number) {
-  const now = Date.now();
-  if (now - lastSweep < windowMs) return;
-  lastSweep = now;
-  const cutoff = now - windowMs;
-  for (const [key, b] of buckets) {
-    b.hits = b.hits.filter((t) => t > cutoff);
-    if (b.hits.length === 0) buckets.delete(key);
-  }
-}
-
 export function rateLimit(opts: RateLimitOptions) {
+  // Each mounted instance owns its counter — a shared map would let hits on
+  // one route (e.g. otp/request) consume the budget of another (register).
+  const buckets = new Map<string, Bucket>();
+  let lastSweep = Date.now();
+
+  function sweep() {
+    const now = Date.now();
+    if (now - lastSweep < opts.windowMs) return;
+    lastSweep = now;
+    const cutoff = now - opts.windowMs;
+    for (const [key, b] of buckets) {
+      b.hits = b.hits.filter((t) => t > cutoff);
+      if (b.hits.length === 0) buckets.delete(key);
+    }
+  }
+
   const keyFn = opts.key ?? ((req: Request) => req.ip ?? "unknown");
   return (req: Request, res: Response, next: NextFunction) => {
     // CORS preflight is not a write — throttling it would block the real
     // request even when the client is under the limit.
     if (req.method === "OPTIONS") return next();
-    sweep(opts.windowMs);
+    sweep();
     const key = keyFn(req);
     const now = Date.now();
     const cutoff = now - opts.windowMs;

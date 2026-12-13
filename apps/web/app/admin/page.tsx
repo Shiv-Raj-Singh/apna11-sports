@@ -59,6 +59,10 @@ export default function AdminPage() {
 }
 
 function UsersTab({ setError }: { setError: (e: string) => void }) {
+  const roleLabel = (role: string) => {
+    const label = t(`profile.role.${role}`);
+    return label.startsWith("profile.role.") ? role : label;
+  };
   const [search, setSearch] = useState("");
   const [status, setStatus] = useState("");
   const [rows, setRows] = useState<AdminUserRow[]>([]);
@@ -148,7 +152,7 @@ function UsersTab({ setError }: { setError: (e: string) => void }) {
             <input value={newUser.email} onChange={(e) => setNewUser({ ...newUser, email: e.target.value })} placeholder={t("register.email")} className={input} />
             <select value={newUser.role} onChange={(e) => setNewUser({ ...newUser, role: e.target.value })} className={input}>
               {["viewer", "player", "organizer", "scorer", "umpire"].map((r) => (
-                <option key={r} value={r}>{r}</option>
+                <option key={r} value={r}>{roleLabel(r)}</option>
               ))}
             </select>
             <input
@@ -171,7 +175,7 @@ function UsersTab({ setError }: { setError: (e: string) => void }) {
               <div>
                 <p className="font-medium text-slate-100">{u.name || "—"}</p>
                 <p className="text-xs text-slate-400">
-                  {u.phone} · {u.email ?? "—"} · {u.roleGrants.map((g) => g.role).join(", ") || "—"}
+                  {u.phone} · {u.email ?? "—"} · {u.roleGrants.map((g) => roleLabel(g.role)).join(", ") || "—"}
                 </p>
               </div>
               <span

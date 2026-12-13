@@ -616,7 +616,7 @@
     "goLogin": "Go to sign in",
     "loading": "Loading your profile…",
     "role": {
-      "superAdmin": "Platform admin",
+      "superAdmin": "Product Owner",
       "tournamentAdmin": "Tournament admin",
       "organizer": "Organizer",
       "teamOwner": "Team owner",
@@ -625,7 +625,8 @@
       "umpire": "Umpire",
       "player": "Player",
       "teamAdmin": "Team admin",
-      "platformAdmin": "Platform admin"
+      "platformAdmin": "Platform admin",
+      "viewer": "Viewer"
     },
     "scope": {
       "tournament": "Tournament",

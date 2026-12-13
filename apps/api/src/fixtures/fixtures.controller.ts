@@ -29,6 +29,13 @@ export class FixturesController {
     return { ok: true, data: await this.svc.listPublic(tournamentId) };
   }
 
+  /** Manage console: unpublished fixtures too (fixture:update). */
+  @Get("all")
+  @UseGuards(JwtAuthGuard)
+  async listAll(@Req() req: AuthedRequest, @Param("tournamentId") tournamentId: string) {
+    return { ok: true, data: await this.svc.listForManage(requireUserId(req), tournamentId) };
+  }
+
   @Get("conflicts")
   @UseGuards(JwtAuthGuard)
   async conflicts(@Req() req: AuthedRequest, @Param("tournamentId") tournamentId: string) {

@@ -235,6 +235,17 @@ export class FixturesService {
       }
     }));
   }
+
+  /** Organizer view — includes unpublished fixtures (pre-publish preview). */
+  async listForManage(actorId: string, tournamentId: string) {
+    await assertPermission(this.perms, actorId, "fixture:update", "tournament", tournamentId);
+    const matches = await this.prisma.match.findMany({
+      where: { tournamentId },
+      orderBy: [{ startsAt: "asc" }, { round: "asc" }],
+      include: { teamA: true, teamB: true, venue: true, result: true, rulesProfile: true },
+    });
+    return matches.map(publicMatch);
+  }
 }
 
 function refToSource(s: SlotRef): string {

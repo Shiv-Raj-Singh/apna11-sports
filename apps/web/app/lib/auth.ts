@@ -5,7 +5,7 @@
  * `credentials: "include"` sends access_token/refresh_token; on 401 we
  * try one silent refresh then surface failure to the caller.
  */
-import type { CommentaryRow, MatchCard } from "./types";
+import type { CommentaryRow, MatchCard, PublicMatch } from "./types";
 import { withRetry } from "./pending-queue";
 
 const BASE = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000/api/v1";
@@ -121,6 +121,8 @@ export const manage = {
     call(`/tournaments/${tournamentId}/registrations/${registrationId}/${approve ? "approve" : "reject"}`, {
       method: "POST", body: JSON.stringify({}),
     }),
+  allFixtures: (tournamentId: string) =>
+    call<PublicMatch[]>(`/tournaments/${tournamentId}/fixtures/all`),
   generateFixtures: (tournamentId: string, format: string) =>
     call(`/tournaments/${tournamentId}/fixtures/generate`, { method: "POST", body: JSON.stringify({ format }) }),
   publishFixtures: (tournamentId: string) =>

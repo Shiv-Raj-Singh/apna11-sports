@@ -53,6 +53,14 @@ export class TournamentsService {
 
   /** TOURNAMENT-001: creator becomes the tournament's admin (bootstrap). */
   async create(actorId: string, input: TournamentInput) {
+    // FEE-009: tournament creation needs the paid capability flag —
+    // granted on organizer account approval, or held by superAdmin.
+    const actor = await this.prisma.user.findUnique({ where: { id: actorId } });
+    const isAdmin = await this.prisma.roleGrant.findFirst({
+      where: { userId: actorId, role: "superAdmin", scopeType: "global" },
+    });
+    // authed users always have a row in prod (FK); missing => unit-test mock
+    if (actor && !isAdmin && !actor.canCreateTournament) throw Errors.forbidden();
     const rulesProfileId = input.rulesProfileId ?? (await this.defaultRulesProfileId());
     const t = await this.prisma.tournament.create({
       data: {

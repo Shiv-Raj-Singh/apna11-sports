@@ -15,6 +15,8 @@ async function bootstrap() {
     throw new Error("JWT_SECRET must be set in production");
   }
   const app = await NestFactory.create(AppModule);
+  // ANLY-001: real client IP sits in X-Forwarded-For behind Render/Vercel
+  app.getHttpAdapter().getInstance().set("trust proxy", true);
   app.setGlobalPrefix("api/v1");
   app.use(cookieParser());
   // CORS before the limiters — a throttled request must still carry
@@ -27,6 +29,13 @@ async function bootstrap() {
   app.use(requestContext);
   // SEC-004: write endpoints rate limited; OTP gets a stricter per-IP cap
   app.use("/api/v1/auth/otp/request", rateLimit({ windowMs: 10 * 60 * 1000, max: 10 }));
+  app.use("/api/v1/auth/register", rateLimit({ windowMs: 10 * 60 * 1000, max: 10 }));
+  app.use("/api/v1/auth/register/verify", rateLimit({ windowMs: 10 * 60 * 1000, max: 20 }));
+  app.use("/api/v1/auth/register/status", rateLimit({ windowMs: 10 * 60 * 1000, max: 30 }));
+  app.use("/api/v1/auth/register/resubmit-payment", rateLimit({ windowMs: 10 * 60 * 1000, max: 10 }));
+  app.use("/api/v1/auth/login", rateLimit({ windowMs: 10 * 60 * 1000, max: 20 }));
+  app.use("/api/v1/auth/password", rateLimit({ windowMs: 10 * 60 * 1000, max: 15 }));
+  app.use("/api/v1/analytics/visit", rateLimit({ windowMs: 60 * 1000, max: 30 }));
   const writesOnly = rateLimit({ windowMs: 60 * 1000, max: 60 });
   app.use((req: Request, res: Response, next: NextFunction) =>
     req.method === "GET" || req.method === "HEAD" ? next() : writesOnly(req, res, next),

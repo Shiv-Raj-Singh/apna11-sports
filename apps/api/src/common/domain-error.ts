@@ -26,4 +26,18 @@ export const Errors = {
     new DomainError("VALIDATION_FAILED", "Invalid request data", 400, { fields }),
   forbidden: () => new DomainError("FORBIDDEN", "Insufficient permissions", 403),
   notFound: (what: string) => new DomainError("NOT_FOUND", `${what} not found`, 404),
+  accountNotFound: () =>
+    new DomainError("ACCOUNT_NOT_FOUND", "No account — register first", 404),
+  accountPending: () =>
+    new DomainError("ACCOUNT_PENDING", "Account pending — complete payment and wait for approval", 403),
+  accountSuspended: () =>
+    new DomainError("ACCOUNT_SUSPENDED", "Account suspended — contact your organizer", 403),
+  badCredentials: () =>
+    new DomainError("BAD_CREDENTIALS", "Wrong credentials", 401),
+  emailTaken: () => new DomainError("EMAIL_TAKEN", "Email already registered", 409),
+  phoneTaken: () => new DomainError("PHONE_TAKEN", "Mobile number already registered", 409),
+  channelUnavailable: (ch: string) =>
+    new DomainError("CHANNEL_UNAVAILABLE", `${ch} delivery unavailable — choose another`, 503),
+  paymentGatewayDisabled: () =>
+    new DomainError("PAYMENT_GATEWAY_DISABLED", "Online checkout not enabled yet", 503),
 };

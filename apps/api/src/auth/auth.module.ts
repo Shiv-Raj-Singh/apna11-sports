@@ -6,7 +6,12 @@ import { SessionService } from "./session.service";
 import { JwtAuthGuard } from "./jwt-auth.guard";
 import { PermissionsGuard } from "./permissions.guard";
 import { PermissionService } from "./permissions";
-import { AssistedOtpSender, buildOtpSender, ConsoleOtpSender } from "./otp-sender";
+import {
+  AssistedOtpSender,
+  ConsoleOtpSender,
+  EmailOtpSender,
+  FirebaseOtpSender,
+} from "./otp-sender";
 
 @Module({
   imports: [
@@ -24,12 +29,9 @@ import { AssistedOtpSender, buildOtpSender, ConsoleOtpSender } from "./otp-sende
     PermissionService,
     ConsoleOtpSender,
     AssistedOtpSender,
-    {
-      provide: "OTP_SENDER",
-      useFactory: buildOtpSender,
-      inject: [ConsoleOtpSender, AssistedOtpSender],
-    },
+    EmailOtpSender,
+    FirebaseOtpSender,
   ],
-  exports: [SessionService, JwtAuthGuard, PermissionsGuard, PermissionService],
+  exports: [SessionService, JwtAuthGuard, PermissionsGuard, PermissionService, OtpService],
 })
 export class AuthModule {}

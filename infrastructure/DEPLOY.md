@@ -98,3 +98,22 @@ verified end-to-end in the browser (organizer session, credentialed fetch).
 - Photo storage deferred (OQ-OPS-03) — Render filesystem is ephemeral.
 - Watch free-tier meters: Render 5 GB/mo egress, Neon 100 CU-hrs + 1 GB,
   Vercel 100 GB/mo.
+
+## First-organizer bootstrap (AUTH-023.2)
+
+No self-serve path creates the first organizer — by design, the platform
+admin seeds it. At deploy time:
+
+1. Set `ADMIN_PHONE`, `ADMIN_EMAIL`, `ADMIN_PASSWORD` (and `ADMIN_NAME`)
+   on the Render service, then run `pnpm --filter @apna11/api seed`
+   once — creates/updates the PO superAdmin account (mustChangePassword
+   on — rotate at first sign-in).
+2. PO signs in at `/login` -> `/admin` -> **Add user** (role: organizer)
+   with a temp password, or approves a self-registered organizer's ₹5
+   payment from the **Approvals** tab.
+3. The organizer's pending-codes panel (`/t/<id>/manage`) then relays
+   every assisted OTP — players never need SMS.
+
+Demo users (demo-organizer +919900000099, demo-scorer +919900000098,
+demo players +9199001tNN1) ship with password `Demo@12345` for staging
+smoke — disable/reset before real users join.

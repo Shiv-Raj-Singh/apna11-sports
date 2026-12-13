@@ -1,5 +1,5 @@
 import { Body, Controller, Delete, Get, HttpCode, Param, Patch, Post, Query, Req, UseGuards } from "@nestjs/common";
-import { IsOptional, IsString, MaxLength } from "class-validator";
+import { IsIn, IsOptional, IsString, Matches, MaxLength } from "class-validator";
 import { JwtAuthGuard, requireUserId, type AuthedRequest } from "../auth/jwt-auth.guard";
 import { SessionService } from "../auth/session.service";
 import { assertPermission, PermissionService } from "../auth/permissions";
@@ -12,7 +12,17 @@ class UpdateProfileDto {
   @IsString() @MaxLength(80) @IsOptional() village?: string;
   @IsString() @MaxLength(40) @IsOptional() battingStyle?: string;
   @IsString() @MaxLength(40) @IsOptional() bowlingStyle?: string;
+  @IsIn(["batsman", "bowler", "allrounder", "keeper"]) @IsOptional()
+  category?: string;
 }
+
+/** PLAYER-011: DB-stored avatar — client pre-compresses to webp <=150KB. */
+class UploadAvatarDto {
+  @IsString() @Matches(/^[A-Za-z0-9+/=]+$/) dataBase64!: string;
+  @IsIn(["image/webp", "image/jpeg", "image/png"]) mime!: string;
+}
+
+const AVATAR_MAX_BYTES = 200 * 1024; // hard ceiling (spec cap is 150KB after compression)
 
 /** AUTH-005/007/017: own profile, sessions, deactivation. */
 @Controller("users")
@@ -69,7 +79,11 @@ export class UsersController {
       data: {
         id: user.id,
         name: user.name,
+        email: user.email,
         status: user.status,
+        mustChangePassword: user.mustChangePassword,
+        canCreateTournament: user.canCreateTournament,
+        hasAvatar: !!user.avatarData,
         profile: user.playerProfile,
         roles: user.roleGrants.map((g) => ({ role: g.role, scopeType: g.scopeType, scopeId: g.scopeId })),
         profileComplete: user.name !== "",
@@ -99,6 +113,7 @@ export class UsersController {
           ...(dto.village !== undefined ? { village: dto.village } : {}),
           ...(dto.battingStyle !== undefined ? { battingStyle: dto.battingStyle } : {}),
           ...(dto.bowlingStyle !== undefined ? { bowlingStyle: dto.bowlingStyle } : {}),
+          ...(dto.category !== undefined ? { category: dto.category } : {}),
         },
       });
     }
@@ -125,6 +140,31 @@ export class UsersController {
   }
 
   /** AUTH-007: self-deactivation — sessions revoked, records retained. */
+  /** PLAYER-011.1: upload own avatar — bytea store, size-capped. */
+  @Post("me/avatar")
+  @HttpCode(200)
+  async uploadAvatar(@Req() req: AuthedRequest, @Body() dto: UploadAvatarDto) {
+    const bytes = Buffer.from(dto.dataBase64, "base64");
+    if (bytes.length === 0 || bytes.length > AVATAR_MAX_BYTES) {
+      throw Errors.validationFailed(["avatar must be 1-200KB"]);
+    }
+    await this.prisma.user.update({
+      where: { id: requireUserId(req) },
+      data: { avatarData: bytes, avatarMime: dto.mime },
+    });
+    return { ok: true };
+  }
+
+  /** PLAYER-011.2: remove upload — profile falls back to role default. */
+  @Delete("me/avatar")
+  async deleteAvatar(@Req() req: AuthedRequest) {
+    await this.prisma.user.update({
+      where: { id: requireUserId(req) },
+      data: { avatarData: null, avatarMime: null },
+    });
+    return { ok: true };
+  }
+
   @Post("me/deactivate")
   @HttpCode(200)
   async deactivate(@Req() req: AuthedRequest) {

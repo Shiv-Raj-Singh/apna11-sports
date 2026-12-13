@@ -16,8 +16,16 @@ datasource db {
 model User {
   id        String   @id @default(uuid())
   phone     String   @unique
+  email     String?  @unique
+  emailVerifiedAt DateTime? @map("email_verified_at")
+  phoneVerifiedAt DateTime? @map("phone_verified_at")
+  passwordHash String?  @map("password_hash")
+  mustChangePassword Boolean @default(false) @map("must_change_password")
+  canCreateTournament Boolean @default(false) @map("can_create_tournament")
+  avatarData Bytes?   @map("avatar_data")
+  avatarMime String?  @map("avatar_mime")
   name      String
-  status    String   @default("active") // active | suspended
+  status    String   @default("active") // active | pending | suspended | removed | deactivated(self)
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
 
@@ -29,6 +37,8 @@ model User {
   scorerMatches  Match[]            @relation("ActiveScorer")
   approvedResults MatchResult[]     @relation("ResultApprover")
   recordedDeliveries Delivery[]     @relation("RecordedDeliveries")
+  paymentRequests  PaymentRequest[]
+  paymentDecisions PaymentRequest[] @relation("PaymentDecider")
 
   @@map("users")
 }
@@ -53,15 +63,21 @@ model Session {
 model OtpChallenge {
   id        String    @id @default(uuid())
   phoneHash String    @map("phone_hash")
+  emailHash String?   @map("email_hash")
   codeHash  String    @map("code_hash")
+  purpose   String    @default("login") // login | register | password_reset
+  channel   String    @default("assisted") // assisted | firebase | console | email
+  providerRef String?  @map("provider_ref") // firebase sessionInfo etc.
   expiresAt DateTime  @map("expires_at")
   attempts  Int       @default(0)
   usedAt    DateTime? @map("used_at")
   assistPhone String?  @map("assist_phone") // assisted-OTP only (AUTH-001/OQ-OPS-02)
+  assistEmail String?  @map("assist_email")
   assistCode  String?  @map("assist_code")  // cleared on burn
   createdAt DateTime  @default(now()) @map("created_at")
 
   @@index([phoneHash])
+  @@index([emailHash])
   @@map("otp_challenges")
 }
 
@@ -445,4 +461,44 @@ model TournamentStanding {
 
   @@unique([tournamentId, teamId])
   @@map("tournament_standings")
+}
+
+// ---------- payments (FEE-007/008) & visitor analytics (ANLY-001) ----------
+
+model PaymentRequest {
+  id          String   @id @default(uuid())
+  userId      String   @map("user_id")
+  action      String   // account_player | account_organizer | tournament
+  amountPaise Int      @map("amount_paise")
+  method      String   // cash | upi_qr | phonepe
+  status      String   @default("pending") // pending | approved | rejected
+  refNote     String?  @map("ref_note")    // UTR / txn ref / cash note
+  reason      String?  // rejection reason shown to payer
+  decidedById String?  @map("decided_by_id")
+  decidedAt   DateTime? @map("decided_at")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  user      User  @relation(fields: [userId], references: [id])
+  decidedBy User? @relation("PaymentDecider", fields: [decidedById], references: [id])
+
+  @@index([status])
+  @@index([userId])
+  @@map("payment_requests")
+}
+
+model VisitorLog {
+  id        String   @id @default(uuid())
+  ts        DateTime @default(now())
+  path      String
+  ip        String?
+  ua        String?
+  referrer  String?
+  geo       String?   // best-effort "city, region, country" or null
+  dayBucket String   @map("day_bucket") // YYYY-MM-DD UTC for dedup counting
+  userId    String?  @map("user_id")    // null = anonymous
+
+  @@index([dayBucket])
+  @@index([ts])
+  @@map("visitor_logs")
 }

@@ -79,26 +79,92 @@ export interface PlayerHistory {
 export interface Me {
   id: string;
   name: string;
+  email?: string | null;
   status: string;
+  mustChangePassword?: boolean;
+  canCreateTournament?: boolean;
+  hasAvatar?: boolean;
   roles: { role: string; scopeType: string; scopeId: string }[];
   profile: PlayerProfile | null;
   profileComplete: boolean;
 }
 
+export interface OtpRequestResult {
+  exists?: boolean;
+  next?: string;
+  challengeId?: string;
+  expiresInSec?: number;
+  delivery?: "sms" | "assisted" | "console" | "email";
+  devCode?: string;
+}
+
+export interface RegisterResult {
+  challengeId?: string;
+  delivery?: string;
+  next: string;
+  userId?: string;
+  status?: string;
+  paymentRequestId?: string;
+  amountPaise?: number;
+  methods?: string[];
+}
+
 export const auth = {
   requestOtp: (phone: string) =>
-    call<{ sent: boolean }>("/auth/otp/request", { method: "POST", body: JSON.stringify({ phone }) }),
+    call<OtpRequestResult>("/auth/otp/request", { method: "POST", body: JSON.stringify({ phone }) }),
   verifyOtp: (phone: string, code: string) =>
-    call<{ userId: string; isNewUser: boolean; profileComplete: boolean }>("/auth/otp/verify", {
+    call<{ userId: string; status: string; mustChangePassword: boolean; profileComplete: boolean }>(
+      "/auth/otp/verify",
+      { method: "POST", body: JSON.stringify({ phone, code }) },
+    ),
+  register: (d: { name: string; phone: string; email: string; role: string; password: string }) =>
+    call<RegisterResult>("/auth/register", { method: "POST", body: JSON.stringify(d) }),
+  registerVerify: (phone: string, code: string) =>
+    call<RegisterResult>("/auth/register/verify", { method: "POST", body: JSON.stringify({ phone, code }) }),
+  registerPayment: (d: { paymentRequestId: string; method: "cash" | "upi_qr"; refNote?: string }) =>
+    call<{ status: string; message: string }>("/auth/register/payment", {
       method: "POST",
-      body: JSON.stringify({ phone, code }),
+      body: JSON.stringify(d),
     }),
+  registerStatus: (phone: string) =>
+    call<{ status: string; payment: { status: string; method: string; amountPaise: number; reason: string | null } | null }>(
+      "/auth/register/status",
+      { method: "POST", body: JSON.stringify({ phone }) },
+    ),
+  resubmitPayment: (d: { phone: string; method?: "cash" | "upi_qr"; refNote?: string }) =>
+    call<{ status: string }>("/auth/register/resubmit-payment", {
+      method: "POST",
+      body: JSON.stringify(d),
+    }),
+  loginPassword: (identifier: string, password: string) =>
+    call<{ userId: string; status: string; mustChangePassword: boolean; profileComplete: boolean }>(
+      "/auth/login",
+      { method: "POST", body: JSON.stringify({ identifier, password }) },
+    ),
+  forgotPassword: (identifier: string, channel: "mobile" | "email") =>
+    call<OtpRequestResult & { sent: boolean }>("/auth/password/forgot", {
+      method: "POST",
+      body: JSON.stringify({ identifier, channel }),
+    }),
+  resetPassword: (identifier: string, code: string, password: string) =>
+    call<{ reset: boolean }>("/auth/password/reset", {
+      method: "POST",
+      body: JSON.stringify({ identifier, code, password }),
+    }),
+  changePassword: (currentPassword: string, newPassword: string) =>
+    call<{ changed: boolean }>("/auth/password/change", {
+      method: "POST",
+      body: JSON.stringify({ currentPassword, newPassword }),
+    }),
+  uploadAvatar: (dataBase64: string, mime: string) =>
+    call("/users/me/avatar", { method: "POST", body: JSON.stringify({ dataBase64, mime }) }),
+  deleteAvatar: () => call("/users/me/avatar", { method: "DELETE" }),
   me: () => call<Me>("/users/me"),
   updateMe: (name: string) => call<Me>("/users/me", { method: "PATCH", body: JSON.stringify({ name }) }),
   playerHistory: () => call<PlayerHistory>("/players/me/history"),
   savePlayerProfile: (p: Record<string, string | undefined>) =>
     call<PlayerProfile>("/players/me/profile", { method: "PATCH", body: JSON.stringify(p) }),
-  register: (tournamentId: string) =>
+  registerForTournament: (tournamentId: string) =>
     call("/players/me/registrations", { method: "POST", body: JSON.stringify({ tournamentId }) }),
   logout: () => call("/auth/logout", { method: "POST" }),
 };
@@ -133,7 +199,104 @@ export const manage = {
     call<{ scorerId: string | null; scorerName: string | null }>(`/matches/${matchId}/scorer`),
   userLookup: (tournamentId: string, q: string) =>
     call<UserLookupRow[]>(`/users/lookup?tournamentId=${encodeURIComponent(tournamentId)}&q=${encodeURIComponent(q)}`),
+  /** AUTH-023: pending OTP codes for organizer relay. */
+  pendingOtp: (tournamentId: string) =>
+    call<PendingOtpRow[]>(`/auth/otp/pending?tournamentId=${encodeURIComponent(tournamentId)}`),
 };
+
+export interface PendingOtpRow {
+  id: string;
+  assistPhone: string | null;
+  assistEmail: string | null;
+  assistCode: string | null;
+  purpose: string;
+  expiresAt: string;
+  createdAt: string;
+}
+
+/* ---- superAdmin console (ADMIN-001..007, FEE-008, ANLY-002) ---- */
+
+export interface AdminUserRow {
+  id: string;
+  name: string;
+  phone: string;
+  email: string | null;
+  status: string;
+  canCreateTournament: boolean;
+  createdAt: string;
+  roleGrants: { role: string; scopeType: string }[];
+}
+
+export interface PaymentRow {
+  id: string;
+  userId: string;
+  action: string;
+  amountPaise: number;
+  method: string;
+  status: string;
+  refNote: string | null;
+  reason: string | null;
+  createdAt: string;
+  user: { id: string; name: string; phone: string; email: string | null };
+}
+
+export interface VisitorStats {
+  windowDays: number;
+  totalVisits: number;
+  uniqueIps: number;
+  registeredVisits: number;
+  anonymousVisits: number;
+  recent: {
+    id: string; ts: string; path: string; ip: string | null; ua: string | null;
+    referrer: string | null; geo: string | null; userId: string | null;
+  }[];
+}
+
+export const admin = {
+  users: (q: { search?: string; status?: string; role?: string; page?: number }) =>
+    call<{ rows: AdminUserRow[]; total: number; page: number; pageSize: number }>(
+      `/admin/users?${new URLSearchParams(
+        Object.fromEntries(Object.entries(q).filter(([, v]) => v).map(([k, v]) => [k, String(v)])),
+      )}`,
+    ),
+  user: (id: string) => call<Record<string, unknown>>(`/admin/users/${id}`),
+  createUser: (d: { name: string; phone: string; email?: string; role: string; tempPassword?: string }) =>
+    call<{ id: string }>("/admin/users", { method: "POST", body: JSON.stringify(d) }),
+  updateUser: (id: string, d: { name?: string; email?: string; canCreateTournament?: boolean }) =>
+    call(`/admin/users/${id}`, { method: "PATCH", body: JSON.stringify(d) }),
+  setStatus: (id: string, status: "active" | "suspended" | "removed") =>
+    call(`/admin/users/${id}/status`, { method: "POST", body: JSON.stringify({ status }) }),
+  resetPassword: (id: string, password: string) =>
+    call(`/admin/users/${id}/password`, { method: "POST", body: JSON.stringify({ password }) }),
+  setRole: (id: string, op: "add" | "remove", role: string, scopeType: string, scopeId: string) =>
+    call(`/admin/users/${id}/roles`, {
+      method: "POST", body: JSON.stringify({ op, role, scopeType, scopeId }),
+    }),
+  payments: (status?: string) =>
+    call<PaymentRow[]>(`/admin/payments${status ? `?status=${status}` : ""}`),
+  approvePayment: (id: string) => call(`/admin/payments/${id}/approve`, { method: "POST", body: "{}" }),
+  rejectPayment: (id: string, reason: string) =>
+    call(`/admin/payments/${id}/reject`, { method: "POST", body: JSON.stringify({ reason }) }),
+  visitors: (days = 30) => call<VisitorStats>(`/admin/visitors?days=${days}`),
+};
+
+const BASE_URL = BASE;
+
+/** ANLY-001: fire-and-forget visitor ping — once per path per session. */
+export function pingVisit(path: string) {
+  if (typeof window === "undefined") return;
+  const key = `v:${path}`;
+  if (sessionStorage.getItem(key)) return;
+  sessionStorage.setItem(key, "1");
+  void fetch(`${BASE_URL}/analytics/visit`, {
+    method: "POST",
+    credentials: "include",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ path, referrer: document.referrer || undefined }),
+  }).catch(() => {});
+}
+
+export const apiBase = BASE_URL;
 
 export interface UserLookupRow {
   id: string;

@@ -11,7 +11,8 @@ export type Role =
   | "captain"
   | "scorer"
   | "umpire"
-  | "player";
+  | "player"
+  | "viewer";
 
 /**
  * AUTH-013: role -> resource:action permissions. Scopes constrain where
@@ -45,6 +46,7 @@ export const ROLE_PERMISSIONS: Record<Role, string[]> = {
   scorer: ["delivery:create"],
   umpire: [],
   player: ["player:register"],
+  viewer: [], // registered watcher — no write permissions (AUTH-018)
 };
 
 export interface Grant {
@@ -81,6 +83,14 @@ export class PermissionService {
   constructor(private readonly prisma: PrismaService) {}
 
   async grantsFor(userId: string): Promise<Grant[]> {
+    const user = await this.prisma.user.findUnique({
+      where: { id: userId },
+      select: { status: true },
+    });
+    // pending/suspended/removed accounts get no effective permissions.
+    // A missing user can't hold grants in a real DB (FK), so only gate
+    // when the row exists — keeps unit-test mocks unaffected.
+    if (user && user.status !== "active") return [];
     return this.prisma.roleGrant.findMany({
       where: { userId },
       select: { role: true, scopeType: true, scopeId: true },

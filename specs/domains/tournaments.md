@@ -63,6 +63,32 @@ focused on a single tournament at a time (per PO decision).
 - Completed tournaments remain publicly viewable forever: results, table,
   stats, player performances. "Archived" hides from active listings only.
 
+### TOURNAMENT-010 — Organizer setup wizard (browser)
+- **Status:** Approved | **Priority:** P0 | **Class:** Confirmed
+- An approved organizer (`canCreateTournament`) completes tournament
+  setup entirely in the browser — no admin/API assistance:
+  create tournament -> add teams -> build squads from approved
+  registrants -> generate fixtures -> publish.
+- **Acceptance criteria:**
+  - Given an organizer with `canCreateTournament`, when they complete
+    the wizard, then a draft tournament exists with approved teams and
+    published fixtures visible publicly.
+  - A user without `canCreateTournament` cannot open the wizard
+    (guard redirects to sign-in / denied state).
+  - The wizard hands off to the existing manage console for ongoing
+    operations (scorer assignment, pending codes, results).
+
+### TOURNAMENT-011 — Manage-console authoring surfaces
+- **Status:** Approved | **Priority:** P0 | **Class:** Confirmed
+- The manage console exposes, in browser: team creation + approval,
+  squad add/remove against approved registrants (TEAM-004), and an
+  announcements composer (TOURNAMENT-008).
+- **Acceptance criteria:**
+  - Squad add rejects players without an approved registration for the
+    tournament, and enforces one-squad-per-tournament and `squadSize`.
+  - Announcements post/edit/delete reflect on the public tournament
+    page without a deploy.
+
 ## Open questions
 - OQ-TOURNAMENT-01: entry fee tracking fields now or with payments module?
   (Proposed: simple "paid/unpaid" flag on team registration now, real

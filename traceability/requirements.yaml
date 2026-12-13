@@ -3895,3 +3895,27 @@
   class: Confirmed
   dependsOn: [PLAYER-001, PLAYER-002]
   links: {files: ["apps/api/src/users/users.controller.ts","apps/api/src/users/avatars.controller.ts","apps/web/app/components/Avatar.tsx","apps/web/app/components/AvatarUpload.tsx"], endpoints: ["POST /users/me/avatar","DELETE /users/me/avatar","GET /avatars/:userId"], entities: ["users.avatar_data"], unitTests: [], integrationTests: ["apps/api/src/test/identity.e2e.spec.ts"], e2eTests: [], prs: [], qaSignoff: null, review: null, release: null}
+- id: TOURNAMENT-010
+  title: Organizer setup wizard (browser)
+  spec: specs/domains/tournaments.md
+  status: Approved
+  priority: P0
+  class: Confirmed
+  dependsOn: [TOURNAMENT-001, FEE-009, TOURNAMENT-003]
+  links: {files: ["apps/web/app/t/new/page.tsx","apps/web/app/lib/auth.ts"], endpoints: ["POST /tournaments","POST /tournaments/:id/teams","POST /tournaments/:id/fixtures/generate","POST /tournaments/:id/fixtures/publish"], entities: ["tournaments","teams","squad_members","matches"], unitTests: [], integrationTests: [], e2eTests: [], prs: [], qaSignoff: null, review: null, release: null}
+- id: TOURNAMENT-011
+  title: Manage-console authoring surfaces
+  spec: specs/domains/tournaments.md
+  status: Approved
+  priority: P0
+  class: Confirmed
+  dependsOn: [TOURNAMENT-008, TEAM-004]
+  links: {files: ["apps/web/app/t/[id]/manage/ManageView.tsx"], endpoints: ["POST /tournaments/:id/teams","POST /teams/:id/approve","POST /teams/:id/squad","DELETE /teams/:id/squad/:playerId","POST /tournaments/:id/announcements"], entities: ["teams","squad_members","announcements"], unitTests: [], integrationTests: [], e2eTests: [], prs: [], qaSignoff: null, review: null, release: null}
+- id: TEAM-008
+  title: Squad management in browser
+  spec: specs/domains/teams.md
+  status: Approved
+  priority: P0
+  class: Confirmed
+  dependsOn: [TEAM-004, PLAYER-003]
+  links: {files: ["apps/web/app/t/[id]/manage/ManageView.tsx","apps/web/app/t/new/page.tsx"], endpoints: ["GET /tournaments/:id/registrations","POST /teams/:id/squad","DELETE /teams/:id/squad/:playerId"], entities: ["squad_members","tournament_registrations"], unitTests: [], integrationTests: [], e2eTests: [], prs: [], qaSignoff: null, review: null, release: null}

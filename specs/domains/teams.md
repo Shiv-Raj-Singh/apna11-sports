@@ -71,6 +71,18 @@ squad of approved players, logo.
 - One captain per team per match (may change between matches). Captain
   must be in the playing XI.
 
+### TEAM-008 — Squad management in browser
+- **Status:** Approved | **Priority:** P0 | **Class:** Confirmed
+- Team owner/captain or tournament admin manages squad membership from
+  the web UI: browse approved registrants, add with optional jersey
+  number/name, remove members; API enforces TEAM-004 rules.
+- **Acceptance criteria:**
+  - Given an approved team and approved registrants, when the manager
+    adds a player, then the member appears in the squad and public
+    team page.
+  - Adding an unregistered or unapproved player is rejected with a
+    readable message.
+
 ## Open questions
 - OQ-TEAM-01: default squad size — proposed 15 (worked example shows the
   change process to 18).

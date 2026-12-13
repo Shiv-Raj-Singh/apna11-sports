@@ -96,13 +96,16 @@ focused on a single tournament at a time (per PO decision).
 
 ### TOURNAMENT-012 — Tournament media (images + video links)
 - **Status:** Approved | **Priority:** P0 | **Class:** Confirmed
-- Village audiences respond to visuals, not text. Organizers attach
-  unlimited media to a tournament from the manage console:
+- Village audiences respond to visuals, not text. Organizers (or
+  superAdmin) attach unlimited media to a tournament — and to
+  individual matches as "moments" galleries — from the manage
+  console / match view:
   - **Images** (posters, demo photos, sponsor/announcement ads):
     client-compressed to webp <= 480KB, stored in the DB (Render disk
     is ephemeral — OQ-OPS-03), served publicly with cache headers.
     One image can be flagged `featured` and renders as the public
-    page hero/banner.
+    page hero/banner. Match-level images render in a "Moments"
+    gallery on the public match page.
   - **Video links** (YouTube/Vimeo URLs): stored as URLs only — no
     video bytes in the DB — and embedded on the public page.
 - **Acceptance criteria:**
@@ -113,6 +116,8 @@ focused on a single tournament at a time (per PO decision).
     video rows accept only http(s) URLs.
   - The `featured` image is shown as the public hero; clearing or
     deleting it falls back to no hero.
+  - Media attached to a match lists on both the match page and the
+    tournament gallery; deleting the tournament cascades its media.
   - Public media list and image bytes require no auth.
   - Only the tournament manager (or superAdmin) can add, caption,
     feature, or delete media — audited.

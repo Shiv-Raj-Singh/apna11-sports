@@ -39,6 +39,7 @@ model User {
   recordedDeliveries Delivery[]     @relation("RecordedDeliveries")
   paymentRequests  PaymentRequest[]
   paymentDecisions PaymentRequest[] @relation("PaymentDecider")
+  uploadedMedia  TournamentMedia[]
 
   @@map("users")
 }
@@ -190,6 +191,7 @@ model Tournament {
   teams         Team[]
   matches       Match[]
   announcements Announcement[]
+  media         TournamentMedia[]
 
   @@map("tournaments")
 }
@@ -314,6 +316,7 @@ model Match {
   result       MatchResult?
   playingXi    PlayingXi[]
   playerStats  MatchPlayerStat[]
+  media        TournamentMedia[]
 
   @@index([tournamentId])
   @@map("matches")
@@ -394,6 +397,28 @@ model Announcement {
   tournament Tournament @relation(fields: [tournamentId], references: [id])
 
   @@map("announcements")
+}
+
+model TournamentMedia {
+  id           String   @id @default(uuid())
+  tournamentId String   @map("tournament_id")
+  matchId      String?  @map("match_id")
+  kind         String   @default("image") // image | video
+  data         Bytes?
+  mime         String?
+  url          String?
+  caption      String?
+  featured     Boolean  @default(false)
+  uploadedBy   String?  @map("uploaded_by")
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  tournament Tournament @relation(fields: [tournamentId], references: [id])
+  match      Match?     @relation(fields: [matchId], references: [id])
+  uploader   User?      @relation(fields: [uploadedBy], references: [id])
+
+  @@index([tournamentId])
+  @@index([matchId])
+  @@map("tournament_media")
 }
 
 model AuditEvent {

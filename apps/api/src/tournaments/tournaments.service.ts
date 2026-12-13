@@ -205,4 +205,89 @@ export class TournamentsService {
   async assertAdmin(actorId: string, tournamentId: string, action = "tournament:manage") {
     await assertPermission(this.perms, actorId, action, "tournament", tournamentId);
   }
+
+  /** TOURNAMENT-012: public media list — image rows carry no bytes, just the serve path. */
+  async listMedia(tournamentId: string, matchId?: string) {
+    const rows = await this.prisma.tournamentMedia.findMany({
+      where: { tournamentId, ...(matchId ? { matchId } : {}) },
+      orderBy: [{ featured: "desc" }, { createdAt: "asc" }],
+      select: { id: true, kind: true, url: true, caption: true, featured: true, matchId: true, createdAt: true },
+    });
+    return rows.map((m) => ({ ...m, src: m.kind === "image" ? `/media/${m.id}` : m.url }));
+  }
+
+  async serveMedia(mediaId: string) {
+    const m = await this.prisma.tournamentMedia.findUnique({
+      where: { id: mediaId },
+      select: { data: true, mime: true, kind: true },
+    });
+    if (!m || m.kind !== "image" || !m.data) throw Errors.notFound("media");
+    return m;
+  }
+
+  /** TOURNAMENT-012: image upload — bytes pre-compressed client-side, cap enforced here. */
+  async addImage(actorId: string, tournamentId: string, input: { dataBase64: string; mime: string; caption?: string; matchId?: string }) {
+    await this.assertAdmin(actorId, tournamentId);
+    const bytes = Buffer.from(input.dataBase64, "base64");
+    if (bytes.length === 0 || bytes.length > MEDIA_MAX_BYTES) {
+      throw Errors.validationFailed([`image must be 1-${MEDIA_MAX_BYTES / 1024}KB`]);
+    }
+    if (!MEDIA_MIMES.has(input.mime)) throw Errors.validationFailed(["mime must be webp/jpeg/png"]);
+    const matchId = await this.assertMatchInTournament(tournamentId, input.matchId);
+    const m = await this.prisma.tournamentMedia.create({
+      data: { tournamentId, matchId, kind: "image", data: bytes, mime: input.mime, caption: input.caption ?? null, uploadedBy: actorId },
+    });
+    await this.audit.record({ actorId, action: "media.uploaded", target: m.id, after: { tournamentId, matchId, kind: "image" } });
+    return { id: m.id, src: `/media/${m.id}` };
+  }
+
+  /** TOURNAMENT-012: video links — URL only, no bytes stored. */
+  async addVideo(actorId: string, tournamentId: string, input: { url: string; caption?: string; matchId?: string }) {
+    await this.assertAdmin(actorId, tournamentId);
+    if (!/^https?:\/\/.+/.test(input.url)) throw Errors.validationFailed(["video url must be http(s)"]);
+    const matchId = await this.assertMatchInTournament(tournamentId, input.matchId);
+    const m = await this.prisma.tournamentMedia.create({
+      data: { tournamentId, matchId, kind: "video", url: input.url.slice(0, 500), caption: input.caption ?? null, uploadedBy: actorId },
+    });
+    await this.audit.record({ actorId, action: "media.added", target: m.id, after: { tournamentId, matchId, kind: "video" } });
+    return { id: m.id, src: m.url };
+  }
+
+  /** TOURNAMENT-012: caption edits + featured flag — featuring one clears the rest. */
+  async updateMedia(actorId: string, tournamentId: string, mediaId: string, input: { caption?: string; featured?: boolean }) {
+    await this.assertAdmin(actorId, tournamentId);
+    const m = await this.prisma.tournamentMedia.findFirst({ where: { id: mediaId, tournamentId } });
+    if (!m) throw Errors.notFound("media");
+    if (input.featured) {
+      await this.prisma.tournamentMedia.updateMany({ where: { tournamentId, featured: true }, data: { featured: false } });
+    }
+    const updated = await this.prisma.tournamentMedia.update({
+      where: { id: mediaId },
+      data: {
+        ...(input.caption !== undefined ? { caption: input.caption } : {}),
+        ...(input.featured !== undefined ? { featured: input.featured } : {}),
+      },
+    });
+    await this.audit.record({ actorId, action: "media.updated", target: mediaId, after: input });
+    return { id: updated.id, featured: updated.featured };
+  }
+
+  async deleteMedia(actorId: string, tournamentId: string, mediaId: string) {
+    await this.assertAdmin(actorId, tournamentId);
+    const m = await this.prisma.tournamentMedia.findFirst({ where: { id: mediaId, tournamentId } });
+    if (!m) throw Errors.notFound("media");
+    await this.prisma.tournamentMedia.delete({ where: { id: mediaId } });
+    await this.audit.record({ actorId, action: "media.deleted", target: mediaId, before: { kind: m.kind, matchId: m.matchId } });
+    return { deleted: true };
+  }
+
+  private async assertMatchInTournament(tournamentId: string, matchId?: string) {
+    if (!matchId) return null;
+    const match = await this.prisma.match.findFirst({ where: { id: matchId, tournamentId }, select: { id: true } });
+    if (!match) throw Errors.validationFailed(["match does not belong to this tournament"]);
+    return matchId;
+  }
 }
+
+const MEDIA_MAX_BYTES = 480 * 1024;
+const MEDIA_MIMES = new Set(["image/webp", "image/jpeg", "image/png"]);

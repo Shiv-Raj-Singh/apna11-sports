@@ -3,6 +3,7 @@ import "dotenv/config";
 import { NestFactory } from "@nestjs/core";
 import { ValidationPipe } from "@nestjs/common";
 import cookieParser from "cookie-parser";
+import { json, urlencoded } from "express";
 import type { NextFunction, Request, Response } from "express";
 import { AppModule } from "./app.module";
 import { DomainErrorFilter } from "./common/domain-error.filter";
@@ -14,7 +15,11 @@ async function bootstrap() {
   if (process.env.NODE_ENV === "production" && !process.env.JWT_SECRET) {
     throw new Error("JWT_SECRET must be set in production");
   }
-  const app = await NestFactory.create(AppModule);
+  const app = await NestFactory.create(AppModule, { bodyParser: false });
+  // TOURNAMENT-012/PLAYER-011: base64 image payloads need headroom past
+  // the 100KB default — 2MB covers a 480KB webp (plus a safety margin).
+  app.use(json({ limit: "2mb" }));
+  app.use(urlencoded({ extended: true, limit: "2mb" }));
   // ANLY-001: real client IP sits in X-Forwarded-For behind Render/Vercel
   app.getHttpAdapter().getInstance().set("trust proxy", true);
   app.setGlobalPrefix("api/v1");

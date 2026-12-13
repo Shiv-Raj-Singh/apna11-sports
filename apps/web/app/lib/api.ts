@@ -22,8 +22,11 @@ interface Envelope<T> {
   data: T;
 }
 
-async function get<T>(path: string, revalidate: number): Promise<T> {
-  const res = await fetch(`${BASE}${path}`, { next: { revalidate } });
+async function get<T>(path: string, revalidate: number | "no-store"): Promise<T> {
+  const res = await fetch(
+    `${BASE}${path}`,
+    revalidate === "no-store" ? { cache: "no-store" } : { next: { revalidate } },
+  );
   if (res.status === 404) throw new ApiNotFound(path);
   if (!res.ok) throw new Error(`api ${path} -> ${res.status}`);
   const body = (await res.json()) as Envelope<T>;
@@ -35,7 +38,7 @@ export class ApiNotFound extends Error {}
 export const api = {
   tournaments: () => get<Tournament[]>("/tournaments", 60),
   tournament: (id: string) => get<Tournament>(`/tournaments/${id}`, 60),
-  fixtures: (tournamentId: string) => get<PublicMatch[]>(`/tournaments/${tournamentId}/fixtures`, 15),
+  fixtures: (tournamentId: string) => get<PublicMatch[]>(`/tournaments/${tournamentId}/fixtures`, "no-store"),
   tournamentTeams: (tournamentId: string) => get<TeamPublic[]>(`/tournaments/${tournamentId}/teams`, 300),
   match: (id: string) => get<PublicMatch>(`/matches/${id}`, 5),
   commentary: (id: string) => get<CommentaryRow[]>(`/matches/${id}/commentary`, 15),

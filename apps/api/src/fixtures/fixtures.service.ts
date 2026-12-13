@@ -274,7 +274,7 @@ function pick(m: { teamAId: string | null; teamBId: string | null; venueId: stri
 
 export function publicMatch(m: {
   id: string; tournamentId: string; stage: string; round: number | null; stageLabel: string | null;
-  startsAt: Date | null; status: string; teamASource: string | null; teamBSource: string | null;
+  startsAt: Date | null; status: string; publishedAt: Date | null; teamASource: string | null; teamBSource: string | null;
   teamA: { id: string; name: string; code: string } | null;
   teamB: { id: string; name: string; code: string } | null;
   venue: { id: string; name: string; locality: string | null } | null;
@@ -290,6 +290,7 @@ export function publicMatch(m: {
     stageLabel: m.stageLabel,
     startsAt: m.startsAt,
     status: m.status,
+    published: m.publishedAt != null,
     teamA: teamView(m.teamA, m.teamASource),
     teamB: teamView(m.teamB, m.teamBSource),
     venue: m.venue ? { id: m.venue.id, name: m.venue.name, locality: m.venue.locality } : null,

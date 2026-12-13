@@ -68,6 +68,10 @@ describe("PUBLIC-002 scoreline + status labels", () => {
     expect(statusLabel(match({ status: "resultApproved", result: { winnerId: "a", margin: "won by 4 wickets", status: "approved" } }))).toBe("won by 4 wickets");
     expect(statusLabel(match({ status: "abandoned" }))).toBe("Abandoned");
   });
+  it("statusLabel: scheduled without start time shows Unscheduled (FIXTURE-004)", () => {
+    expect(statusLabel(match({ status: "scheduled", startsAt: null }))).toBe("Unscheduled");
+    expect(statusLabel(match({ status: "scheduled", startsAt: "2027-01-15T10:00:00.000Z" }))).not.toBe("Unscheduled");
+  });
 });
 
 describe("result + chase labels", () => {

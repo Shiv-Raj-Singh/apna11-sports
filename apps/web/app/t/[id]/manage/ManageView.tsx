@@ -104,7 +104,9 @@ function FixturesPanel({ fixtures, scorerNames, tournamentId, canGenerate, busy,
         <div key={m.id} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-800 bg-slate-900/60 px-4 py-3">
           <div className="min-w-0">
             <p className="truncate font-medium text-slate-100">{matchTitle(m)}</p>
-            <p className="text-xs text-slate-400">{[m.stageLabel, statusLabel(m)].filter(Boolean).join(" · ")}</p>
+            <p className="text-xs text-slate-400">
+              {[m.stageLabel, m.published === false ? t("manage.draft") : null, statusLabel(m)].filter(Boolean).join(" · ")}
+            </p>
           </div>
           <div className="flex items-center gap-2">
             {scorerNames[m.id] && (

@@ -3751,3 +3751,147 @@
     qaSignoff: null
     review: null
     release: null
+- id: AUTH-018
+  title: Registration before sign-in
+  spec: specs/domains/auth.md
+  status: Approved
+  priority: P0
+  class: Confirmed
+  dependsOn: [AUTH-001, FEE-007, FEE-008, ADMIN-002]
+  links: {files: [], endpoints: [], entities: [], unitTests: [], integrationTests: [], e2eTests: [], prs: [], qaSignoff: null, review: null, release: null}
+- id: AUTH-019
+  title: Password sign-in (email or phone)
+  spec: specs/domains/auth.md
+  status: Approved
+  priority: P0
+  class: Confirmed
+  dependsOn: [AUTH-002, AUTH-018]
+  links: {files: [], endpoints: [], entities: [], unitTests: [], integrationTests: [], e2eTests: [], prs: [], qaSignoff: null, review: null, release: null}
+- id: AUTH-020
+  title: Password reset via OTP
+  spec: specs/domains/auth.md
+  status: Approved
+  priority: P0
+  class: Confirmed
+  dependsOn: [AUTH-001, AUTH-021]
+  links: {files: [], endpoints: [], entities: [], unitTests: [], integrationTests: [], e2eTests: [], prs: [], qaSignoff: null, review: null, release: null}
+- id: AUTH-021
+  title: OTP delivery channels (assisted default, firebase flagged, console dev)
+  spec: specs/domains/auth.md
+  status: Approved
+  priority: P0
+  class: Confirmed
+  dependsOn: [AUTH-001]
+  links: {files: [], endpoints: [], entities: [], unitTests: [], integrationTests: [], e2eTests: [], prs: [], qaSignoff: null, review: null, release: null}
+- id: AUTH-023
+  title: Organizer pending-codes screen
+  spec: specs/domains/auth.md
+  status: Approved
+  priority: P0
+  class: Confirmed
+  dependsOn: [AUTH-021]
+  links: {files: [], endpoints: [], entities: [], unitTests: [], integrationTests: [], e2eTests: [], prs: [], qaSignoff: null, review: null, release: null}
+- id: FEE-007
+  title: Payment methods for account activation (cash, UPI-QR, PhonePe flagged)
+  spec: specs/domains/fees-pricing.md
+  status: Approved
+  priority: P0
+  class: Confirmed
+  dependsOn: [FEE-004]
+  links: {files: [], endpoints: [], entities: [], unitTests: [], integrationTests: [], e2eTests: [], prs: [], qaSignoff: null, review: null, release: null}
+- id: FEE-008
+  title: Payment request + approval queue
+  spec: specs/domains/fees-pricing.md
+  status: Approved
+  priority: P0
+  class: Confirmed
+  dependsOn: [FEE-007, ADMIN-006]
+  links: {files: [], endpoints: [], entities: [], unitTests: [], integrationTests: [], e2eTests: [], prs: [], qaSignoff: null, review: null, release: null}
+- id: FEE-009
+  title: Tournament-creation capability folded into organizer fee
+  spec: specs/domains/fees-pricing.md
+  status: Approved
+  priority: P1
+  class: Confirmed
+  dependsOn: [FEE-002]
+  links: {files: [], endpoints: [], entities: [], unitTests: [], integrationTests: [], e2eTests: [], prs: [], qaSignoff: null, review: null, release: null}
+- id: ADMIN-001
+  title: User management CRUD
+  spec: specs/domains/admin-console.md
+  status: Approved
+  priority: P0
+  class: Confirmed
+  dependsOn: [AUTH-013]
+  links: {files: [], endpoints: [], entities: [], unitTests: [], integrationTests: [], e2eTests: [], prs: [], qaSignoff: null, review: null, release: null}
+- id: ADMIN-002
+  title: Suspend / activate / remove accounts
+  spec: specs/domains/admin-console.md
+  status: Approved
+  priority: P0
+  class: Confirmed
+  dependsOn: [AUTH-007, AUTH-015]
+  links: {files: [], endpoints: [], entities: [], unitTests: [], integrationTests: [], e2eTests: [], prs: [], qaSignoff: null, review: null, release: null}
+- id: ADMIN-003
+  title: Role management
+  spec: specs/domains/admin-console.md
+  status: Approved
+  priority: P0
+  class: Confirmed
+  dependsOn: [AUTH-009, AUTH-013]
+  links: {files: [], endpoints: [], entities: [], unitTests: [], integrationTests: [], e2eTests: [], prs: [], qaSignoff: null, review: null, release: null}
+- id: ADMIN-004
+  title: Password reset & share (must-change)
+  spec: specs/domains/admin-console.md
+  status: Approved
+  priority: P0
+  class: Confirmed
+  dependsOn: [AUTH-019]
+  links: {files: [], endpoints: [], entities: [], unitTests: [], integrationTests: [], e2eTests: [], prs: [], qaSignoff: null, review: null, release: null}
+- id: ADMIN-005
+  title: Invites
+  spec: specs/domains/admin-console.md
+  status: Approved
+  priority: P1
+  class: Confirmed
+  dependsOn: [AUTH-018]
+  links: {files: [], endpoints: [], entities: [], unitTests: [], integrationTests: [], e2eTests: [], prs: [], qaSignoff: null, review: null, release: null}
+- id: ADMIN-006
+  title: Approvals queue
+  spec: specs/domains/admin-console.md
+  status: Approved
+  priority: P0
+  class: Confirmed
+  dependsOn: [FEE-008]
+  links: {files: [], endpoints: [], entities: [], unitTests: [], integrationTests: [], e2eTests: [], prs: [], qaSignoff: null, review: null, release: null}
+- id: ADMIN-007
+  title: Identity uniqueness (phone + email)
+  spec: specs/domains/admin-console.md
+  status: Approved
+  priority: P0
+  class: Confirmed
+  dependsOn: [AUTH-018]
+  links: {files: [], endpoints: [], entities: [], unitTests: [], integrationTests: [], e2eTests: [], prs: [], qaSignoff: null, review: null, release: null}
+- id: ANLY-001
+  title: Visitor logging
+  spec: specs/domains/admin-console.md
+  status: Approved
+  priority: P1
+  class: Confirmed
+  dependsOn: []
+  links: {files: [], endpoints: [], entities: [], unitTests: [], integrationTests: [], e2eTests: [], prs: [], qaSignoff: null, review: null, release: null}
+- id: ANLY-002
+  title: Visitor analytics view
+  spec: specs/domains/admin-console.md
+  status: Approved
+  priority: P1
+  class: Confirmed
+  dependsOn: [ANLY-001, ADMIN-001]
+  links: {files: [], endpoints: [], entities: [], unitTests: [], integrationTests: [], e2eTests: [], prs: [], qaSignoff: null, review: null, release: null}
+- id: PLAYER-011
+  title: Profile avatar — upload or role-based default
+  spec: specs/domains/players.md
+  status: Approved
+  priority: P1
+  class: Confirmed
+  dependsOn: [PLAYER-001, PLAYER-002]
+  links: {files: [], endpoints: [], entities: [], unitTests: [], integrationTests: [], e2eTests: [], prs: [], qaSignoff: null, review: null, release: null}

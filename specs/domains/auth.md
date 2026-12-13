@@ -33,20 +33,26 @@ player and a scorer.
 - **Status:** Approved | **Priority:** P0 | **Class:** Confirmed
 - **Actors:** Player, any future user
 - **Description:** Users authenticate with mobile number + one-time
-  password. No passwords.
+  password. OTP remains a supported sign-in method alongside password
+  login (AUTH-019); it is no longer the only method (revised 2026-12-13,
+  D-016 — "No passwords" clause removed).
 - **Business rules:**
   1. OTP is 6 digits, 10-minute validity, single-use, max 5 attempts.
-  2. OTP **delivery** is pluggable. For the ₹0 first deployment (D-010),
-     no SMS provider is affordable — launch uses **assisted OTP**: the
-     code is generated server-side and relayed to the player via the
-     organizer's dashboard (in person or organizer's WhatsApp).
-     OTP semantics (expiry, attempts, single-use, hashed) are identical —
-     a real SMS provider is a config swap later. Pending OQ-OPS-02.
-  3. First verified login creates the user account with role Player.
+  2. OTP **delivery** is pluggable (channels in AUTH-021). Launch default
+     is **assisted OTP**: the code is generated server-side and relayed
+     to the player via the organizer's code-relay screen (AUTH-023).
+     OTP semantics (expiry, attempts, single-use, hashed) are identical
+     across channels — a real SMS provider is a config swap.
+  3. OTP sign-in requires an existing, activated account (AUTH-018);
+     it does not create accounts. Registration is the only account-
+     creation path (revised — auto-create-on-first-login removed, D-016).
 - **Acceptance criteria:**
-  - Given a new phone number, when the user requests OTP and enters the
-    correct code within validity, then an account is created and a session
-    is issued.
+  - Given an activated account's phone number, when the user requests OTP
+    and enters the correct code within validity, then a session is issued.
+  - Given an unregistered phone number, when the user requests OTP for
+    sign-in, then the response indicates no account exists and directs
+    them to registration (anti-enumeration: same externally-visible
+    response shape).
   - Given 5 wrong OTP attempts, when another attempt arrives, then the OTP
     is invalidated and a new one must be requested.
   - Given a verified request, when OTP is re-requested, then the previous
@@ -149,6 +155,114 @@ See [public-experience](public-experience.md).
 - **Status:** Approved | **Priority:** P1 | **Class:** Confirmed
 - User can view sessions, revoke sessions, update non-identity profile
   fields; phone number change requires re-verification.
+
+### AUTH-018 — Registration before sign-in
+- **Status:** Approved | **Priority:** P0 | **Class:** Confirmed
+- **Description:** Sign-in (either method) requires an existing account
+  in `active` status. Registration is the only account-creation path and
+  collects: full name, mobile number, email address, and role.
+- **Business rules:**
+  1. Self-selectable roles at registration: **viewer, player, organizer**
+     only. Scorer, captain, team owner, umpire, tournament admin and
+     super admin are assigned later by organizer/admin (AUTH-009).
+  2. Phone and email are unique identifiers; duplicate registration is
+     rejected with a clear, field-specific error. Normalization: phone
+     stored E.164 (`+91…`), email lowercased and trimmed.
+  3. Mobile number is verified by OTP during registration before the
+     account can activate (AUTH-021 channel selection applies).
+  4. Account status: `pending` until activated; `active` can sign in;
+     `suspended`/`removed` cannot (ADMIN-002). Viewers activate
+     immediately (free); players/organizers activate on payment
+     approval (FEE-007) or admin cash-approval (FEE-008).
+  5. Password is set at registration (AUTH-019); minimum 8 characters.
+- **Acceptance criteria:**
+  - Given complete details + verified phone OTP + (paid role → approved
+    payment), when registration completes, then the account is `active`
+    and the user can sign in.
+  - Given sign-in with an unregistered phone/email, then a clear
+    "register first" response is returned (no account probe details).
+  - Given a `pending`/`suspended` account, sign-in is rejected with a
+    reason the user can act on (payment pending / contact organizer).
+
+### AUTH-019 — Password sign-in (email or phone)
+- **Status:** Approved | **Priority:** P0 | **Class:** Confirmed
+- **Description:** Sign-in accepts identifier + password, where the
+  identifier is an email address **or** a phone number (auto-detected).
+- **Business rules:**
+  1. Passwords hashed with a memory-hard function (bcrypt/argon2id);
+     never stored or logged plaintext.
+  2. Successful sign-in issues the same session pair as OTP sign-in
+     (AUTH-002) — one session model for both methods.
+  3. Wrong-password attempts are rate-limited per identifier + IP
+     (SEC-004); lockout messaging is generic (no account enumeration).
+  4. Suspended/pending accounts fail sign-in with actionable reason.
+- **Acceptance criteria:**
+  - Given correct email+password or phone+password, a session is issued.
+  - Given a wrong password five times, further attempts are throttled
+    and the generic failure does not reveal whether the account exists.
+
+### AUTH-020 — Password reset via OTP
+- **Status:** Approved | **Priority:** P0 | **Class:** Confirmed
+- **Description:** "Forgot password" sends a 6-digit OTP to the account's
+  email **or** mobile — the user picks the channel.
+- **Business rules:**
+  1. Reset OTP shares AUTH-001 semantics (6-digit, 10-min, single-use,
+     hashed, attempt-capped) with `purpose=password_reset`.
+  2. OTP verify → short-lived reset token → set new password → all
+     existing sessions revoked (fresh sign-in required).
+  3. Email channel uses the configured mail sender (OQ-OPS-04); mobile
+     channel uses AUTH-021 selection with assisted fallback.
+  4. If a channel is unavailable, the other is offered — never dead-end.
+
+### AUTH-021 — OTP delivery channels
+- **Status:** Approved | **Priority:** P0 | **Class:** Confirmed
+- **Description:** `OtpSender` is pluggable per channel; selection is
+  env-configured and feature-flagged.
+- **Channels:**
+  1. `assisted` — **launch default**. Code stored for organizer relay
+     (AUTH-001.2, AUTH-023). Always available as fallback.
+  2. `firebase` — real SMS via Google Identity Platform / Firebase
+     phone auth. **Feature-flagged, OFF by default.** Enabling requires:
+     (a) explicit PO approval in D-log, (b) verified free-tier headroom
+     for Indian numbers incl. resends, and (c) an enforced spend guard
+     (daily counter; auto-falls-back to `assisted` at the limit rather
+     than billing). If a hard ₹0 guarantee is not possible, the channel
+     stays disabled (D-017).
+  3. `console` — dev only; throws under `NODE_ENV=production`
+     (unchanged). `OTP_DEV_CODE` is never honored in production.
+- **Business rules:**
+  1. The sign-in/registration UI states how the code will arrive
+     (SMS vs "get a code from your organizer") before and after send —
+     no misleading "check your phone" copy when assisted is active.
+  2. On SMS-provider failure, quota exhaustion, or disablement, the
+     user is offered assisted relay **without re-entering their number**.
+  3. Channel switches never weaken OTP semantics (AUTH-001.1).
+- **Acceptance criteria:**
+  - Given `OTP_CHANNEL=assisted`, send-code response indicates organizer
+    relay and the code lands in the pending-codes store.
+  - Given `OTP_CHANNEL=firebase` with flag off/quota hit, the API falls
+    back to assisted and reports `delivery=assisted` to the client.
+  - Given `NODE_ENV=production`, `OTP_DEV_CODE=123456` verifies nothing.
+
+### AUTH-022 — (reserved)
+
+### AUTH-023 — Organizer pending-codes screen
+- **Status:** Approved | **Priority:** P0 | **Class:** Confirmed
+- **Description:** The manage console shows pending OTP challenges for
+  the organizer's tournament: phone (masked to last 4), 6-digit code,
+  expiry countdown, and a refresh affordance. Source: `GET
+  /auth/otp/pending` (already permission-gated `registration:approve`).
+- **Business rules:**
+  1. Codes display only until used or expired; burned codes disappear.
+  2. First-organizer bootstrap: the platform admin (PO) grants the first
+     organizer account directly (seeded/admin-created, ADMIN-001) — the
+     bootstrap path is documented in DEPLOY.md so no chicken-and-egg
+     exists at deploy time.
+  3. Screen is tournament-scoped; an organizer only sees codes for
+     their tournaments.
+- **Acceptance criteria:**
+  - Given a pending challenge, organizer sees the code within one
+    refresh; after verify/expiry it is gone from the list.
 
 ## Role–permission matrix (MVP)
 

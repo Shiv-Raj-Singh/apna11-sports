@@ -9,7 +9,7 @@ import {
   UseGuards,
 } from "@nestjs/common";
 import type { Response } from "express";
-import { IsEmail, IsIn, IsNotEmpty, IsString, Matches, MaxLength, MinLength } from "class-validator";
+import { IsEmail, IsIn, IsNotEmpty, IsOptional, IsString, Matches, MaxLength, MinLength } from "class-validator";
 import * as bcrypt from "bcryptjs";
 import { OtpService } from "./otp.service";
 import { SessionService } from "./session.service";
@@ -64,7 +64,7 @@ class ResetPasswordDto {
 }
 
 class ChangePasswordDto {
-  @IsString() @IsNotEmpty() currentPassword!: string;
+  @IsString() @IsOptional() currentPassword?: string;
   @IsString() @MinLength(8) @MaxLength(100) newPassword!: string;
 }
 
@@ -414,7 +414,7 @@ export class AuthController {
     const user = await this.prisma.user.findUnique({ where: { id: userId } });
     if (!user) throw Errors.unauthorized();
     if (!user.mustChangePassword) {
-      if (!user.passwordHash || !(await bcrypt.compare(dto.currentPassword, user.passwordHash))) {
+      if (!user.passwordHash || !dto.currentPassword || !(await bcrypt.compare(dto.currentPassword, user.passwordHash))) {
         throw Errors.badCredentials();
       }
     }

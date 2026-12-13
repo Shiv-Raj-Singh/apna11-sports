@@ -23,6 +23,18 @@ export interface OtpSender {
 
 export class DeliveryFailed extends Error {}
 
+/** A dead provider must degrade to assisted fast, never stall the request. */
+const SEND_TIMEOUT_MS = 10_000;
+
+function withTimeout<T>(p: Promise<T>): Promise<T> {
+  return Promise.race([
+    p,
+    new Promise<never>((_, reject) =>
+      setTimeout(() => reject(new DeliveryFailed("OTP delivery timed out")), SEND_TIMEOUT_MS),
+    ),
+  ]);
+}
+
 @Injectable()
 export class ConsoleOtpSender implements OtpSender {
   readonly channel = "console";
@@ -67,6 +79,7 @@ export class EmailOtpSender implements OtpSender {
     const sender = m ? { name: (m[1] ?? "Apna11 Sports").trim(), email: m[2] } : { name: "Apna11 Sports", email: raw };
     const res = await fetch("https://api.brevo.com/v3/smtp/email", {
       method: "POST",
+      signal: AbortSignal.timeout(SEND_TIMEOUT_MS),
       headers: { "content-type": "application/json", accept: "application/json", "api-key": key },
       body: JSON.stringify({
         sender,
@@ -97,12 +110,12 @@ export class EmailOtpSender implements OtpSender {
     }
     const from = process.env.SMTP_FROM ?? "Apna11 Sports <no-reply@apna11.local>";
     try {
-      await t.sendMail({
+      await withTimeout(t.sendMail({
         from,
         to: email,
         subject: "Your Apna11 sign-in code",
         text: `Your Apna11 code is ${code}. It expires in 10 minutes. If you did not request it, ignore this mail.`,
-      });
+      }));
     } catch (e) {
       this.logger.warn(JSON.stringify({ event: "otp.email_failed", error: String(e) }));
       throw new DeliveryFailed("SMTP send failed");
@@ -136,6 +149,7 @@ export class FirebaseOtpSender implements OtpSender {
       `https://identitytoolkit.googleapis.com/v1/accounts:sendVerificationCode?key=${key}`,
       {
         method: "POST",
+        signal: AbortSignal.timeout(SEND_TIMEOUT_MS),
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ phoneNumber: phone }),
       },

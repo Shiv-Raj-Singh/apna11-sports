@@ -50,4 +50,18 @@ describe("EmailOtpSender (AUTH-021.4)", () => {
     process.env.BREVO_API_KEY = "key-x";
     await expect(new EmailOtpSender().send("u@x.com", "000000")).rejects.toThrow(DeliveryFailed);
   });
+
+  it("a hung provider rejects instead of stalling the request", async () => {
+    vi.useFakeTimers();
+    process.env.BREVO_API_KEY = "key-x";
+    process.env.BREVO_SENDER = "noreply@apna11.test";
+    vi.stubGlobal("fetch", vi.fn().mockImplementation((_u: string, init: RequestInit) =>
+      new Promise((_res, rej) => init.signal?.addEventListener("abort", () => rej(new DOMException("Aborted", "AbortError")))),
+    ));
+    const p = new EmailOtpSender().send("u@x.com", "000000");
+    const assertion = expect(p).rejects.toThrow();
+    await vi.advanceTimersByTimeAsync(11_000);
+    await assertion;
+    vi.useRealTimers();
+  });
 });

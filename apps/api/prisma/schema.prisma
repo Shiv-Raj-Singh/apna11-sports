@@ -25,7 +25,7 @@ model User {
   avatarData Bytes?   @map("avatar_data")
   avatarMime String?  @map("avatar_mime")
   name      String
-  status    String   @default("active") // active | pending | suspended | removed
+  status    String   @default("active") // active | pending | suspended | removed | deactivated(self)
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
 

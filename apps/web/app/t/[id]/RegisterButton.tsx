@@ -38,7 +38,7 @@ export function RegisterButton({ tournamentId }: { tournamentId: string }) {
       }
     }
     try {
-      await auth.register(tournamentId);
+      await auth.registerForTournament(tournamentId);
       setStatus("pending");
     } catch {
       setError(t("tournament.registerError"));

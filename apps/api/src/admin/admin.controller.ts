@@ -1,5 +1,5 @@
 import { Body, Controller, Get, HttpCode, Param, Patch, Post, Query, Req, UseGuards } from "@nestjs/common";
-import { IsEmail, IsIn, IsInt, IsOptional, IsString, Matches, Max, MaxLength, Min, MinLength } from "class-validator";
+import { IsEmail, IsIn, IsOptional, IsString, Matches, MaxLength, MinLength } from "class-validator";
 import { AdminService } from "./admin.service";
 import { JwtAuthGuard, requireUserId, type AuthedRequest } from "../auth/jwt-auth.guard";
 import { SessionService } from "../auth/session.service";

@@ -17,6 +17,10 @@
  */
 /* eslint-disable no-console */
 import { PrismaClient } from "@prisma/client";
+import * as bcrypt from "bcryptjs";
+
+/** Documented demo password for seeded users (staging smoke only). */
+let DEMO_HASH = "";
 import type { MatchContext } from "@apna11/scoring-engine";
 import { simulateCompleted, simulateLive, type SimResult } from "./match-sim";
 import {
@@ -54,8 +58,13 @@ async function seedCatalog(now: number) {
       superOverEnabled: true, superOverOvers: 1, superOverWickets: 2,
     },
   });
-  await prisma.user.upsert({ where: { phone: "+919900000099" }, update: {}, create: { id: ORG, phone: "+919900000099", name: "Demo Organizer" } });
-  await prisma.user.upsert({ where: { phone: "+919900000098" }, update: {}, create: { id: SCORER, phone: "+919900000098", name: "Demo Scorer" } });
+  DEMO_HASH = await bcrypt.hash("Demo@12345", 10);
+  const demoUser = (id: string, phone: string, name: string, extra: Record<string, unknown> = {}) => ({
+    id, phone, name, email: `${id}@apna11.test`,
+    status: "active", phoneVerifiedAt: new Date(), passwordHash: DEMO_HASH, ...extra,
+  });
+  await prisma.user.upsert({ where: { phone: "+919900000099" }, update: {}, create: demoUser(ORG, "+919900000099", "Demo Organizer", { canCreateTournament: true }) });
+  await prisma.user.upsert({ where: { phone: "+919900000098" }, update: {}, create: demoUser(SCORER, "+919900000098", "Demo Scorer") });
   await prisma.tournament.upsert({
     where: { id: TID },
     update: { status: "live" },
@@ -87,7 +96,11 @@ async function seedTeamsAndPlayers() {
       await prisma.user.upsert({
         where: { phone: `+9199001${t}${String(i + 1).padStart(2, "0")}1` },
         update: {},
-        create: { id: p.userId, phone: `+9199001${t}${String(i + 1).padStart(2, "0")}1`, name: p.name },
+        create: {
+          id: p.userId, phone: `+9199001${t}${String(i + 1).padStart(2, "0")}1`, name: p.name,
+          email: `${p.userId}@apna11.test`, status: "active",
+          phoneVerifiedAt: new Date(), passwordHash: DEMO_HASH,
+        },
       });
       await prisma.playerProfile.upsert({
         where: { id: p.profileId },

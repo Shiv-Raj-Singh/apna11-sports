@@ -11,7 +11,8 @@
     "howItWorks": "How it works",
     "docs": "Docs",
     "about": "About",
-    "profile": "Profile"
+    "profile": "Profile",
+    "admin": "Admin"
   },
   "home": {
     "heading": "Apna11 Sports",
@@ -83,7 +84,15 @@
     "resultApproved": "Result approved",
     "awaitingResult": "Awaiting provisional result",
     "scorerSearchPh": "Search scorer by name…",
-    "currentScorer": "Scorer"
+    "currentScorer": "Scorer",
+    "pendingCodes": "Pending sign-in codes",
+    "pendingCodesHint": "Tell each person the code next to their number — codes expire in 10 minutes.",
+    "noPendingCodes": "No one is waiting for a code right now.",
+    "refresh": "Refresh",
+    "expires": "expires",
+    "purpose.login": "sign-in",
+    "purpose.register": "registration",
+    "purpose.password_reset": "password reset"
   },
   "table": {
     "team": "Team",
@@ -121,7 +130,21 @@
     "verify": "Verify & sign in",
     "signOut": "Sign out",
     "changePhone": "Change phone number",
-    "somethingWrong": "Something went wrong"
+    "somethingWrong": "Something went wrong",
+    "identifier": "Email or mobile number",
+    "identifierHint": "you@example.com or 98xxxxxxxx",
+    "password": "Password",
+    "forgot": "Forgot password?",
+    "tab": {
+      "password": "Password",
+      "otp": "OTP code"
+    },
+    "sentSms": "Code sent by SMS — check your phone.",
+    "sentEmail": "Code sent to your email — check your inbox.",
+    "sentOrganizer": "Code created — ask your tournament organizer for it.",
+    "noAccount": "No account found for this number.",
+    "noAccountYet": "New here?",
+    "registerLink": "Create an account"
   },
   "score": {
     "myMatches": "My matches",
@@ -617,6 +640,101 @@
       "rejected": "Rejected",
       "withdrawn": "Withdrawn"
     },
-    "noPlayer": "No player profile yet — add your details and you will appear on the public player pages."
+    "noPlayer": "No player profile yet — add your details and you will appear on the public player pages.",
+    "uploadPhoto": "Upload photo",
+    "removePhoto": "Remove",
+    "avatarTooBig": "Could not use that photo — try a smaller one."
+  },
+  "common": {
+    "free": "Free"
+  },
+  "register": {
+    "title": "Create account",
+    "sub": "Register once — then sign in with your password anytime.",
+    "name": "Full name",
+    "phone": "Mobile number",
+    "email": "Email",
+    "role": "I am a…",
+    "role.viewer": "Viewer",
+    "role.viewer.desc": "Watch live scores and results — free forever.",
+    "role.player": "Player",
+    "role.player.desc": "Play in tournaments, get picked in squads. ₹2 one-time.",
+    "role.organizer": "Organizer",
+    "role.organizer.desc": "Run your own tournaments end-to-end. ₹5 one-time.",
+    "password": "Choose a password (min 8 chars)",
+    "submit": "Register",
+    "verify": "Verify & continue",
+    "verified": "Mobile verified.",
+    "feeDue": "Activation fee: {amount} — pay by cash to an admin, or by UPI.",
+    "payMethod": "How will you pay?",
+    "payCash": "Cash — hand it to the organizer/admin",
+    "payUpi": "UPI — send to the organizer's UPI ID and give the UTR",
+    "utr": "UTR / transaction reference",
+    "utrHint": "12-digit UTR from your UPI app",
+    "paySubmit": "Submit payment ({amount})",
+    "backToLogin": "Back to sign in"
+  },
+  "forgot": {
+    "title": "Reset password",
+    "sub": "Get a code on your mobile or email, then choose a new password.",
+    "channel": "Send the code to my…",
+    "channel.mobile": "Mobile",
+    "channel.email": "Email",
+    "send": "Send code",
+    "newPassword": "New password (min 8 chars)",
+    "reset": "Set new password",
+    "done": "Password changed — sign in with the new one."
+  },
+  "changePassword": {
+    "title": "Change password",
+    "sub": "Choose a new password.",
+    "forcedSub": "An admin set a temporary password — choose a new one to continue.",
+    "current": "Current password",
+    "new": "New password (min 8 chars)",
+    "confirm": "Confirm new password",
+    "mismatch": "Passwords do not match",
+    "submit": "Change password"
+  },
+  "admin": {
+    "title": "Admin console",
+    "tab": {
+      "users": "Users",
+      "payments": "Approvals",
+      "visitors": "Visitors"
+    },
+    "searchHint": "Search name, phone or email…",
+    "allStatuses": "All statuses",
+    "search": "Search",
+    "addUser": "+ Add user",
+    "create": "Create",
+    "count": "{count} accounts",
+    "none": "Nothing here yet.",
+    "activate": "Activate",
+    "suspend": "Suspend",
+    "remove": "Remove",
+    "resetPassword": "Reset password",
+    "newTempPassword": "New temporary password (min 8 chars) — share it with the user",
+    "tempPasswordHint": "Temp password (optional — user can also get an OTP)",
+    "makeOrganizer": "Make organizer",
+    "dropOrganizer": "Remove organizer",
+    "makeScorer": "Make scorer",
+    "dropScorer": "Remove scorer",
+    "all": "All",
+    "rejectReason": "Reason for rejection (shown to the user)",
+    "action.account_player": "player account",
+    "action.account_organizer": "organizer account",
+    "action.tournament": "tournament fee",
+    "action.tournament_fee": "tournament fee",
+    "visits": "Visits (30d)",
+    "unique": "Unique visitors",
+    "registered": "Signed-in visits",
+    "anonymous": "Anonymous visits",
+    "col.time": "When",
+    "col.path": "Page",
+    "col.ip": "IP",
+    "col.device": "Device",
+    "col.who": "Visitor",
+    "registeredUser": "Signed in",
+    "anon": "Anonymous"
   }
 }

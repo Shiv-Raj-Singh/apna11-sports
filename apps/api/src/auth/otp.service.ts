@@ -180,8 +180,8 @@ export class OtpService {
 
     try {
       await this.emailSender.send(normalized, code);
-    } catch (e) {
-      if (!(e instanceof DeliveryFailed)) throw e;
+    } catch {
+      // AUTH-020.4: unconfigured/failed SMTP — caller offers mobile channel
       throw Errors.channelUnavailable("email");
     }
 

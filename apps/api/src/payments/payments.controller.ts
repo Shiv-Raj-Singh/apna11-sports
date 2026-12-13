@@ -64,7 +64,8 @@ export class PaymentsController {
   @Post("phonepe/checkout")
   @UseGuards(JwtAuthGuard)
   @HttpCode(200)
-  async phonepeCheckout(@Body() _dto: PhonePeCheckoutDto) {
+  async phonepeCheckout(@Body() dto: PhonePeCheckoutDto) {
+    void dto;
     if (process.env.PHONEPE_ENABLED !== "true") throw Errors.paymentGatewayDisabled();
     // When enabled: create payment via PhonePe PG API with merchantId/key
     // from env, redirectUrl back to the app. Intentionally unreachable now.

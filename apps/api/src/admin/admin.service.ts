@@ -80,7 +80,8 @@ export class AdminService {
       },
     });
     if (!user) throw Errors.notFound("user");
-    const { passwordHash, avatarData, ...safe } = user;
+    const { passwordHash: _ph, avatarData, ...safe } = user;
+    void _ph;
     return { ...safe, hasAvatar: !!avatarData };
   }
 

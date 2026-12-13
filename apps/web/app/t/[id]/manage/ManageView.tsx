@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
-import { ApiError, auth, manage, scorerApi, type Me, type QueueRow } from "../../../lib/auth";
+import { ApiError, auth, manage, scorerApi, type Me, type PendingOtpRow, type QueueRow } from "../../../lib/auth";
 import { matchTitle, statusLabel } from "../../../lib/format";
 import { t } from "../../../lib/strings";
 import type { PublicMatch } from "../../../lib/types";
@@ -174,6 +174,49 @@ function ResultsPanel({ fixtures, busy, onCompute, onApprove }: {
   );
 }
 
+/** AUTH-023: pending OTP codes — organizer relays each code to its user. */
+function PendingCodes({ tournamentId }: { tournamentId: string }) {
+  const [rows, setRows] = useState<PendingOtpRow[]>([]);
+
+  const load = useCallback(() => {
+    void manage.pendingOtp(tournamentId).then(setRows).catch(() => setRows([]));
+  }, [tournamentId]);
+
+  useEffect(() => {
+    load();
+    const id = setInterval(load, 30_000); // codes live 10 min — refresh often
+    return () => clearInterval(id);
+  }, [load]);
+
+  return (
+    <section className="space-y-3">
+      <div className="flex items-center justify-between">
+        <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+          {t("manage.pendingCodes")} ({rows.length})
+        </h2>
+        <button onClick={load} className="text-xs text-slate-400 hover:text-slate-200">
+          {t("manage.refresh")}
+        </button>
+      </div>
+      <p className="text-xs text-slate-500">{t("manage.pendingCodesHint")}</p>
+      {rows.length === 0 && <p className="text-sm text-slate-500">{t("manage.noPendingCodes")}</p>}
+      {rows.map((r) => (
+        <div key={r.id} className="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-900/60 px-4 py-3">
+          <div>
+            <p className="font-medium text-slate-100">{r.assistPhone ?? r.assistEmail ?? "—"}</p>
+            <p className="text-xs text-slate-400">
+              {t(`manage.purpose.${r.purpose}`)} · {t("manage.expires")} {new Date(r.expiresAt).toLocaleTimeString()}
+            </p>
+          </div>
+          <p className="rounded-lg bg-slate-800 px-4 py-2 font-mono text-xl tracking-[0.3em] text-amber-300">
+            {r.assistCode ?? "—"}
+          </p>
+        </div>
+      ))}
+    </section>
+  );
+}
+
 /** Tournament-scoped organizer console: registrations queue, fixtures, scorer assignment. */
 export function ManageView({ tournamentId }: { tournamentId: string }) {
   const router = useRouter();
@@ -261,6 +304,8 @@ export function ManageView({ tournamentId }: { tournamentId: string }) {
 
       {notice && <p className="rounded-xl border border-emerald-800 bg-emerald-950/40 px-4 py-2 text-sm font-medium text-emerald-300">{notice}</p>}
       {error && <p className="rounded-xl border border-red-900 bg-red-950/40 px-4 py-2 text-sm text-red-300">{error}</p>}
+
+      <PendingCodes tournamentId={tournamentId} />
 
       <Registrations
         queue={queue}

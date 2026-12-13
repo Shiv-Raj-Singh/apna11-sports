@@ -7,6 +7,8 @@ import { api } from "../lib/api";
 import { auth, ApiError, type Me, type PlayerHistory } from "../lib/auth";
 import { matchTitle } from "../lib/format";
 import { t } from "../lib/strings";
+import { Avatar } from "../components/Avatar";
+import { AvatarUpload } from "../components/AvatarUpload";
 import type { PlayerCareer } from "../lib/types";
 
 type Scope = { role: string; scopeType: string; scopeId: string };
@@ -275,14 +277,17 @@ export function ProfileView() {
       {/* identity header */}
       <header className="relative overflow-hidden rounded-3xl border border-slate-800 bg-gradient-to-br from-emerald-950/60 via-slate-900 to-slate-950 px-6 py-8 sm:px-8">
         <div className="flex items-center gap-4">
-          <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border border-amber-500/40 bg-amber-500/10 text-2xl font-bold text-amber-300">
-            {(me.name || "?").charAt(0).toUpperCase()}
+          <div className="shrink-0">
+            <Avatar userId={me.id} hasAvatar={me.hasAvatar} category={me.profile?.category} name={me.name} size={64} />
           </div>
           <div className="min-w-0">
             <h1 className="truncate text-2xl font-bold text-slate-50">{me.name || t("profile.title")}</h1>
             <p className="mt-1 text-xs uppercase tracking-[0.2em] text-emerald-400">
               {t("profile.status")}: {me.status}
             </p>
+          </div>
+          <div className="flex flex-col gap-2">
+            <AvatarUpload onDone={() => void auth.me().then(setMe)} />
           </div>
           <button
             onClick={signOut}

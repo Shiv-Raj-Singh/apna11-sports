@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { NavAuth } from "./components/NavAuth";
 import { ServiceWorkerRegister } from "./components/ServiceWorkerRegister";
+import { VisitPing } from "./components/VisitPing";
 import { t } from "./lib/strings";
 import "./globals.css";
 
@@ -75,6 +76,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             </div>
           </nav>
         </header>
+        <VisitPing />
         <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-8">{children}</main>
         <footer className="border-t border-slate-800/80 bg-slate-950">
           <div className="mx-auto max-w-5xl px-4 py-10">

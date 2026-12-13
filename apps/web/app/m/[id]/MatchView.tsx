@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { api } from "../../lib/api";
-import { isLive, matchTitle, resultLabel, statusLabel, teamName } from "../../lib/format";
+import { chaseRuns, isLive, matchTitle, resultLabel, statusLabel, teamName } from "../../lib/format";
 import { useLiveMatch } from "../../lib/live";
 import type { CommentaryRow, PartnershipInnings, PublicMatch } from "../../lib/types";
 import { CommentaryFeed } from "../../components/CommentaryFeed";
@@ -69,6 +69,7 @@ export function MatchView({
 /** UX-002: score first — big innings total, target/chase, live indicator. */
 function ScoreHeader({ match, connected, live }: { match: PublicMatch; connected: boolean; live: boolean }) {
   const inn = match.card?.innings.at(-1);
+  const chase = chaseRuns(match);
   const batting = inn?.battingTeamId;
   const battingName =
     batting === match.teamA.id ? teamName(match.teamA) : batting === match.teamB.id ? teamName(match.teamB) : "";
@@ -86,9 +87,9 @@ function ScoreHeader({ match, connected, live }: { match: PublicMatch; connected
       ) : (
         <p className="mt-2 text-xl font-semibold text-slate-200">{statusLabel(match)}</p>
       )}
-      {inn?.target != null && (
+      {chase && (
         <p className="mt-1 text-sm text-slate-300">
-          {t("match.needMore", { runs: inn.target - inn.runs })} · {t("match.target", { target: inn.target })}
+          {t("match.needMore", { runs: chase.remaining })} · {t("match.target", { target: chase.target })}
         </p>
       )}
       {resultLabel(match) && <p className="mt-1 text-sm font-medium text-emerald-400">{resultLabel(match)}</p>}

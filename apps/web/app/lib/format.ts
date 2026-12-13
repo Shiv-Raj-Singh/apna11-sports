@@ -64,8 +64,15 @@ export function scoreLine(m: PublicMatch): string | null {
 export function chaseLine(m: PublicMatch): string | null {
   const inn = m.card?.innings.at(-1);
   const ballsLeft = m.card?.current?.ballsRemaining;
-  if (!inn || inn.target == null || ballsLeft == null) return null;
+  if (!isLive(m) || !inn || inn.target == null || ballsLeft == null) return null;
   return `need ${Math.max(0, inn.target - inn.runs)} off ${ballsLeft} · target ${inn.target}`;
+}
+
+/** Runs still needed + target while a chase is live; null once the match ends or no chase is on. */
+export function chaseRuns(m: PublicMatch): { remaining: number; target: number } | null {
+  const inn = m.card?.innings.at(-1);
+  if (!isLive(m) || !inn || inn.target == null) return null;
+  return { remaining: Math.max(0, inn.target - inn.runs), target: inn.target };
 }
 
 /** Stored margins predate plural-safe text — normalize "1 runs" etc. at render. */

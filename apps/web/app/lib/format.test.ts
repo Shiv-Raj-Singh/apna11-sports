@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { chaseLine, isDone, isLive, ordinal, resultLabel, scoreLine, sourceLabel, statusLabel } from "./format";
+import { chaseLine, chaseRuns, isDone, isLive, ordinal, resultLabel, scoreLine, sourceLabel, statusLabel } from "./format";
 import type { PublicMatch } from "./types";
 
 const match = (over: Partial<PublicMatch>): PublicMatch => ({
@@ -102,6 +102,20 @@ describe("result + chase labels", () => {
     });
     expect(chaseLine(m)).toBe("need 40 off 26 · target 120");
     expect(chaseLine(match({ status: "live" }))).toBeNull();
+  });
+  it("chase requirement hidden once the match ends (UX-002)", () => {
+    const inn = { battingTeamId: "b", runs: 5, wickets: 0, overs: "0.1", runRate: 30, target: 5,
+      batsmen: [], bowlers: [], extras: {}, fallOfWickets: [] };
+    const over = {
+      phase: "second_innings" as const,
+      innings: [inn],
+      current: { inningsIndex: 1, strikerId: "p1", nonStrikerId: "p2", target: 5, requiredRunRate: 0, ballsRemaining: 58 },
+    };
+    const card = { ...over, innings: [{ ...inn, runs: 11 }] };
+    expect(chaseRuns(match({ status: "completed", card }))).toBeNull();
+    expect(chaseRuns(match({ status: "resultApproved", card }))).toBeNull();
+    expect(chaseLine(match({ status: "completed", card }))).toBeNull();
+    expect(chaseRuns(match({ status: "live", card: over }))).toEqual({ remaining: 0, target: 5 });
   });
 });
 

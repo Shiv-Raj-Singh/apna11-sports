@@ -10,7 +10,7 @@ import { io } from "socket.io-client";
 import { ApiError, scorerApi, type DeliveryPayload, type Me, type Roster, type ScorerState } from "../../lib/auth";
 import { api, socketUrl } from "../../lib/api";
 import { drain, enqueue, queueSize } from "../../lib/pending-queue";
-import { matchTitle, teamName } from "../../lib/format";
+import { isLive, matchTitle, teamName } from "../../lib/format";
 import type { PublicMatch } from "../../lib/types";
 import { DeliveryPad } from "./DeliveryPad";
 import { ParticipantPickers } from "./ParticipantPickers";
@@ -169,7 +169,7 @@ function ScoreStrip({
         <p className="mt-2 font-mono text-2xl font-bold text-amber-400">
           {inn.runs}/{inn.wickets}
           <span className="ml-2 text-sm font-medium text-slate-400">({inn.overs} ov)</span>
-          {inn.target != null && (
+          {isLive(match) && inn.target != null && (
             <span className="ml-2 text-sm font-normal text-slate-300">
               need {Math.max(0, inn.target - inn.runs)} · tgt {inn.target}
             </span>

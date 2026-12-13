@@ -39,6 +39,7 @@ Machine-readable registry: `traceability/requirements.yaml`.
 | [Points table](domains/points-table.md) | POINTS | Points, NRR, tie-breakers, worked examples | Approved |
 | [Auction](domains/auction.md) | AUCTION | Optional module | Future Enhancement |
 | [Fees & pricing](domains/fees-pricing.md) | FEE | Configurable fee catalog, gateway-ready records | Approved |
+| [Admin console & analytics](domains/admin-console.md) | ADMIN, ANLY | User management, approvals, visitor analytics | Approved |
 | [Future modules](domains/future-modules.md) | — | Payments, notifications, multi-sport, etc. | Future Enhancement |
 
 ## Cross-cutting

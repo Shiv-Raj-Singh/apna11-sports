@@ -36,6 +36,31 @@ registrations, career stats aggregated across all of them.
   used on profile, player card, scorecards. Storage approach deferred
   to deployment phase (local disk now, object storage later).
 
+### PLAYER-011 — Profile avatar (upload or role-based default)
+- **Status:** Approved | **Priority:** P1 | **Class:** Confirmed
+- **Description:** every account gets a profile picture — either an
+  uploaded photo or an auto-assigned default keyed to cricket role.
+- **Business rules:**
+  1. Upload path: client compresses to a small image (~≤150 KB webp),
+     API stores it in the database (bytea) — free-tier deployments have
+     no durable filesystem (OQ-OPS-03). Object storage is a later swap.
+  2. Default path: when no upload exists, the UI renders a bundled
+     cricket illustration matching the user's category — batsman /
+     bowler / all-rounder / wicket-keeper (`PlayerProfile.category`),
+     falling back to a generic cricket avatar for non-players and
+     uncategorized players. Defaults are **original/generic artwork —
+     never real cricketers' photographs** (licensing).
+  3. Category is set on the player profile (batsman | bowler |
+     allrounder | keeper); non-player roles (viewer/organizer/scorer/
+     admin) always get the generic avatar.
+  4. Avatar shown on profile, player card, squad/XI lists, manage
+     screens — everywhere a name appears with an identity affordance.
+- **Acceptance criteria:**
+  - Given a batsman-category player with no upload, the profile/card
+    shows the batsman default illustration.
+  - Given an uploaded photo, it replaces the default everywhere and
+    survives API restarts (DB-stored).
+
 ### PLAYER-003 — Tournament registration request
 - **Status:** Approved | **Priority:** P0 | **Class:** Confirmed
 - Player applies to an open tournament during its registration window

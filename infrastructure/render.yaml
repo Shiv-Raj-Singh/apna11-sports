@@ -10,9 +10,8 @@ services:
     region: singapore
     healthCheckPath: /api/v1/health
     buildCommand: >-
-      corepack pnpm install --frozen-lockfile &&
+      NODE_ENV=development corepack pnpm install --frozen-lockfile &&
       corepack pnpm --filter @apna11/api... build &&
-      corepack pnpm --filter @apna11/api exec prisma generate &&
       corepack pnpm --filter @apna11/api exec prisma migrate deploy
     startCommand: node apps/api/dist/main.js
     envVars:

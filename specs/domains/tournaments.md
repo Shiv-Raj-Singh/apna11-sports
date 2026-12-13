@@ -93,3 +93,26 @@ focused on a single tournament at a time (per PO decision).
 - OQ-TOURNAMENT-01: entry fee tracking fields now or with payments module?
   (Proposed: simple "paid/unpaid" flag on team registration now, real
   payments later.)
+
+### TOURNAMENT-012 — Tournament media (images + video links)
+- **Status:** Approved | **Priority:** P0 | **Class:** Confirmed
+- Village audiences respond to visuals, not text. Organizers attach
+  unlimited media to a tournament from the manage console:
+  - **Images** (posters, demo photos, sponsor/announcement ads):
+    client-compressed to webp <= 480KB, stored in the DB (Render disk
+    is ephemeral — OQ-OPS-03), served publicly with cache headers.
+    One image can be flagged `featured` and renders as the public
+    page hero/banner.
+  - **Video links** (YouTube/Vimeo URLs): stored as URLs only — no
+    video bytes in the DB — and embedded on the public page.
+- **Acceptance criteria:**
+  - Given an organizer with `tournament:manage`, when they upload an
+    image or add a video link, then it appears on the public
+    tournament page without a deploy.
+  - Upload rejects files over the byte cap or non-image MIME types;
+    video rows accept only http(s) URLs.
+  - The `featured` image is shown as the public hero; clearing or
+    deleting it falls back to no hero.
+  - Public media list and image bytes require no auth.
+  - Only the tournament manager (or superAdmin) can add, caption,
+    feature, or delete media — audited.

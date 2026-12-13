@@ -461,6 +461,25 @@ export class ScoringService {
     // and which bowler just finished an over.
     const xi = await this.prisma.playingXi.findMany({ where: { matchId } });
     const names = await this.playerNames(m);
+    const tournament = await this.prisma.tournament.findUnique({ where: { id: m.tournamentId } });
+    const tc = (tournament?.config ?? {}) as Record<string, unknown>;
+    const playingSquadSize = typeof tc.playingSquadSize === "number" ? tc.playingSquadSize : 11;
+    // TEAM-006: pre-match lineup editor needs each team's active squad.
+    const squadRows = await this.prisma.squadMember.findMany({
+      where: { teamId: { in: [m.teamAId, m.teamBId].filter((x): x is string => !!x) }, status: "active" },
+      include: { player: { include: { user: { select: { name: true } } } } },
+    });
+    const squad = (teamId: string | null) =>
+      squadRows
+        .filter((s) => s.teamId === teamId)
+        .map((s) => ({
+          playerId: s.playerId,
+          name:
+            (s.player as { user?: { name?: string } | null } | null)?.user?.name ??
+            names.get(s.playerId) ??
+            s.playerId,
+          role: "player" as const,
+        }));
     const inn = state.innings[state.currentInnings];
     const bpo = state.profile.ballsPerOver;
     const roster = (teamId: string | null) =>
@@ -487,6 +506,8 @@ export class ScoringService {
       dismissedIds: atBreak ? [] : (inn?.dismissedIds ?? []),
       retiredHurtIds: atBreak ? [] : (inn?.retiredHurtIds ?? []),
       lastBowlerId: atBreak ? null : (tail[0]?.bowlerId ?? null),
+      playingSquadSize,
+      squads: { teamA: squad(m.teamAId), teamB: squad(m.teamBId) },
       xi: { teamA: roster(m.teamAId), teamB: roster(m.teamBId) },
       names: Object.fromEntries(names),
       lastDeliveries: tail.reverse().map((d) => ({

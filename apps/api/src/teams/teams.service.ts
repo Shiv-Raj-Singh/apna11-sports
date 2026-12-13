@@ -159,12 +159,14 @@ export class TeamsService {
     if (team.id !== match.teamAId && team.id !== match.teamBId) {
       throw Errors.validationFailed(["team is not part of this match"]);
     }
-    await this.assertTeamManager(actorId, team);
-
     const hasDeliveries = await this.prisma.delivery.findFirst({ where: { matchId } });
     if (hasDeliveries) {
       // late change = organizer override only (MATCH-002)
       await assertPermission(this.perms, actorId, "team:manage", "tournament", team.tournamentId);
+    } else if (match.activeScorerId !== actorId) {
+      // pre-match: captain/owner or tournament staff; the assigned scorer may
+      // also lock the lineups — they are the person at the ground (TEAM-006)
+      await this.assertTeamManager(actorId, team);
     }
 
     const t = await this.prisma.tournament.findUnique({ where: { id: team.tournamentId } });

@@ -158,6 +158,8 @@ export interface ScorerState {
   dismissedIds: string[];
   retiredHurtIds: string[];
   lastBowlerId: string | null;
+  playingSquadSize?: number;
+  squads?: { teamA: Roster[]; teamB: Roster[] };
   xi: { teamA: Roster[]; teamB: Roster[] };
   names: Record<string, string>;
   lastDeliveries: { seq: number; innings: number; over: number; ball: number; idempotencyKey: string }[];
@@ -198,6 +200,8 @@ export const scorerApi = {
     post<{ version: number; card: MatchCard }>(`/matches/${matchId}/undo`, { expectedVersion }),
   toss: (matchId: string, winnerId: string, decision: "bat" | "field") =>
     post(`/matches/${matchId}/toss`, { winnerId, decision }),
+  submitXi: (matchId: string, teamId: string, playerIds: string[], captainId: string) =>
+    post(`/matches/${matchId}/xi`, { teamId, playerIds, captainId }),
   start: (matchId: string) => post(`/matches/${matchId}/start`),
   transition: (matchId: string, to: string) => post(`/matches/${matchId}/status`, { to }),
   interruption: (matchId: string, kind: "start" | "end", reason: string) =>

@@ -346,6 +346,22 @@ describe("ScoringService.scorerState + history", () => {
     expect(s.lastBowlerId).toBe("pb1");
   });
 
+  it("TEAM-006: state returns squad rosters + configured playingSquadSize for the lineup editor", async () => {
+    const db = prismaMock();
+    const { svc } = setup(db);
+    await seedLiveMatch(db);
+    await db.tournament.update({ where: { id: "t1" }, data: { config: { playingSquadSize: 7 } } });
+    await db.squadMember.create({ data: { teamId: "ta", playerId: "extra-a" } });
+    await db.playerProfile.create({ data: { id: "extra-a", userId: "u-extra-a" } });
+    await db.user.create({ data: { id: "u-extra-a", name: "Extra A" } });
+    const s = await svc.scorerState("u-scorer", "m1");
+    expect(s.playingSquadSize).toBe(7);
+    expect(s.squads.teamA.length).toBeGreaterThan(0);
+    const extra = s.squads.teamA.find((p) => p.playerId === "extra-a");
+    expect(extra?.name).toBe("Extra A");
+    expect(s.squads.teamB.length).toBeGreaterThanOrEqual(0);
+  });
+
   it("SCORE-011: history visible to tournament admin, denied to scorer", async () => {
     const db = prismaMock();
     const { svc } = setup(db);

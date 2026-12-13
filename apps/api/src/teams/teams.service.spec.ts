@@ -122,6 +122,39 @@ describe("TeamsService playing XI (TEAM-006/007)", () => {
     await expectValidation(svc.submitXi("owner", "m1", "team1", ["p1", "p2", "p3"], "p9"), /captain/);
   });
 
+  it("TEAM-006: assigned scorer may lock lineups before first delivery; not after (MATCH-002)", async () => {
+    const db = prismaMock();
+    await seed(db, { playing: 3 });
+    await db.match.create({
+      data: { id: "m1", tournamentId: "t1", teamAId: "team1", teamBId: "other", activeScorerId: "u-scorer" },
+    });
+    for (const p of ["p1", "p2", "p3"]) {
+      await approvePlayer(db, p);
+      await db.squadMember.create({ data: { teamId: "team1", playerId: p } });
+    }
+    const { svc } = setup(db);
+    // scorer holds no team/tournament grants — still allowed pre-match
+    await expect(svc.submitXi("u-scorer", "m1", "team1", ["p1", "p2", "p3"], "p1")).resolves.toBeTruthy();
+    // after the first delivery the same scorer is locked out
+    await db.delivery.create({ data: { matchId: "m1" } });
+    await expect(svc.submitXi("u-scorer", "m1", "team1", ["p1", "p2", "p3"], "p1")).rejects.toThrow();
+    await expect(svc.submitXi("admin", "m1", "team1", ["p1", "p2", "p3"], "p1")).resolves.toBeTruthy();
+  });
+
+  it("TEAM-006: a non-manager, non-scorer user cannot lock lineups", async () => {
+    const db = prismaMock();
+    await seed(db, { playing: 3 });
+    await db.match.create({
+      data: { id: "m1", tournamentId: "t1", teamAId: "team1", teamBId: "other", activeScorerId: "u-scorer" },
+    });
+    for (const p of ["p1", "p2", "p3"]) {
+      await approvePlayer(db, p);
+      await db.squadMember.create({ data: { teamId: "team1", playerId: p } });
+    }
+    const { svc } = setup(db);
+    await expect(svc.submitXi("rando", "m1", "team1", ["p1", "p2", "p3"], "p1")).rejects.toThrow();
+  });
+
   it("after first delivery, only tournament admin can change XI (MATCH-002)", async () => {
     const db = prismaMock();
     await seed(db, { playing: 3 });

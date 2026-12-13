@@ -88,6 +88,7 @@
     "currentScorer": "Scorer",
     "pendingCodes": "Pending sign-in codes",
     "pendingCodesHint": "Tell each person the code next to their number — codes expire in 10 minutes.",
+    "sendWhatsapp": "WhatsApp",
     "noPendingCodes": "No one is waiting for a code right now.",
     "refresh": "Refresh",
     "expires": "expires",

@@ -209,9 +209,21 @@ function PendingCodes({ tournamentId }: { tournamentId: string }) {
               {t(`manage.purpose.${r.purpose}`)} · {t("manage.expires")} {new Date(r.expiresAt).toLocaleTimeString()}
             </p>
           </div>
-          <p className="rounded-lg bg-slate-800 px-4 py-2 font-mono text-xl tracking-[0.3em] text-amber-300">
-            {r.assistCode ?? "—"}
-          </p>
+          <div className="flex items-center gap-3">
+            {r.assistCode && (
+              <a
+                href={`https://wa.me/?text=${encodeURIComponent(`Apna11 code: ${r.assistCode}\nआपका कोड 10 मिनट में expire होगा। Apna11 Sports`)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-lg border border-emerald-700 bg-emerald-900/40 px-3 py-2 text-xs font-semibold text-emerald-300 hover:bg-emerald-900"
+              >
+                {t("manage.sendWhatsapp")}
+              </a>
+            )}
+            <p className="rounded-lg bg-slate-800 px-4 py-2 font-mono text-xl tracking-[0.3em] text-amber-300">
+              {r.assistCode ?? "—"}
+            </p>
+          </div>
         </div>
       ))}
     </section>

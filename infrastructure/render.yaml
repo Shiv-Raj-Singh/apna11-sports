@@ -1,0 +1,33 @@
+# Render Blueprint — API web service (free tier).
+# Apply: Render dashboard → New → Blueprint → point at this repo.
+# Secrets marked sync:false must be set in the Render dashboard after
+# the service is created (values in DEPLOY.md).
+services:
+  - type: web
+    name: apna11-api
+    runtime: node
+    plan: free
+    healthCheckPath: /api/v1/health
+    buildCommand: >-
+      corepack enable &&
+      pnpm install --frozen-lockfile &&
+      pnpm --filter @apna11/api... build &&
+      pnpm --filter @apna11/api exec prisma generate &&
+      pnpm --filter @apna11/api exec prisma migrate deploy
+    startCommand: node apps/api/dist/main.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: OTP_PEPPER
+        sync: false
+      - key: SESSION_PEPPER
+        sync: false
+      - key: OTP_PROVIDER
+        value: assisted
+      - key: WEB_ORIGIN
+        sync: false
+      # Render injects PORT automatically.

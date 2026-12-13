@@ -45,8 +45,8 @@ export const api = {
   partnerships: (id: string) => get<PartnershipInnings[]>(`/matches/${id}/partnerships`, 15),
   player: (id: string) => get<PlayerPublic>(`/players/${id}`, 300),
   team: (id: string) => get<TeamPublic>(`/teams/${id}`, 60),
-  standings: (tournamentId: string) => get<StandingRow[]>(`/tournaments/${tournamentId}/standings`, 30),
-  leaderboard: (tournamentId: string) => get<Leaderboard>(`/tournaments/${tournamentId}/leaderboard`, 30),
+  standings: (tournamentId: string) => get<StandingRow[]>(`/tournaments/${tournamentId}/standings`, "no-store"),
+  leaderboard: (tournamentId: string) => get<Leaderboard>(`/tournaments/${tournamentId}/leaderboard`, "no-store"),
   playerStats: (id: string) => get<PlayerCareer>(`/players/${id}/stats`, 60),
 };
 

@@ -109,8 +109,18 @@ export function ScorerConsole({ me, initialMatch, initialState }: Props) {
     <div className="space-y-4 pb-24">
       <ScoreStrip match={match} st={st} pending={pending} queued={queued} error={error} />
 
-      {st === null || (match.status === "scheduled" && !match.toss) ? (
+      {match.status === "scheduled" && !match.toss ? (
         <TossPanel match={match} act={act} />
+      ) : st === null ? (
+        <div className="space-y-3 rounded-2xl border border-slate-800 bg-slate-900/60 p-4 text-center">
+          <p className="text-sm text-slate-300">{t("score.stateError")}</p>
+          <button
+            onClick={() => void refresh()}
+            className="rounded-xl border border-slate-700 px-4 py-2 text-sm font-semibold text-slate-200 hover:bg-slate-800"
+          >
+            {t("states.retry")}
+          </button>
+        </div>
       ) : match.status === "scheduled" || match.status === "toss" ? (
         <StartPanel match={match} st={st} act={act} />
       ) : match.status === "live" || match.status === "inningsBreak" ? (

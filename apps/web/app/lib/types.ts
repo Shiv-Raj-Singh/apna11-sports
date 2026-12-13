@@ -25,6 +25,7 @@ export interface PublicMatch {
   stageLabel: string | null;
   startsAt: string | null;
   status: string;
+  published?: boolean;
   teamA: TeamRef;
   teamB: TeamRef;
   venue: VenueRef | null;

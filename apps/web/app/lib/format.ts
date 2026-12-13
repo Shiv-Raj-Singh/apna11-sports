@@ -89,7 +89,7 @@ export function statusLabel(m: PublicMatch): string {
     case "live": return "LIVE";
     case "inningsBreak": return "INNINGS BREAK";
     case "toss": return "TOSS";
-    case "scheduled": return when(m.startsAt);
+    case "scheduled": return m.startsAt ? when(m.startsAt) : "Unscheduled";
     case "resultApproved":
     case "completed": return resultLabel(m) ?? "Completed";
     case "abandoned": return "Abandoned";

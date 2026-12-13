@@ -362,6 +362,42 @@ describe("ScoringService.scorerState + history", () => {
     expect(s.squads.teamB.length).toBeGreaterThanOrEqual(0);
   });
 
+  it("TEAM-006: generated fixture (toss done, no XI) returns both squads for the lineup editor", async () => {
+    const db = prismaMock();
+    const { svc } = setup(db);
+    await db.rulesProfile.create({ data: PROFILE });
+    await db.tournament.create({ data: { id: "t1" } });
+    await db.team.create({ data: { id: "ta" } });
+    await db.team.create({ data: { id: "tb" } });
+    await db.user.create({ data: { id: "u-scorer", name: "Scorer Sam" } });
+    await db.match.create({
+      data: {
+        id: "m1",
+        tournamentId: "t1",
+        teamAId: "ta",
+        teamBId: "tb",
+        status: "toss",
+        version: 1,
+        activeScorerId: "u-scorer",
+        rulesProfileId: "rp1",
+        tossWinnerId: "ta",
+        tossDecision: "bat",
+        publishedAt: new Date(),
+      },
+    });
+    for (const [teamId, p] of [["ta", "sa1"], ["ta", "sa2"], ["tb", "sb1"], ["tb", "sb2"]] as const) {
+      await db.squadMember.create({ data: { teamId, playerId: p } });
+      await db.playerProfile.create({ data: { id: p, userId: `u-${p}` } });
+      await db.user.create({ data: { id: `u-${p}`, name: p.toUpperCase() } });
+    }
+    const s = await svc.scorerState("u-scorer", "m1");
+    expect(s.squads.teamA.map((x) => x.playerId).sort()).toEqual(["sa1", "sa2"]);
+    expect(s.squads.teamB.map((x) => x.playerId).sort()).toEqual(["sb1", "sb2"]);
+    expect(s.squads.teamA[0]!.name).toBe("SA1");
+    expect(s.xi.teamA).toHaveLength(0);
+    expect(s.xi.teamB).toHaveLength(0);
+  });
+
   it("SCORE-011: history visible to tournament admin, denied to scorer", async () => {
     const db = prismaMock();
     const { svc } = setup(db);

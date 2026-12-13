@@ -61,6 +61,7 @@
     "approved": "Registration approved",
     "rejected": "Registration rejected",
     "fixtures": "Fixtures",
+    "draft": "Draft",
     "generate": "Generate fixtures",
     "generating": "Generating…",
     "publish": "Publish fixtures",
@@ -158,14 +159,15 @@
     "xi": "Playing XI",
     "xiHint": "Save both lineups to open scoring.",
     "xiNoTeam": "Team TBD",
-    "xiSmallSquad": "squad has only {count}",
+    "xiSmallSquad": "only {count} of {size} eligible — organizer must add players to this squad",
     "xiSaved": "Saved",
     "xiNeed": "pick {count} more",
     "xiNeedCaptain": "pick a captain",
     "xiUnsaved": "Unsaved changes",
     "xiCaptain": "Captain",
     "xiSave": "Save XI",
-    "openScoring": "Open scoring"
+    "openScoring": "Open scoring",
+    "stateError": "Could not load the match state — check your connection and retry."
   },
   "player": {
     "village": "Village",

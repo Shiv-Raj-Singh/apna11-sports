@@ -53,6 +53,17 @@ describe("FixturesService (FIXTURE-002/003/005/007)", () => {
     );
   });
 
+  it("PUBLIC-005/FIXTURE-004: published fixture without start time is publicly visible", async () => {
+    const db = prismaMock();
+    await seed(db);
+    const svc = setup(db);
+    await svc.generate("admin", "t1", { format: "round_robin" }); // no startDate -> unscheduled
+    await svc.publish("admin", "t1");
+    const pub = await svc.listPublic("t1");
+    expect(pub).toHaveLength(6);
+    expect(pub.every((m) => m.startsAt === null && m.published)).toBe(true);
+  });
+
   it("knockout: TBD slots carry W:/L: sources resolved to real match ids", async () => {
     const db = prismaMock();
     await seed(db);
@@ -118,7 +129,7 @@ describe("FixturesService (FIXTURE-002/003/005/007)", () => {
   it("publicMatch hides TBD slots but exposes source refs", () => {
     const view = publicMatch({
       id: "m1", tournamentId: "t1", stage: "final", round: 2, stageLabel: "Final",
-      startsAt: null, status: "scheduled", teamASource: "W:m0", teamBSource: "W:m1",
+      startsAt: null, status: "scheduled", publishedAt: null, teamASource: "W:m0", teamBSource: "W:m1",
       teamA: null, teamB: null, venue: null, result: null,
     });
     expect(view.teamA).toEqual({ tbd: true, source: "W:m0" });

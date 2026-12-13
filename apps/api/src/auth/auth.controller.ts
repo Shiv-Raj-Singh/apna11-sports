@@ -151,7 +151,7 @@ export class AuthController {
       after: { role: dto.role, phoneHash: this.otp.phoneHash(phone) },
     });
 
-    const sent = await this.otp.request(phone, "register");
+    const sent = await this.otp.request(phone, "register", { deliverToEmail: email });
     return { ok: true, data: { ...sent, next: "verify_phone", userId: user.id } };
   }
 
@@ -162,10 +162,12 @@ export class AuthController {
     const user = await this.prisma.user.findUnique({ where: { phone }, include: { roleGrants: true } });
     if (!user || user.status !== "pending") throw Errors.otpInvalid();
 
-    await this.otp.verifyByPhone(phone, dto.code, "register");
+    const { channel } = await this.otp.verifyByPhone(phone, dto.code, "register");
+    // AUTH-021.4: mark the channel actually proven — email-delivered codes
+    // verify the inbox, not the handset (phone verification stays TODO).
     await this.prisma.user.update({
       where: { id: user.id },
-      data: { phoneVerifiedAt: new Date() },
+      data: channel === "email" ? { emailVerifiedAt: new Date() } : { phoneVerifiedAt: new Date() },
     });
 
     const role = user.roleGrants[0]?.role ?? "player";

@@ -117,6 +117,30 @@ describe("OtpService (AUTH-001/018/020/021)", () => {
     expect(c.assistCode).toBeUndefined();
   });
 
+  it("AUTH-021.4: delivery email wins — emailed, phone-keyed, relay-backed", async () => {
+    const db = prismaMock();
+    const s = senders();
+    const svc = service(db, s);
+    const res = await svc.request("+919876543210", "register", { deliverToEmail: "user@example.com" });
+    expect(res.delivery).toBe("email");
+    expect(s.email.send).toHaveBeenCalledWith("user@example.com", expect.any(String));
+    const c = db.otpChallenge.rows[0]!;
+    expect(c.channel).toBe("email");
+    expect(c.phoneHash).toBe(hash("+919876543210")); // phone-keyed — verifyByPhone works
+    expect(c.assistCode).toMatch(/^\d{6}$/); // relay backup populated
+    const { channel } = await svc.verifyByPhone("+919876543210", c.assistCode as string, "register");
+    expect(channel).toBe("email");
+  });
+
+  it("AUTH-021.4: SMTP failure falls back to assisted on the same request", async () => {
+    const db = prismaMock();
+    const s = senders();
+    s.email.send = vi.fn().mockRejectedValue(new Error("SMTP_URL not configured"));
+    const res = await service(db, s).request("+919876543210", "register", { deliverToEmail: "x@y.z" });
+    expect(res.delivery).toBe("assisted");
+    expect(db.otpChallenge.rows[0]!.channel).toBe("assisted");
+  });
+
   it("purposes are isolated — a register code cannot log in", async () => {
     const db = prismaMock();
     const s = senders();

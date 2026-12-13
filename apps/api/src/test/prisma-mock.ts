@@ -24,7 +24,7 @@ function matches(row: Row, where: Where): boolean {
     const cond = v as Row;
     if ("gt" in cond) return (row[k] as Date) > (cond.gt as Date);
     if ("in" in cond) return (cond.in as unknown[]).includes(row[k]);
-    if ("not" in cond) return row[k] !== cond.not;
+    if ("not" in cond) return cond.not === null ? row[k] != null : row[k] !== cond.not; // IS NOT NULL excludes absent fields too
     // compound unique key: { a_b: { a: x, b: y } } -> flatten to row[a]==x && row[b]==y
     if (!(k in row) && Object.values(cond).every((c) => c === null || typeof c !== "object")) {
       return Object.entries(cond).every(([ck, cv]) => row[ck] === cv);

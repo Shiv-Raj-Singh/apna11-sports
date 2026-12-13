@@ -34,6 +34,14 @@ services:
       # the Render dashboard only (sync:false) — never commit it.
       - key: FIREBASE_API_KEY
         sync: false
+      # AUTH-021.4: registration OTP by email. Any free SMTP works — e.g.
+      # smtps://<gmail>:<app-password>@smtp.gmail.com:465 or Brevo free
+      # tier. Unset → email delivery fails over to assisted relay, so the
+      # feature simply stays dormant until configured.
+      - key: SMTP_URL
+        sync: false
+      - key: SMTP_FROM
+        sync: false
       - key: OTP_SMS_DAILY_CAP
         value: "25"
       - key: COOKIE_SAMESITE

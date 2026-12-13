@@ -150,10 +150,10 @@ function RegisterForm() {
       {step === "otp" && (
         <form onSubmit={submitOtp} className="mt-6 space-y-4">
           <p className="rounded-lg border border-slate-700 bg-slate-900/60 px-3 py-2 text-sm text-slate-300">
-            {delivery === "sms" ? t("auth.sentSms") : t("auth.sentOrganizer")}
+            {delivery === "sms" ? t("auth.sentSms") : delivery === "email" ? t("auth.sentEmail") : t("auth.sentOrganizer")}
           </p>
           <label className="block">
-            <span className="text-sm text-slate-400">{t("auth.code")} · {form.phone}</span>
+            <span className="text-sm text-slate-400">{t("auth.code")} · {delivery === "email" ? form.email : form.phone}</span>
             <input
               type="text" inputMode="numeric" pattern="\d{6}" value={code}
               onChange={(e) => setCode(e.target.value)} required autoFocus

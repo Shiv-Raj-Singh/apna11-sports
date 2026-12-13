@@ -92,6 +92,7 @@ export class OtpService {
   async request(
     phone: string,
     purpose: OtpPurpose = "login",
+    opts?: { deliverToEmail?: string },
   ): Promise<{ challengeId: string; expiresInSec: number; delivery: OtpDelivery; devCode?: string }> {
     const phoneHash = this.phoneHash(phone);
     const now = Date.now();
@@ -116,14 +117,27 @@ export class OtpService {
     const devFixed = isDev ? process.env.OTP_DEV_CODE : undefined;
     const code = devFixed ?? String(randomInt(0, 1_000_000)).padStart(6, "0");
 
-    let channel = await this.resolveChannel();
+    let channel: string | null = null;
+    // AUTH-021.4: caller-supplied delivery email wins (registration
+    // verification) — SMTP failure falls through to normal resolution.
+    if (opts?.deliverToEmail) {
+      try {
+        await this.emailSender.send(opts.deliverToEmail, code);
+        channel = "email";
+      } catch (e) {
+        this.logger.warn(
+          JSON.stringify({ event: "otp.email_delivery_failed", phoneHash, error: String(e) }),
+        );
+      }
+    }
+    channel ??= await this.resolveChannel();
     let providerRef: string | null = null;
     try {
       if (channel === "firebase") {
         providerRef = (await this.firebase.send(phone)) as string;
       } else if (channel === "console") {
         await this.console_.send(phone, code);
-      } else {
+      } else if (channel === "assisted") {
         await this.assisted.send();
       }
     } catch (e) {
@@ -135,7 +149,9 @@ export class OtpService {
       channel = "assisted";
     }
 
-    const assisted_ = channel === "assisted";
+    // assisted + email both keep relay fields populated: the pending-codes
+    // screen stays a fallback when email lands in spam (AUTH-021.4).
+    const assisted_ = channel === "assisted" || channel === "email";
     const challenge = await this.prisma.otpChallenge.create({
       data: {
         phoneHash,
@@ -150,7 +166,13 @@ export class OtpService {
 
     this.logger.log(JSON.stringify({ event: "otp.requested", phoneHash, purpose, channel }));
     const delivery: OtpDelivery =
-      channel === "firebase" ? "sms" : channel === "console" ? "console" : "assisted";
+      channel === "firebase"
+        ? "sms"
+        : channel === "console"
+          ? "console"
+          : channel === "email"
+            ? "email"
+            : "assisted";
     const res: { challengeId: string; expiresInSec: number; delivery: OtpDelivery; devCode?: string } = {
       challengeId: challenge.id,
       expiresInSec: OTP_TTL_MS / 1000,
@@ -220,8 +242,8 @@ export class OtpService {
     return res.ok;
   }
 
-  /** Verify by phone+code for a given purpose. */
-  async verifyByPhone(phone: string, code: string, purpose: OtpPurpose = "login"): Promise<void> {
+  /** Verify by phone+code for a given purpose. Returns the delivery channel used. */
+  async verifyByPhone(phone: string, code: string, purpose: OtpPurpose = "login"): Promise<{ channel: string }> {
     const phoneHash = this.phoneHash(phone);
     const challenge = await this.prisma.otpChallenge.findFirst({
       where: { phoneHash, purpose, usedAt: null },
@@ -253,6 +275,7 @@ export class OtpService {
       data: { usedAt: new Date(), assistCode: null }, // burn the displayed code
     });
     this.logger.log(JSON.stringify({ event: "otp.verified", phoneHash, purpose }));
+    return { channel: challenge.channel };
   }
 
   async verifyByEmail(email: string, code: string, purpose: OtpPurpose = "password_reset"): Promise<void> {
@@ -283,7 +306,7 @@ export class OtpService {
   /** AUTH-023: organizer-visible pending challenges (assisted relay). */
   async pendingChallenges(limit = 50) {
     const rows = await this.prisma.otpChallenge.findMany({
-      where: { usedAt: null, expiresAt: { gt: new Date() }, channel: "assisted" },
+      where: { usedAt: null, expiresAt: { gt: new Date() }, assistCode: { not: null } },
       orderBy: { createdAt: "desc" },
       take: limit,
       select: {

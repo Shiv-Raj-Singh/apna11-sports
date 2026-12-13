@@ -241,6 +241,13 @@ export class TeamsService {
         jerseyName: m.jerseyName,
         category: m.player.category,
       })),
+      squadMembers: team.squadMembers.map((m) => ({
+        id: m.id,
+        playerId: m.playerId,
+        jerseyNo: m.jerseyNo,
+        jerseyName: m.jerseyName,
+        player: { user: { name: m.player.user.name } },
+      })),
     };
   }
 }

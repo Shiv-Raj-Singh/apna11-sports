@@ -2348,20 +2348,25 @@
   links:
     files:
     - apps/api/src/matches/match-lifecycle.service.ts
+    - apps/api/src/teams/teams.service.ts
+    - apps/web/app/score/[id]/ScorerConsole.tsx
     endpoints:
     - POST /api/v1/matches/:id/start
+    - POST /api/v1/matches/:id/xi
     entities:
     - PlayingXi
     - Match
     unitTests:
     - apps/api/src/matches/match-lifecycle.service.spec.ts
+    - apps/api/src/teams/teams.service.spec.ts
     integrationTests: []
     e2eTests: []
     prs:
     - feat/epic-4-fixtures
     - feat/scorer-console
-    qaSignoff: null
-    review: null
+    - feat/playing-xi-selector
+    qaSignoff: "Kavya #21 (live browser: 2-over + full 10-over + mobile 390px)"
+    review: "Vikram #21 approved; merged 3c51c49"
     release: null
 - id: MATCH-003
   title: Match start
@@ -3365,15 +3370,23 @@
     files:
     - apps/api/src/teams/teams.service.ts
     - apps/api/src/teams/teams.controller.ts
-    endpoints: []
+    - apps/api/src/matches/scoring.service.ts
+    - apps/web/app/score/[id]/ScorerConsole.tsx
+    - apps/web/app/lib/auth.ts
+    endpoints:
+    - POST /api/v1/matches/:id/xi
+    - GET /api/v1/matches/:id/state
     entities: []
-    unitTests: []
+    unitTests:
+    - apps/api/src/teams/teams.service.spec.ts
+    - apps/api/src/matches/scoring.service.spec.ts
     integrationTests: []
     e2eTests: []
     prs:
     - feat/epic-3-structure
-    qaSignoff: null
-    review: null
+    - feat/playing-xi-selector
+    qaSignoff: "Kavya #21 (live browser: 2-over + full 10-over + mobile 390px)"
+    review: "Vikram #21 approved; merged 3c51c49"
     release: null
 - id: TEAM-007
   title: Captain designation

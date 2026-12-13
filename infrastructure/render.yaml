@@ -12,7 +12,7 @@ services:
     buildCommand: >-
       NODE_ENV=development corepack pnpm install --frozen-lockfile &&
       corepack pnpm --filter @apna11/api... build &&
-      corepack pnpm --filter @apna11/api exec prisma migrate deploy
+      DATABASE_URL="$(printf %s "$DATABASE_URL" | sed 's/-pooler//')" corepack pnpm --filter @apna11/api exec prisma migrate deploy
     startCommand: node apps/api/dist/main.js
     envVars:
       - key: NODE_ENV

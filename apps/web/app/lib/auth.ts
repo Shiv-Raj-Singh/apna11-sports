@@ -202,7 +202,68 @@ export const manage = {
   /** AUTH-023: pending OTP codes for organizer relay. */
   pendingOtp: (tournamentId: string) =>
     call<PendingOtpRow[]>(`/auth/otp/pending?tournamentId=${encodeURIComponent(tournamentId)}`),
+  /** TOURNAMENT-010: setup wizard. */
+  createTournament: (d: {
+    name: string;
+    village?: string;
+    season?: string;
+    description?: string;
+    startDate?: string;
+    endDate?: string;
+    playerRegOpenAt?: string;
+    playerRegCloseAt?: string;
+    teamRegOpenAt?: string;
+    teamRegCloseAt?: string;
+  }) => call<{ id: string }>("/tournaments", { method: "POST", body: JSON.stringify(d) }),
+  transitionTournament: (tournamentId: string, to: string) =>
+    call(`/tournaments/${tournamentId}/status`, { method: "POST", body: JSON.stringify({ to }) }),
+  /** TOURNAMENT-011 + TEAM-008: teams + squads + announcements. */
+  teams: (tournamentId: string) => call<TeamRow[]>(`/tournaments/${tournamentId}/teams`),
+  createTeam: (tournamentId: string, d: { name: string; code: string; village?: string }) =>
+    call<TeamRow>(`/tournaments/${tournamentId}/teams`, { method: "POST", body: JSON.stringify(d) }),
+  decideTeam: (teamId: string, approve: boolean) =>
+    call(`/teams/${teamId}/${approve ? "approve" : "reject"}`, { method: "POST", body: JSON.stringify({}) }),
+  teamDetail: (teamId: string) => call<TeamDetail>(`/teams/${teamId}`),
+  addSquad: (teamId: string, d: { playerId: string; jerseyNo?: number; jerseyName?: string }) =>
+    call(`/teams/${teamId}/squad`, { method: "POST", body: JSON.stringify(d) }),
+  removeSquad: (teamId: string, playerId: string) =>
+    call(`/teams/${teamId}/squad/${playerId}`, { method: "DELETE" }),
+  registrations: (tournamentId: string, status: string) =>
+    call<QueueRow[]>(`/tournaments/${tournamentId}/registrations?status=${status}`),
+  announce: (tournamentId: string, title: string, body: string) =>
+    call(`/tournaments/${tournamentId}/announcements`, { method: "POST", body: JSON.stringify({ title, body }) }),
+  deleteAnnouncement: (tournamentId: string, announcementId: string) =>
+    call(`/tournaments/${tournamentId}/announcements/${announcementId}`, { method: "DELETE" }),
+  tournament: (tournamentId: string) =>
+    call<{ id: string; name: string; status: string; announcements: AnnouncementRow[] }>(`/tournaments/${tournamentId}`),
 };
+
+export interface TeamRow {
+  id: string;
+  name: string;
+  code: string;
+  status: string;
+  village: string | null;
+}
+
+export interface SquadMemberRow {
+  id: string;
+  playerId: string;
+  jerseyNo: number | null;
+  jerseyName: string | null;
+  player: { user: { name: string } };
+}
+
+export interface TeamDetail extends TeamRow {
+  squadMembers: SquadMemberRow[];
+}
+
+export interface AnnouncementRow {
+  id: string;
+  title: string;
+  body: string;
+  publishedAt: string;
+}
 
 export interface PendingOtpRow {
   id: string;

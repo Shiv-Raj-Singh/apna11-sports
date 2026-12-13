@@ -12,7 +12,8 @@
     "docs": "Docs",
     "about": "About",
     "profile": "Profile",
-    "admin": "Admin"
+    "admin": "Admin",
+    "newTournament": "New tournament"
   },
   "home": {
     "heading": "Apna11 Sports",
@@ -92,7 +93,22 @@
     "expires": "expires",
     "purpose.login": "sign-in",
     "purpose.register": "registration",
-    "purpose.password_reset": "password reset"
+    "purpose.password_reset": "password reset",
+    "teams": "Teams",
+    "addTeam": "+ Add team",
+    "teamName": "Team name",
+    "teamCode": "Code",
+    "noTeams": "No teams yet.",
+    "squad": "Squad",
+    "squadEmpty": "No squad members yet.",
+    "addToSquad": "Add to squad",
+    "approvedPlayers": "Approved players",
+    "announcements": "Announcements",
+    "announceTitle": "Title",
+    "announceBody": "Message",
+    "post": "Post",
+    "noAnnounce": "No announcements yet.",
+    "del": "Delete"
   },
   "table": {
     "team": "Team",
@@ -742,5 +758,38 @@
     "col.who": "Visitor",
     "registeredUser": "Signed in",
     "anon": "Anonymous"
+  },
+  "wizard": {
+    "title": "Set up your tournament",
+    "denied": "Tournament setup is for approved organizers. Your account needs the organizer upgrade first.",
+    "s1": "Details",
+    "s2": "Teams",
+    "s3": "Squads",
+    "s4": "Fixtures",
+    "name": "Tournament name *",
+    "village": "Village / town",
+    "season": "Season (e.g. 2026)",
+    "start": "Start date",
+    "end": "End date",
+    "description": "Description (optional)",
+    "create": "Create tournament",
+    "teamsHint": "Add each team — it is approved automatically.",
+    "teamName": "Team name",
+    "teamCode": "Code (e.g. RPL)",
+    "teamVillage": "Village",
+    "addTeam": "+ Add team",
+    "needTwo": "Add at least two approved teams to continue.",
+    "nextSquads": "Next: squads",
+    "squadsHint": "Add approved players to each squad. Players register themselves from the public tournament page.",
+    "noRegistrants": "No approved players yet — share the tournament link so players register; approve them in Manage, then add them here (you can also do this later).",
+    "pickPlayer": "Pick a player…",
+    "add": "Add",
+    "remove": "Remove",
+    "nextFixtures": "Next: fixtures",
+    "fixturesHint": "Generate the schedule and publish it publicly.",
+    "publish": "Generate & publish fixtures",
+    "done": "Your tournament is live!",
+    "doneHint": "Fixtures are public — share the link so players register, then approve them and finish squads in the manage console.",
+    "manage": "Open manage console"
   }
 }

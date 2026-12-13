@@ -28,8 +28,17 @@ export function NavAuth() {
     );
   }
   const isAdmin = me.roles.some((r) => r.role === "superAdmin" && r.scopeType === "global");
+  const canCreate = me.canCreateTournament || isAdmin;
   return (
     <span className="flex items-center gap-2">
+      {canCreate && (
+        <Link
+          href="/t/new"
+          className="rounded-lg border border-slate-600 px-3 py-1.5 text-sm font-semibold text-slate-300 transition hover:bg-slate-800"
+        >
+          {t("nav.newTournament")}
+        </Link>
+      )}
       {isAdmin && (
         <Link
           href="/admin"

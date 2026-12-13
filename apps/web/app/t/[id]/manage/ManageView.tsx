@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
-import { ApiError, auth, manage, scorerApi, type Me, type PendingOtpRow, type QueueRow } from "../../../lib/auth";
+import { ApiError, auth, manage, scorerApi, type AnnouncementRow, type Me, type PendingOtpRow, type QueueRow, type TeamDetail, type TeamRow } from "../../../lib/auth";
 import { matchTitle, statusLabel } from "../../../lib/format";
 import { t } from "../../../lib/strings";
 import type { PublicMatch } from "../../../lib/types";
@@ -218,6 +218,154 @@ function PendingCodes({ tournamentId }: { tournamentId: string }) {
 }
 
 /** Tournament-scoped organizer console: registrations queue, fixtures, scorer assignment. */
+/** TOURNAMENT-011 + TEAM-008: create/approve teams, manage squads from approved registrants. */
+function TeamsSection({ tournamentId, setError }: { tournamentId: string; setError: (e: string) => void }) {
+  const [teams, setTeams] = useState<TeamRow[]>([]);
+  const [form, setForm] = useState({ name: "", code: "", village: "" });
+  const [openTeam, setOpenTeam] = useState<string | null>(null);
+  const [detail, setDetail] = useState<TeamDetail | null>(null);
+  const [players, setPlayers] = useState<QueueRow[]>([]);
+  const [pickId, setPickId] = useState("");
+
+  const load = useCallback(() => {
+    void manage.teams(tournamentId).then(setTeams).catch((e) => setError(e instanceof ApiError ? e.message : t("auth.somethingWrong")));
+  }, [tournamentId, setError]);
+  useEffect(load, [load]);
+
+  const create = () => {
+    manage
+      .createTeam(tournamentId, { name: form.name.trim(), code: form.code.trim().toUpperCase(), ...(form.village.trim() ? { village: form.village.trim() } : {}) })
+      .then(() => { setForm({ name: "", code: "", village: "" }); load(); })
+      .catch((e) => setError(e instanceof ApiError ? e.message : t("auth.somethingWrong")));
+  };
+  const decide = (id: string, ok: boolean) => {
+    void manage.decideTeam(id, ok).then(load).catch((e) => setError(e instanceof ApiError ? e.message : t("auth.somethingWrong")));
+  };
+  const openSquad = (id: string) => {
+    setOpenTeam(openTeam === id ? null : id);
+    if (openTeam !== id) {
+      void manage.teamDetail(id).then(setDetail).catch(() => setDetail(null));
+      void manage.registrations(tournamentId, "approved").then(setPlayers).catch(() => setPlayers([]));
+    }
+  };
+  const add = (teamId: string) => {
+    if (!pickId) return;
+    manage
+      .addSquad(teamId, { playerId: pickId })
+      .then(() => { setPickId(""); return manage.teamDetail(teamId); })
+      .then(setDetail)
+      .catch((e) => setError(e instanceof ApiError ? e.message : t("auth.somethingWrong")));
+  };
+  const remove = (teamId: string, playerId: string) => {
+    void manage.removeSquad(teamId, playerId).then(() => manage.teamDetail(teamId)).then(setDetail)
+      .catch((e) => setError(e instanceof ApiError ? e.message : t("auth.somethingWrong")));
+  };
+
+  return (
+    <section className="space-y-3">
+      <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+        {t("manage.teams")} ({teams.length})
+      </h2>
+      <div className="flex flex-wrap gap-2">
+        <input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder={t("manage.teamName")} className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-sm text-slate-100" />
+        <input value={form.code} onChange={(e) => setForm({ ...form, code: e.target.value })} placeholder={t("manage.teamCode")} maxLength={5} className="w-24 rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-sm text-slate-100" />
+        <input value={form.village} onChange={(e) => setForm({ ...form, village: e.target.value })} placeholder={t("wizard.teamVillage")} className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-sm text-slate-100" />
+        <button disabled={!form.name.trim() || !form.code.trim()} onClick={create} className="rounded-lg bg-slate-700 px-3 py-1.5 text-sm font-semibold text-slate-100 hover:bg-slate-600 disabled:opacity-50">
+          {t("manage.addTeam")}
+        </button>
+      </div>
+      {teams.length === 0 && <p className="text-sm text-slate-500">{t("manage.noTeams")}</p>}
+      {teams.map((tm) => (
+        <div key={tm.id} className="rounded-xl border border-slate-800 bg-slate-900/60 px-4 py-3">
+          <button onClick={() => openSquad(tm.id)} className="flex w-full items-center justify-between text-left">
+            <p className="font-medium text-slate-100">{tm.name} <span className="text-xs text-slate-500">({tm.code})</span></p>
+            <span className="flex items-center gap-2">
+              <span className={`text-xs font-semibold ${tm.status === "approved" ? "text-emerald-400" : "text-amber-400"}`}>{tm.status}</span>
+              {tm.status !== "approved" && (
+                <span onClick={(e) => { e.stopPropagation(); decide(tm.id, true); }} className="cursor-pointer rounded-lg bg-emerald-600 px-2 py-1 text-xs font-semibold text-white">
+                  {t("manage.approve")}
+                </span>
+              )}
+            </span>
+          </button>
+          {openTeam === tm.id && (
+            <div className="mt-3 border-t border-slate-800 pt-3">
+              <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">{t("manage.squad")}</p>
+              {!detail || detail.squadMembers.length === 0 ? (
+                <p className="mt-1 text-sm text-slate-500">{t("manage.squadEmpty")}</p>
+              ) : (
+                <ul className="mt-1 space-y-1">
+                  {detail.squadMembers.map((m) => (
+                    <li key={m.id} className="flex items-center justify-between text-sm text-slate-300">
+                      <span>{m.player.user.name}{m.jerseyNo ? ` · #${m.jerseyNo}` : ""}</span>
+                      <button onClick={() => remove(tm.id, m.playerId)} className="text-xs text-red-400 hover:underline">{t("wizard.remove")}</button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {tm.status === "approved" && (
+                <div className="mt-2 flex gap-2">
+                  <select value={pickId} onChange={(e) => setPickId(e.target.value)} className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-sm text-slate-100">
+                    <option value="">{t("manage.approvedPlayers")}…</option>
+                    {players
+                      .filter((p) => !(detail?.squadMembers ?? []).some((m) => m.playerId === p.playerId))
+                      .map((p) => (
+                        <option key={p.playerId} value={p.playerId}>{p.player.user.name}</option>
+                      ))}
+                  </select>
+                  <button disabled={!pickId} onClick={() => add(tm.id)} className="rounded-lg bg-slate-700 px-3 py-1.5 text-sm font-semibold text-slate-100 disabled:opacity-50">
+                    {t("manage.addToSquad")}
+                  </button>
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+      ))}
+    </section>
+  );
+}
+
+/** TOURNAMENT-011: announcements composer — posts appear on the public page instantly. */
+function AnnouncementsSection({ tournamentId, setError }: { tournamentId: string; setError: (e: string) => void }) {
+  const [rows, setRows] = useState<AnnouncementRow[]>([]);
+  const [form, setForm] = useState({ title: "", body: "" });
+  const load = useCallback(() => {
+    void manage.tournament(tournamentId).then((t0) => setRows(t0.announcements ?? [])).catch(() => setRows([]));
+  }, [tournamentId]);
+  useEffect(load, [load]);
+  const post = () => {
+    manage
+      .announce(tournamentId, form.title.trim(), form.body.trim())
+      .then(() => { setForm({ title: "", body: "" }); load(); })
+      .catch((e) => setError(e instanceof ApiError ? e.message : t("auth.somethingWrong")));
+  };
+  return (
+    <section className="space-y-3">
+      <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">{t("manage.announcements")}</h2>
+      <div className="grid gap-2">
+        <input value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} placeholder={t("manage.announceTitle")} className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-sm text-slate-100" />
+        <textarea value={form.body} onChange={(e) => setForm({ ...form, body: e.target.value })} placeholder={t("manage.announceBody")} rows={2} className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-sm text-slate-100" />
+        <div>
+          <button disabled={!form.title.trim() || !form.body.trim()} onClick={post} className="rounded-lg bg-slate-700 px-3 py-1.5 text-sm font-semibold text-slate-100 disabled:opacity-50">
+            {t("manage.post")}
+          </button>
+        </div>
+      </div>
+      {rows.length === 0 && <p className="text-sm text-slate-500">{t("manage.noAnnounce")}</p>}
+      {rows.map((a) => (
+        <div key={a.id} className="flex items-start justify-between rounded-xl border border-slate-800 bg-slate-900/60 px-4 py-3">
+          <div>
+            <p className="font-medium text-slate-100">{a.title}</p>
+            <p className="text-xs text-slate-400">{a.body}</p>
+          </div>
+          <button onClick={() => void manage.deleteAnnouncement(tournamentId, a.id).then(load)} className="text-xs text-red-400 hover:underline">{t("manage.del")}</button>
+        </div>
+      ))}
+    </section>
+  );
+}
+
 export function ManageView({ tournamentId }: { tournamentId: string }) {
   const router = useRouter();
   const [me, setMe] = useState<Me | null>(null);
@@ -311,6 +459,10 @@ export function ManageView({ tournamentId }: { tournamentId: string }) {
         queue={queue}
         onDecide={(id, ok) => void run(`reg-${id}`, () => manage.decideRegistration(tournamentId, id, ok), ok ? t("manage.approved") : t("manage.rejected"))}
       />
+
+      <TeamsSection tournamentId={tournamentId} setError={setError} />
+
+      <AnnouncementsSection tournamentId={tournamentId} setError={setError} />
 
       <FixturesPanel
         fixtures={fixtures}

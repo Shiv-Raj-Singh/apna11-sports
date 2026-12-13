@@ -236,7 +236,33 @@ export const manage = {
     call(`/tournaments/${tournamentId}/announcements/${announcementId}`, { method: "DELETE" }),
   tournament: (tournamentId: string) =>
     call<{ id: string; name: string; status: string; announcements: AnnouncementRow[] }>(`/tournaments/${tournamentId}`),
+  /** TOURNAMENT-012: media — images, video links, moments. */
+  media: (tournamentId: string, matchId?: string) =>
+    call<MediaRow[]>(`/tournaments/${tournamentId}/media${matchId ? `?matchId=${matchId}` : ""}`),
+  addMediaImage: (tournamentId: string, d: { dataBase64: string; mime: string; caption?: string; matchId?: string }) =>
+    call<{ id: string; src: string }>(`/tournaments/${tournamentId}/media`, { method: "POST", body: JSON.stringify({ kind: "image", ...d }) }),
+  addMediaVideo: (tournamentId: string, d: { url: string; caption?: string; matchId?: string }) =>
+    call<{ id: string; src: string }>(`/tournaments/${tournamentId}/media`, { method: "POST", body: JSON.stringify({ kind: "video", ...d }) }),
+  updateMedia: (tournamentId: string, mediaId: string, d: { caption?: string; featured?: boolean }) =>
+    call(`/tournaments/${tournamentId}/media/${mediaId}`, { method: "PATCH", body: JSON.stringify(d) }),
+  deleteMedia: (tournamentId: string, mediaId: string) =>
+    call(`/tournaments/${tournamentId}/media/${mediaId}`, { method: "DELETE" }),
 };
+
+export interface MediaRow {
+  id: string;
+  kind: "image" | "video";
+  src: string | null;
+  caption: string | null;
+  featured: boolean;
+  matchId: string | null;
+  createdAt: string;
+}
+
+export function mediaUrl(src: string | null): string {
+  if (!src) return "";
+  return src.startsWith("http") ? src : `${BASE}${src}`;
+}
 
 export interface TeamRow {
   id: string;

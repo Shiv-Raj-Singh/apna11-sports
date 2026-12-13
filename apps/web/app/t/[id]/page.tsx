@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { api, ApiNotFound } from "../../lib/api";
+import { MediaGallery } from "../../components/MediaGallery";
 import type { Leaderboard, PublicMatch, StandingRow } from "../../lib/types";
 import { MatchRow } from "../../components/MatchRow";
 import { PointsTable, StatsLeaders } from "../../components/TournamentStats";
@@ -36,14 +37,15 @@ function groupByStage(fixtures: PublicMatch[]): Map<string, PublicMatch[]> {
 
 export default async function TournamentPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  let t, fixtures, teams, standings, leaderboard;
+  let t, fixtures, teams, standings, leaderboard, media;
   try {
-    [t, fixtures, teams, standings, leaderboard] = await Promise.all([
+    [t, fixtures, teams, standings, leaderboard, media] = await Promise.all([
       api.tournament(id),
       api.fixtures(id).catch(() => [] as PublicMatch[]),
       api.tournamentTeams(id).catch(() => []),
       api.standings(id).catch(() => [] as StandingRow[]),
       api.leaderboard(id).catch(() => null as Leaderboard | null),
+      api.media(id).catch(() => []),
     ]);
   } catch (e) {
     if (e instanceof ApiNotFound) notFound();
@@ -69,6 +71,8 @@ export default async function TournamentPage({ params }: { params: Promise<{ id:
           <ManageLink tournamentId={t.id} />
         </div>
       </header>
+
+      <MediaGallery media={media} />
 
       <PointsTable rows={standings} />
 

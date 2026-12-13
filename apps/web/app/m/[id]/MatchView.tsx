@@ -5,6 +5,8 @@ import { api } from "../../lib/api";
 import { chaseRuns, isLive, matchTitle, resultLabel, statusLabel, teamName } from "../../lib/format";
 import { useLiveMatch } from "../../lib/live";
 import type { CommentaryRow, PartnershipInnings, PublicMatch } from "../../lib/types";
+import { MediaGallery } from "../../components/MediaGallery";
+import type { MediaRow } from "../../lib/api";
 import { CommentaryFeed } from "../../components/CommentaryFeed";
 import { Scorecard } from "../../components/Scorecard";
 import { t } from "../../lib/strings";
@@ -18,10 +20,12 @@ export function MatchView({
   initial,
   commentary,
   partnerships,
+  media,
 }: {
   initial: PublicMatch;
   commentary: CommentaryRow[];
   partnerships: PartnershipInnings[];
+  media: MediaRow[];
 }) {
   const { match, connected } = useLiveMatch(initial.id, initial);
   const [rows, setRows] = useState(commentary);
@@ -62,6 +66,7 @@ export function MatchView({
       <div className="mt-4">
         {tab === "scorecard" ? <Scorecard match={match} partnerships={partners} /> : <CommentaryFeed rows={rows} />}
       </div>
+      <MediaGallery media={media} title={t("match.moments")} />
     </div>
   );
 }

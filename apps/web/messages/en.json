@@ -791,5 +791,17 @@
     "done": "Your tournament is live!",
     "doneHint": "Fixtures are public — share the link so players register, then approve them and finish squads in the manage console.",
     "manage": "Open manage console"
-  }
+  },
+  "manage.media": "Photos & videos",
+  "manage.mediaUpload": "Upload photo",
+  "manage.mediaVideo": "YouTube / video link",
+  "manage.mediaAddVideo": "Add video",
+  "manage.mediaCaption": "Caption (optional)",
+  "manage.mediaTournament": "Tournament gallery",
+  "manage.mediaPoster": "Poster",
+  "manage.mediaSetPoster": "Set as poster",
+  "manage.mediaMoment": "match moment",
+  "manage.mediaEmpty": "No photos or videos yet — add a poster!",
+  "manage.mediaTooBig": "Could not shrink that image enough — try a smaller photo",
+  "match.moments": "Match moments"
 }

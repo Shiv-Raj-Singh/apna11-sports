@@ -48,7 +48,36 @@ export const api = {
   standings: (tournamentId: string) => get<StandingRow[]>(`/tournaments/${tournamentId}/standings`, "no-store"),
   leaderboard: (tournamentId: string) => get<Leaderboard>(`/tournaments/${tournamentId}/leaderboard`, "no-store"),
   playerStats: (id: string) => get<PlayerCareer>(`/players/${id}/stats`, 60),
+  /** TOURNAMENT-012: public media — tournament gallery + per-match moments. */
+  media: (tournamentId: string, matchId?: string) =>
+    get<MediaRow[]>(`/tournaments/${tournamentId}/media${matchId ? `?matchId=${matchId}` : ""}`, 60),
 };
+
+export interface MediaRow {
+  id: string;
+  kind: "image" | "video";
+  src: string | null;
+  caption: string | null;
+  featured: boolean;
+  matchId: string | null;
+  createdAt: string;
+}
+
+/** Image rows come back as `/media/:id` paths on the API origin. */
+export function mediaSrc(src: string | null): string {
+  if (!src) return "";
+  if (src.startsWith("http")) return src;
+  return `${BASE}${src}`;
+}
+
+/** YouTube/Vimeo watch URLs -> embeddable iframe src; other links return null. */
+export function videoEmbedSrc(url: string): string | null {
+  const yt = url.match(/(?:youtube\.com\/(?:watch\?.*v=|shorts\/)|youtu\.be\/)([\w-]{6,})/);
+  if (yt) return `https://www.youtube.com/embed/${yt[1]}`;
+  const vm = url.match(/vimeo\.com\/(\d+)/);
+  if (vm) return `https://player.vimeo.com/video/${vm[1]}`;
+  return null;
+}
 
 /** Same origin the socket namespace lives on (`/public`). */
 export function socketUrl(): string {

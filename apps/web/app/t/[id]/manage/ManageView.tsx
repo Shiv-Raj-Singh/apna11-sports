@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useState } from "react";
-import { ApiError, auth, manage, scorerApi, type AnnouncementRow, type Me, type PendingOtpRow, type QueueRow, type TeamDetail, type TeamRow } from "../../../lib/auth";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { ApiError, auth, manage, mediaUrl, scorerApi, type AnnouncementRow, type Me, type MediaRow, type PendingOtpRow, type QueueRow, type TeamDetail, type TeamRow } from "../../../lib/auth";
+import { toWebpBase64 } from "../../../lib/image";
 import { matchTitle, statusLabel } from "../../../lib/format";
 import { t } from "../../../lib/strings";
 import type { PublicMatch } from "../../../lib/types";
@@ -366,6 +367,108 @@ function AnnouncementsSection({ tournamentId, setError }: { tournamentId: string
   );
 }
 
+/** TOURNAMENT-012: media management — images, video links, match moments. */
+function MediaSection({ tournamentId, fixtures, setError }: { tournamentId: string; fixtures: PublicMatch[]; setError: (e: string) => void }) {
+  const input = useRef<HTMLInputElement>(null);
+  const [rows, setRows] = useState<MediaRow[]>([]);
+  const [caption, setCaption] = useState("");
+  const [matchId, setMatchId] = useState("");
+  const [videoUrl, setVideoUrl] = useState("");
+  const [videoCaption, setVideoCaption] = useState("");
+  const [videoMatch, setVideoMatch] = useState("");
+  const [busy, setBusy] = useState(false);
+  const load = useCallback(() => {
+    void manage.media(tournamentId).then(setRows).catch(() => setRows([]));
+  }, [tournamentId]);
+  useEffect(load, [load]);
+  const fail = (e: unknown) => setError(e instanceof ApiError ? e.message : t("auth.somethingWrong"));
+  const pick = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setBusy(true);
+    try {
+      const { data, mime } = await toWebpBase64(file, 1600, 480 * 1024);
+      await manage.addMediaImage(tournamentId, {
+        dataBase64: data, mime,
+        ...(caption.trim() ? { caption: caption.trim() } : {}),
+        ...(matchId ? { matchId } : {}),
+      });
+      setCaption("");
+      load();
+    } catch (e2) {
+      setError(t("manage.mediaTooBig"));
+      void e2;
+    } finally {
+      setBusy(false);
+      if (input.current) input.current.value = "";
+    }
+  };
+  const addVideo = () => {
+    setBusy(true);
+    manage.addMediaVideo(tournamentId, {
+      url: videoUrl.trim(),
+      ...(videoCaption.trim() ? { caption: videoCaption.trim() } : {}),
+      ...(videoMatch ? { matchId: videoMatch } : {}),
+    }).then(() => { setVideoUrl(""); setVideoCaption(""); load(); }).catch(fail).finally(() => setBusy(false));
+  };
+  return (
+    <section className="space-y-3">
+      <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">{t("manage.media")}</h2>
+      <div className="grid gap-2 rounded-xl border border-slate-800 bg-slate-900/40 p-3">
+        <input ref={input} type="file" accept="image/*" onChange={(e) => void pick(e)} className="hidden" />
+        <div className="grid gap-2 sm:grid-cols-[1fr_1fr_auto]">
+          <input value={caption} onChange={(e) => setCaption(e.target.value)} placeholder={t("manage.mediaCaption")} className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-sm text-slate-100" />
+          <select value={matchId} onChange={(e) => setMatchId(e.target.value)} className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-sm text-slate-100">
+            <option value="">{t("manage.mediaTournament")}</option>
+            {fixtures.map((f) => <option key={f.id} value={f.id}>{matchTitle(f)}</option>)}
+          </select>
+          <button type="button" disabled={busy} onClick={() => input.current?.click()} className="rounded-lg bg-slate-700 px-3 py-1.5 text-sm font-semibold text-slate-100 disabled:opacity-50">
+            {busy ? "…" : t("manage.mediaUpload")}
+          </button>
+        </div>
+        <div className="grid gap-2 sm:grid-cols-[2fr_1fr_1fr_auto]">
+          <input value={videoUrl} onChange={(e) => setVideoUrl(e.target.value)} placeholder={t("manage.mediaVideo")} className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-sm text-slate-100" />
+          <input value={videoCaption} onChange={(e) => setVideoCaption(e.target.value)} placeholder={t("manage.mediaCaption")} className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-sm text-slate-100" />
+          <select value={videoMatch} onChange={(e) => setVideoMatch(e.target.value)} className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-sm text-slate-100">
+            <option value="">{t("manage.mediaTournament")}</option>
+            {fixtures.map((f) => <option key={f.id} value={f.id}>{matchTitle(f)}</option>)}
+          </select>
+          <button type="button" disabled={busy || !videoUrl.trim()} onClick={addVideo} className="rounded-lg bg-slate-700 px-3 py-1.5 text-sm font-semibold text-slate-100 disabled:opacity-50">
+            {t("manage.mediaAddVideo")}
+          </button>
+        </div>
+      </div>
+      {rows.length === 0 && <p className="text-sm text-slate-500">{t("manage.mediaEmpty")}</p>}
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+        {rows.map((m) => (
+          <div key={m.id} className="overflow-hidden rounded-xl border border-slate-800 bg-slate-900/60">
+            {m.kind === "image" ? (
+              <img src={mediaUrl(m.src)} alt={m.caption ?? "media"} className="aspect-[4/3] w-full object-cover" />
+            ) : (
+              <p className="truncate px-3 py-4 text-xs text-sky-300">{m.caption ?? m.src}</p>
+            )}
+            <div className="flex items-center justify-between px-2 py-1.5">
+              <div className="flex items-center gap-2">
+                {m.featured ? (
+                  <span className="text-[10px] font-semibold uppercase text-amber-400">{t("manage.mediaPoster")}</span>
+                ) : m.kind === "image" ? (
+                  <button onClick={() => void manage.updateMedia(tournamentId, m.id, { featured: true }).then(load).catch(fail)} className="text-[10px] text-slate-400 hover:text-amber-300">
+                    {t("manage.mediaSetPoster")}
+                  </button>
+                ) : null}
+                {m.matchId && <span className="text-[10px] text-slate-500">{t("manage.mediaMoment")}</span>}
+              </div>
+              <button onClick={() => void manage.deleteMedia(tournamentId, m.id).then(load).catch(fail)} className="text-xs text-red-400 hover:underline">
+                {t("manage.del")}
+              </button>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 export function ManageView({ tournamentId }: { tournamentId: string }) {
   const router = useRouter();
   const [me, setMe] = useState<Me | null>(null);
@@ -463,6 +566,8 @@ export function ManageView({ tournamentId }: { tournamentId: string }) {
       <TeamsSection tournamentId={tournamentId} setError={setError} />
 
       <AnnouncementsSection tournamentId={tournamentId} setError={setError} />
+
+      <MediaSection tournamentId={tournamentId} fixtures={fixtures} setError={setError} />
 
       <FixturesPanel
         fixtures={fixtures}

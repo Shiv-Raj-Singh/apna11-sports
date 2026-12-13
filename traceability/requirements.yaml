@@ -793,16 +793,20 @@
   class: Confirmed
   dependsOn: []
   links:
-    files: []
+    files:
+    - apps/web/app/m/[id]/MatchView.tsx
+    - apps/web/app/lib/format.ts
     endpoints: []
     entities: []
-    unitTests: []
+    unitTests:
+    - apps/web/app/lib/format.test.ts
     integrationTests: []
     e2eTests: []
     prs:
     - feat/epic-6-public
-    qaSignoff: null
-    review: null
+    - fix/chase-line-after-match-end
+    qaSignoff: "Kavya #23 (live: no chase line on finished match; clamp verified)"
+    review: "Vikram #23 approved; merged 28fa4ba"
     release: null
 - id: UX-003
   title: Public pages, low bandwidth
@@ -2003,7 +2007,7 @@
     e2eTests: []
     prs:
     - feat/epic-4-fixtures
-    qaSignoff: null
+    qaSignoff: "verified live on t-sprint: semi approve -> W: slot filled in Final (propagated=1)"
     review: null
     release: null
 - id: SCORE-001

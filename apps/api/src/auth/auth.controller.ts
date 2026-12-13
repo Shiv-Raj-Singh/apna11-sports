@@ -32,7 +32,8 @@ class VerifyOtpDto {
 
 const COOKIE_OPTS = {
   httpOnly: true,
-  sameSite: "lax" as const,
+  // Cross-site front ends (e.g. vercel.app → onrender.com) need "none" + Secure.
+  sameSite: (process.env.COOKIE_SAMESITE ?? "lax") as "lax" | "strict" | "none",
   secure: process.env.NODE_ENV === "production",
   path: "/",
 };

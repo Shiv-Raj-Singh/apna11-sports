@@ -27,6 +27,8 @@ services:
         sync: false
       - key: OTP_PROVIDER
         value: assisted
+      - key: COOKIE_SAMESITE
+        value: none
       - key: WEB_ORIGIN
         sync: false
       # Render injects PORT automatically.

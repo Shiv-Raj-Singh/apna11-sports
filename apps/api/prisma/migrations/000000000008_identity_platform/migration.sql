@@ -8,7 +8,6 @@ ALTER TABLE "users" ADD COLUMN "must_change_password" BOOLEAN NOT NULL DEFAULT F
 ALTER TABLE "users" ADD COLUMN "can_create_tournament" BOOLEAN NOT NULL DEFAULT FALSE;
 ALTER TABLE "users" ADD COLUMN "avatar_data" BYTEA;
 ALTER TABLE "users" ADD COLUMN "avatar_mime" TEXT;
-ALTER TABLE "users" ADD COLUMN "status" TEXT NOT NULL DEFAULT 'active';
 CREATE UNIQUE INDEX "users_email_key" ON "users"("email") WHERE "email" IS NOT NULL;
 
 ALTER TABLE "otp_challenges" ADD COLUMN "purpose" TEXT NOT NULL DEFAULT 'login';

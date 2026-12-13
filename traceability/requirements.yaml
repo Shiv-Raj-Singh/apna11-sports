@@ -1921,12 +1921,15 @@
     - Venue
     unitTests:
     - apps/api/src/fixtures/generator.spec.ts
+    - apps/api/src/fixtures/fixtures.service.spec.ts
+    - apps/web/app/lib/format.test.ts
     integrationTests: []
     e2eTests: []
     prs:
     - feat/epic-4-fixtures
-    qaSignoff: null
-    review: null
+    - fix/xi-blocker-fixture-visibility
+    qaSignoff: "Kavya #22 (live: unscheduled published fixture visible + Unscheduled label)"
+    review: "Vikram #22 approved; merged 098455a"
     release: null
 - id: FIXTURE-005
   title: Rescheduling
@@ -2365,8 +2368,9 @@
     - feat/epic-4-fixtures
     - feat/scorer-console
     - feat/playing-xi-selector
-    qaSignoff: "Kavya #21 (live browser: 2-over + full 10-over + mobile 390px)"
-    review: "Vikram #21 approved; merged 3c51c49"
+    - fix/xi-blocker-fixture-visibility
+    qaSignoff: "Kavya #21 (live browser: 2-over + full 10-over + mobile 390px); Kavya #22 (permission negatives + state-error path)"
+    review: "Vikram #21 approved; merged 3c51c49; Vikram #22 approved; merged 098455a"
     release: null
 - id: MATCH-003
   title: Match start
@@ -2962,12 +2966,14 @@
     entities: []
     unitTests:
     - apps/web/app/lib/format.test.ts
+    - apps/api/src/fixtures/fixtures.service.spec.ts
     integrationTests: []
     e2eTests: []
     prs:
     - feat/epic-6-public
-    qaSignoff: null
-    review: null
+    - fix/xi-blocker-fixture-visibility
+    qaSignoff: "Kavya #22 (live: publish -> immediate public visibility, signed-out page)"
+    review: "Vikram #22 approved; merged 098455a"
     release: null
 - id: PUBLIC-006
   title: Public player & team pages
@@ -3385,8 +3391,9 @@
     prs:
     - feat/epic-3-structure
     - feat/playing-xi-selector
-    qaSignoff: "Kavya #21 (live browser: 2-over + full 10-over + mobile 390px)"
-    review: "Vikram #21 approved; merged 3c51c49"
+    - fix/xi-blocker-fixture-visibility
+    qaSignoff: "Kavya #21 (live browser: 2-over + full 10-over + mobile 390px); Kavya #22 (generated-fixture squads regression test)"
+    review: "Vikram #21 approved; merged 3c51c49; Vikram #22 approved; merged 098455a"
     release: null
 - id: TEAM-007
   title: Captain designation

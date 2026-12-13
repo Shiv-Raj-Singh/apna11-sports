@@ -7,7 +7,7 @@
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { io } from "socket.io-client";
-import { ApiError, scorerApi, type DeliveryPayload, type Me, type ScorerState } from "../../lib/auth";
+import { ApiError, scorerApi, type DeliveryPayload, type Me, type Roster, type ScorerState } from "../../lib/auth";
 import { api, socketUrl } from "../../lib/api";
 import { drain, enqueue, queueSize } from "../../lib/pending-queue";
 import { matchTitle, teamName } from "../../lib/format";
@@ -112,7 +112,7 @@ export function ScorerConsole({ me, initialMatch, initialState }: Props) {
       {st === null || (match.status === "scheduled" && !match.toss) ? (
         <TossPanel match={match} act={act} />
       ) : match.status === "scheduled" || match.status === "toss" ? (
-        <StartPanel match={match} act={act} />
+        <StartPanel match={match} st={st} act={act} />
       ) : match.status === "live" || match.status === "inningsBreak" ? (
         <ScoringPanel match={match} st={st} act={act} onQueue={queueBall} />
       ) : match.status === "completed" ? (
@@ -221,21 +221,156 @@ function TossPanel({ match, act }: { match: PublicMatch; act: (fn: () => Promise
 
 /* ---------- start ---------- */
 
-function StartPanel({ match, act }: { match: PublicMatch; act: (fn: () => Promise<unknown>) => Promise<void> }) {
+/** TEAM-006/MATCH-002: scorer picks each team's XI from its active squad,
+ *  sized playingSquadSize, captain included — Open scoring unlocks once
+ *  both lineups are saved. */
+function StartPanel({
+  match,
+  st,
+  act,
+}: {
+  match: PublicMatch;
+  st: ScorerState | null;
+  act: (fn: () => Promise<unknown>) => Promise<void>;
+}) {
+  const size = st?.playingSquadSize ?? 11;
+  const savedA = st?.xi.teamA.length ?? 0;
+  const savedB = st?.xi.teamB.length ?? 0;
+  const ready = savedA === size && savedB === size;
+  const xiCount = savedA + savedB;
   return (
-    <section className="rounded-2xl border border-slate-800 bg-slate-900/60 p-4">
-      <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-400">{t("score.start")}</h2>
-      <p className="mt-2 text-sm text-slate-300">
-        Toss: <span className="font-medium">{match.toss?.decision === "bat" ? "bat" : "field"}</span> ·
-        XIs: <span className="font-medium">{match.xiCount ?? 0}/22</span>
-      </p>
+    <section className="space-y-3">
+      <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-4">
+        <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-400">{t("score.start")}</h2>
+        <p className="mt-2 text-sm text-slate-300">
+          Toss: <span className="font-medium">{match.toss?.decision === "bat" ? "bat" : "field"}</span> ·{" "}
+          {t("score.xi")}: <span className="font-medium">{xiCount}/{size * 2}</span>
+        </p>
+        {!ready && <p className="mt-1 text-xs text-amber-400">{t("score.xiHint")}</p>}
+      </div>
+      <XiEditor matchId={match.id} team={match.teamA} saved={st?.xi.teamA ?? []} squad={st?.squads?.teamA ?? []} size={size} act={act} />
+      <XiEditor matchId={match.id} team={match.teamB} saved={st?.xi.teamB ?? []} squad={st?.squads?.teamB ?? []} size={size} act={act} />
       <button
+        disabled={!ready}
         onClick={() => void act(() => scorerApi.start(match.id))}
-        className="mt-3 w-full rounded-xl bg-amber-500 py-3 font-semibold text-slate-950"
+        className="w-full rounded-xl bg-amber-500 py-3 font-semibold text-slate-950 disabled:opacity-40"
       >
-        Open scoring
+        {t("score.openScoring")}
       </button>
     </section>
+  );
+}
+
+function XiEditor({
+  matchId,
+  team,
+  saved,
+  squad,
+  size,
+  act,
+}: {
+  matchId: string;
+  team: { id?: string; name?: string; code?: string };
+  saved: Roster[];
+  squad: Roster[];
+  size: number;
+  act: (fn: () => Promise<unknown>) => Promise<void>;
+}) {
+  const savedIds = useMemo(() => new Set(saved.map((r) => r.playerId)), [saved]);
+  const savedCaptain = saved.find((r) => r.role === "captain")?.playerId ?? "";
+  const [picked, setPicked] = useState<string[]>(saved.map((r) => r.playerId));
+  const [captain, setCaptain] = useState(savedCaptain);
+  useEffect(() => {
+    setPicked(saved.map((r) => r.playerId));
+    setCaptain(savedCaptain);
+  }, [saved, savedCaptain]);
+
+  const missing = size - picked.length;
+  const dirty =
+    picked.length !== saved.length || picked.some((id) => !savedIds.has(id)) || captain !== savedCaptain;
+  const canSave = missing === 0 && !!captain;
+
+  const status = !team.id
+    ? t("score.xiNoTeam")
+    : squad.length < size
+      ? t("score.xiSmallSquad", { count: squad.length, size })
+      : saved.length === size && !dirty
+        ? t("score.xiSaved")
+        : missing > 0
+          ? t("score.xiNeed", { count: missing })
+          : !captain
+            ? t("score.xiNeedCaptain")
+            : t("score.xiUnsaved");
+
+  const toggle = (id: string) => {
+    setPicked((cur) => {
+      if (cur.includes(id)) {
+        if (id === captain) setCaptain("");
+        return cur.filter((x) => x !== id);
+      }
+      return cur.length < size ? [...cur, id] : cur;
+    });
+  };
+
+  return (
+    <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-4">
+      <div className="flex items-baseline justify-between gap-2">
+        <h3 className="text-sm font-semibold text-slate-100">{teamName(team)}</h3>
+        <span
+          className={`text-[11px] font-semibold uppercase tracking-wide ${
+            saved.length === size && !dirty ? "text-emerald-400" : "text-amber-400"
+          }`}
+        >
+          {status}
+        </span>
+      </div>
+      {squad.length > 0 && (
+        <div className="mt-3 grid grid-cols-2 gap-1.5 sm:grid-cols-3">
+          {squad.map((p) => {
+            const on = picked.includes(p.playerId);
+            return (
+              <button
+                key={p.playerId}
+                onClick={() => toggle(p.playerId)}
+                className={`truncate rounded-lg border px-2 py-2 text-xs font-medium transition ${
+                  on
+                    ? "border-amber-500 bg-amber-500/15 text-amber-200"
+                    : "border-slate-700 text-slate-300 hover:border-slate-500"
+                }`}
+              >
+                {p.name}
+              </button>
+            );
+          })}
+        </div>
+      )}
+      <div className="mt-3 flex items-center gap-2">
+        <label className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">
+          {t("score.xiCaptain")}
+        </label>
+        <select
+          value={captain}
+          onChange={(e) => setCaptain(e.target.value)}
+          className="min-w-0 flex-1 truncate rounded-lg border border-slate-700 bg-slate-900 px-2 py-2 text-sm text-slate-100"
+        >
+          <option value="">{t("scorer.pick")}</option>
+          {squad
+            .filter((p) => picked.includes(p.playerId))
+            .map((p) => (
+              <option key={p.playerId} value={p.playerId}>
+                {p.name}
+              </option>
+            ))}
+        </select>
+        <button
+          disabled={!canSave || !dirty}
+          onClick={() => void act(() => scorerApi.submitXi(matchId, team.id ?? "", picked, captain))}
+          className="shrink-0 rounded-lg bg-amber-500 px-3 py-2 text-sm font-semibold text-slate-950 disabled:opacity-40"
+        >
+          {t("score.xiSave")}
+        </button>
+      </div>
+    </div>
   );
 }
 

@@ -154,7 +154,18 @@
     "fieldFirst": "Field first",
     "recordToss": "Record toss",
     "matchOver": "Match over",
-    "resultPending": "Result pending"
+    "resultPending": "Result pending",
+    "xi": "Playing XI",
+    "xiHint": "Save both lineups to open scoring.",
+    "xiNoTeam": "Team TBD",
+    "xiSmallSquad": "squad has only {count}",
+    "xiSaved": "Saved",
+    "xiNeed": "pick {count} more",
+    "xiNeedCaptain": "pick a captain",
+    "xiUnsaved": "Unsaved changes",
+    "xiCaptain": "Captain",
+    "xiSave": "Save XI",
+    "openScoring": "Open scoring"
   },
   "player": {
     "village": "Village",

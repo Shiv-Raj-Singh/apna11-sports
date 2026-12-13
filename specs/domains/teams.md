@@ -51,10 +51,20 @@ squad of approved players, logo.
 - **Status:** Approved | **Priority:** P0 | **Class:** Confirmed
 - Per match, Captain/Owner picks the playing squad from the squad,
   sized `playingSquadSize` (default 11) before a deadline (default: at
-  toss). Required before scoring begins (MATCH-002).
+  toss). Required before scoring begins (MATCH-002). The match's
+  assigned scorer may submit lineups on a team's behalf before the
+  first delivery (the scorer is the person at the ground); after the
+  first delivery the XI is locked and changes need an
+  organizer/admin override, audited (MATCH-002).
 - **Acceptance criteria:**
   - Given a squad of 15 and playing XI size 11, when the captain submits,
     then exactly 11 distinct players are locked for that match.
+  - A submission with duplicate players, a size other than
+    `playingSquadSize`, a non-squad player, or a captain outside the XI
+    is rejected.
+  - The assigned match scorer can submit either team's XI before the
+    first delivery; after it, submission attempts by the scorer or a
+    captain are rejected and only an organizer/admin override succeeds.
 
 ### TEAM-007 — Captain designation
 - **Status:** Approved | **Priority:** P0 | **Class:** Confirmed

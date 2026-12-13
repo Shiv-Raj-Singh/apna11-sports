@@ -158,7 +158,7 @@ See [public-experience](public-experience.md).
 | Register as player | — | ✓ | ✓ | ✓ | — | — | ✓ | ✓ | ✓ |
 | Approve registrations | — | — | — | — | — | — | ✓ | ✓ | ✓ |
 | Manage own team/squad | — | — | △ | ✓ | — | — | ✓ | ✓ | ✓ |
-| Set playing XI | — | — | ✓ | ✓ | — | — | ✓ | ✓ | ✓ |
+| Set playing XI | — | — | ✓ | ✓ | ✓* | — | ✓ | ✓ | ✓ |
 | Record deliveries | — | — | — | — | ✓* | — | — | ✓ | ✓ |
 | Reassign scorer | — | — | — | — | — | — | ✓ | ✓ | ✓ |
 | Manage fixtures | — | — | — | — | — | — | ✓ | ✓ | ✓ |
@@ -168,7 +168,9 @@ See [public-experience](public-experience.md).
 | Grant global roles | — | — | — | — | — | — | — | — | ✓ |
 
 ✓ = allowed, △ = limited/secondary, ✓* = only while designated active
-scorer for that match, — = denied.
+scorer for that match, — = denied. For "Set playing XI" the scorer's
+window additionally closes at the first delivery — post-lock changes
+are organizer/admin only (MATCH-002).
 
 ## Open questions
 - OQ-AUTH-01: merge Organizer into Tournament Admin, or keep distinct? (Proposed: keep — organizer is operational, admin is full control.)

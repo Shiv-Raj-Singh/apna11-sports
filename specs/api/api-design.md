@@ -35,7 +35,7 @@ last-reviewed: 2026-12-12
 | Teams | `POST /tournaments/{id}/teams`, `GET/PATCH /teams/{id}`, `PUT /teams/{id}/squad` | owner/organizer |
 | Tournaments | `POST /tournaments`, `GET/PATCH /tournaments/{id}`, announcements CRUD | mixed |
 | Fixtures | `POST /tournaments/{id}/fixtures:generate`, `PATCH /fixtures/{id}`, `POST /fixtures/{id}:publish` | organizer |
-| Scoring | `POST /matches/{id}/deliveries`, `POST /matches/{id}/undo`, `POST /matches/{id}/toss`, `POST /matches/{id}/playing-xi`, `POST /matches/{id}/result:approve`, `GET /matches/{id}/state?version=` | scorer/organizer |
+| Scoring | `POST /matches/{id}/deliveries`, `POST /matches/{id}/undo`, `POST /matches/{id}/toss`, `POST /matches/{id}/xi`, `POST /matches/{id}/result:approve`, `GET /matches/{id}/state?version=` | scorer/organizer |
 | Public | `GET /public/home`, `GET /public/matches/{id}`, `GET /public/matches/{id}/commentary`, `GET /public/tournaments/{id}/table`, `GET /public/players/{id}`, `GET /public/leaderboards` | none |
 | Realtime | Socket.IO `/public`, `/scorer` namespaces | mixed |
 | Ops | `GET /health`, `GET /ready` | infra |

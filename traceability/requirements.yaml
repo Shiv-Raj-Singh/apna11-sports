@@ -3013,6 +3013,7 @@
     files:
     - apps/web/app/components/TournamentStats.tsx
     - apps/web/app/t/[id]/page.tsx
+    - apps/web/app/lib/api.ts
     endpoints:
     - GET /tournaments/{id}/standings
     - GET /tournaments/{id}/leaderboard
@@ -3022,8 +3023,9 @@
     e2eTests: []
     prs:
     - 13
-    qaSignoff: null
-    review: null
+    - fix/standings-cache-freshness
+    qaSignoff: "Kavya #24 (live: fresh table after approval, all 4 fixtures counted)"
+    review: "Vikram #24 approved; merged 54f36ec"
     release: null
 - id: PUBLIC-008
   title: Shareable links

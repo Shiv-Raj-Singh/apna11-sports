@@ -58,7 +58,35 @@ export class EmailOtpSender implements OtpSender {
     return nodemailer.createTransport(url);
   }
 
+  /** Brevo transactional HTTPS API — works on hosts that block SMTP ports. */
+  private async sendViaBrevo(email: string, code: string): Promise<void> {
+    const key = process.env.BREVO_API_KEY;
+    const raw = process.env.BREVO_SENDER?.trim(); // "Name <a@b.c>" or "a@b.c"
+    if (!key || !raw) throw new DeliveryFailed("BREVO_API_KEY/BREVO_SENDER not configured");
+    const m = raw.match(/^(?:(.+?)\s*<)?([^<>\s]+@[^<>\s]+)>?$/);
+    const sender = m ? { name: (m[1] ?? "Apna11 Sports").trim(), email: m[2] } : { name: "Apna11 Sports", email: raw };
+    const res = await fetch("https://api.brevo.com/v3/smtp/email", {
+      method: "POST",
+      headers: { "content-type": "application/json", accept: "application/json", "api-key": key },
+      body: JSON.stringify({
+        sender,
+        to: [{ email }],
+        subject: "Your Apna11 sign-in code",
+        textContent: `Your Apna11 code is ${code}. It expires in 10 minutes. If you did not request it, ignore this mail.`,
+      }),
+    });
+    if (!res.ok) {
+      const body = await res.text().catch(() => "");
+      this.logger.warn(JSON.stringify({ event: "otp.brevo_failed", status: res.status, body: body.slice(0, 200) }));
+      throw new DeliveryFailed(`brevo ${res.status}`);
+    }
+  }
+
   async send(email: string, code: string): Promise<void> {
+    if (process.env.BREVO_API_KEY) {
+      await this.sendViaBrevo(email, code);
+      return;
+    }
     const t = this.transporter();
     if (!t) {
       if (process.env.NODE_ENV !== "production") {

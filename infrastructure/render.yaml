@@ -34,10 +34,15 @@ services:
       # the Render dashboard only (sync:false) — never commit it.
       - key: FIREBASE_API_KEY
         sync: false
-      # AUTH-021.4: registration OTP by email. Any free SMTP works — e.g.
-      # smtps://<gmail>:<app-password>@smtp.gmail.com:465 or Brevo free
-      # tier. Unset → email delivery fails over to assisted relay, so the
-      # feature simply stays dormant until configured.
+      # AUTH-021.4: registration OTP by email. Render Free blocks outbound
+      # SMTP, so Brevo's HTTPS API is the primary provider — key + a
+      # Brevo-verified sender address. Unset → email delivery fails over
+      # to assisted relay; the feature stays dormant until configured.
+      - key: BREVO_API_KEY
+        sync: false
+      - key: BREVO_SENDER
+        sync: false
+      # SMTP fallback for hosts that allow outbound SMTP (not Render Free).
       - key: SMTP_URL
         sync: false
       - key: SMTP_FROM

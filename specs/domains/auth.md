@@ -230,16 +230,20 @@ See [public-experience](public-experience.md).
      stays disabled (D-017).
   3. `console` — dev only; throws under `NODE_ENV=production`
      (unchanged). `OTP_DEV_CODE` is never honored in production.
-  4. `email` — registration verification over SMTP (₹0 interim while
+  4. `email` — registration verification over email (₹0 interim while
      phone-number verification stays parked, D-017). When the caller
-     supplies a delivery email, `emailSender` is tried first; any SMTP
-     failure or missing `SMTP_URL` falls back to `assisted` — never a
-     dead-end. The challenge stays phone-keyed so verify and resend
-     semantics are unchanged; emailed codes also populate the assisted
-     relay fields so the pending-codes screen works as backup (spam
-     folder case). Activation is env-only: `SMTP_URL` + `SMTP_FROM`
-     (OQ-OPS-04); a free provider (Gmail app password / Brevo free tier)
-     satisfies the hard ₹0 constraint.
+     supplies a delivery email, `emailSender` is tried first; any send
+     failure or missing provider config falls back to `assisted` —
+     never a dead-end. The challenge stays phone-keyed so verify and
+     resend semantics are unchanged; emailed codes also populate the
+     assisted relay fields so the pending-codes screen works as backup
+     (spam folder case). Provider order inside the channel:
+     (a) `BREVO_API_KEY` → Brevo transactional HTTPS API
+         (`POST api.brevo.com/v3/smtp/email`, `BREVO_SENDER` verified
+         address; free plan ≈300/day — satisfies hard ₹0; HTTPS works
+         on hosts that block outbound SMTP ports);
+     (b) `SMTP_URL`/`SMTP_FROM` (OQ-OPS-04) where the host allows
+         outbound SMTP.
 - **Business rules:**
   1. The sign-in/registration UI states how the code will arrive
      (SMS vs "get a code from your organizer") before and after send —
@@ -252,11 +256,13 @@ See [public-experience](public-experience.md).
     relay and the code lands in the pending-codes store.
   - Given `OTP_CHANNEL=firebase` with flag off/quota hit, the API falls
     back to assisted and reports `delivery=assisted` to the client.
-  - Given a registration that supplies an email and `SMTP_URL` set, the
-    code is emailed, `delivery=email`, and verify marks
-    `emailVerifiedAt` (not `phoneVerifiedAt`).
-  - Given `SMTP_URL` unset/failing, the same registration falls back to
-    assisted with the code still relayable from the pending-codes screen.
+  - Given a registration that supplies an email and a mail provider
+    configured (`BREVO_API_KEY`+`BREVO_SENDER` or `SMTP_URL`), the code
+    is emailed, `delivery=email`, and verify marks `emailVerifiedAt`
+    (not `phoneVerifiedAt`).
+  - Given no provider configured / send failing, the same registration
+    falls back to assisted with the code still relayable from the
+    pending-codes screen.
   - Given `NODE_ENV=production`, `OTP_DEV_CODE=123456` verifies nothing.
 
 ### AUTH-022 — (reserved)

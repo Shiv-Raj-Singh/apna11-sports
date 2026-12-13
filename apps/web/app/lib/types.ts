@@ -122,6 +122,8 @@ export interface Tournament {
   startDate: string | null;
   endDate: string | null;
   announcements?: { id: string; title: string; body: string; publishedAt: string | null }[];
+  playerRegOpenAt?: string | null;
+  playerRegCloseAt?: string | null;
 }
 
 export interface TeamPublic {

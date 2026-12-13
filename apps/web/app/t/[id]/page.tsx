@@ -67,7 +67,10 @@ export default async function TournamentPage({ params }: { params: Promise<{ id:
         </p>
         {t.description && <p className="mt-3 text-sm text-slate-300">{t.description}</p>}
         <div className="mt-4 flex flex-wrap gap-2">
-          {t.status === "registration" && <RegisterButton tournamentId={t.id} />}
+          {(!t.playerRegOpenAt || new Date(t.playerRegOpenAt) <= new Date()) &&
+            (!t.playerRegCloseAt || new Date(t.playerRegCloseAt) > new Date()) && (
+            <RegisterButton tournamentId={t.id} />
+          )}
           <ManageLink tournamentId={t.id} />
         </div>
       </header>

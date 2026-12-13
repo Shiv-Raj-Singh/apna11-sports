@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { ApiError, auth, manage, scorerApi, type Me, type QueueRow } from "../../../lib/auth";
-import { api } from "../../../lib/api";
 import { matchTitle, statusLabel } from "../../../lib/format";
 import { t } from "../../../lib/strings";
 import type { PublicMatch } from "../../../lib/types";
@@ -17,6 +16,16 @@ export function canManage(me: Me | null, tournamentId: string): boolean {
     (r) =>
       (r.scopeType === "tournament" && r.scopeId === tournamentId &&
         ["organizer", "tournamentAdmin"].includes(r.role)) ||
+      (r.role === "superAdmin" && r.scopeType === "global"),
+  );
+}
+
+/** Structural ops (generate/publish) need tournament:manage — tournamentAdmin or superAdmin. */
+export function canManageFixtures(me: Me | null, tournamentId: string): boolean {
+  if (!me) return false;
+  return me.roles.some(
+    (r) =>
+      (r.scopeType === "tournament" && r.scopeId === tournamentId && r.role === "tournamentAdmin") ||
       (r.role === "superAdmin" && r.scopeType === "global"),
   );
 }
@@ -48,10 +57,11 @@ function Registrations({ queue, onDecide }: { queue: QueueRow[]; onDecide: (id: 
   );
 }
 
-function FixturesPanel({ fixtures, scorerNames, tournamentId, busy, onGenerate, onPublish, onAssign }: {
+function FixturesPanel({ fixtures, scorerNames, tournamentId, canGenerate, busy, onGenerate, onPublish, onAssign }: {
   fixtures: PublicMatch[];
   scorerNames: Record<string, string>;
   tournamentId: string;
+  canGenerate: boolean;
   busy: string;
   onGenerate: (format: string) => void;
   onPublish: () => void;
@@ -63,31 +73,33 @@ function FixturesPanel({ fixtures, scorerNames, tournamentId, busy, onGenerate, 
       <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
         {t("manage.fixtures")} ({fixtures.length})
       </h2>
-      <div className="flex flex-wrap items-center gap-2">
-        <select
-          value={format}
-          onChange={(e) => setFormat(e.target.value)}
-          className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-200"
-        >
-          <option value="round_robin">{t("manage.fmtRoundRobin")}</option>
-          <option value="knockout">{t("manage.fmtKnockout")}</option>
-          <option value="hybrid">{t("manage.fmtHybrid")}</option>
-        </select>
-        <button
-          onClick={() => onGenerate(format)}
-          disabled={busy === "generate"}
-          className="rounded-lg border border-slate-700 px-3 py-2 text-sm font-semibold text-slate-200 hover:bg-slate-800 disabled:opacity-50"
-        >
-          {busy === "generate" ? t("manage.generating") : t("manage.generate")}
-        </button>
-        <button
-          onClick={onPublish}
-          disabled={busy === "publish"}
-          className="rounded-lg bg-amber-500 px-3 py-2 text-sm font-semibold text-slate-950 hover:bg-amber-400 disabled:opacity-50"
-        >
-          {busy === "publish" ? t("manage.publishing") : t("manage.publish")}
-        </button>
-      </div>
+      {canGenerate && (
+        <div className="flex flex-wrap items-center gap-2">
+          <select
+            value={format}
+            onChange={(e) => setFormat(e.target.value)}
+            className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-200"
+          >
+            <option value="round_robin">{t("manage.fmtRoundRobin")}</option>
+            <option value="knockout">{t("manage.fmtKnockout")}</option>
+            <option value="hybrid">{t("manage.fmtHybrid")}</option>
+          </select>
+          <button
+            onClick={() => onGenerate(format)}
+            disabled={busy === "generate"}
+            className="rounded-lg border border-slate-700 px-3 py-2 text-sm font-semibold text-slate-200 hover:bg-slate-800 disabled:opacity-50"
+          >
+            {busy === "generate" ? t("manage.generating") : t("manage.generate")}
+          </button>
+          <button
+            onClick={onPublish}
+            disabled={busy === "publish"}
+            className="rounded-lg bg-amber-500 px-3 py-2 text-sm font-semibold text-slate-950 hover:bg-amber-400 disabled:opacity-50"
+          >
+            {busy === "publish" ? t("manage.publishing") : t("manage.publish")}
+          </button>
+        </div>
+      )}
       {fixtures.map((m) => (
         <div key={m.id} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-800 bg-slate-900/60 px-4 py-3">
           <div className="min-w-0">
@@ -175,7 +187,7 @@ export function ManageView({ tournamentId }: { tournamentId: string }) {
   const reload = useCallback(async () => {
     const [q, fx] = await Promise.all([
       manage.registrationQueue(tournamentId).catch(() => [] as QueueRow[]),
-      api.fixtures(tournamentId).catch(() => [] as PublicMatch[]),
+      manage.allFixtures(tournamentId).catch(() => [] as PublicMatch[]),
     ]);
     setQueue(q);
     setFixtures(fx);
@@ -257,6 +269,7 @@ export function ManageView({ tournamentId }: { tournamentId: string }) {
         fixtures={fixtures}
         scorerNames={scorerNames}
         tournamentId={tournamentId}
+        canGenerate={canManageFixtures(me, tournamentId)}
         busy={busy}
         onGenerate={(format) => void run("generate", () => manage.generateFixtures(tournamentId, format), t("manage.generated"))}
         onPublish={() => void run("publish", () => manage.publishFixtures(tournamentId), t("manage.published"))}

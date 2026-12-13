@@ -469,21 +469,24 @@ export class ScoringService {
         name: names.get(x.playerId) ?? x.playerId,
         role: x.role ?? "player",
       }));
+    const atBreak = m.status === "inningsBreak";
     return {
       version: m.version,
       status: m.status,
       card: resolveCardNames(matchCard(state), names),
       superOverPending: state.superOverPending,
       next: inn
-        ? {
-            innings: state.currentInnings + 1,
-            over: Math.floor(inn.legalBalls / bpo),
-            ball: (inn.legalBalls % bpo) + 1,
-          }
+        ? atBreak
+          ? { innings: state.currentInnings + 2, over: 0, ball: 1 }
+          : {
+              innings: state.currentInnings + 1,
+              over: Math.floor(inn.legalBalls / bpo),
+              ball: (inn.legalBalls % bpo) + 1,
+            }
         : null,
-      dismissedIds: inn?.dismissedIds ?? [],
-      retiredHurtIds: inn?.retiredHurtIds ?? [],
-      lastBowlerId: tail[0]?.bowlerId ?? null,
+      dismissedIds: atBreak ? [] : (inn?.dismissedIds ?? []),
+      retiredHurtIds: atBreak ? [] : (inn?.retiredHurtIds ?? []),
+      lastBowlerId: atBreak ? null : (tail[0]?.bowlerId ?? null),
       xi: { teamA: roster(m.teamAId), teamB: roster(m.teamBId) },
       names: Object.fromEntries(names),
       lastDeliveries: tail.reverse().map((d) => ({

@@ -241,6 +241,18 @@ function StartPanel({ match, act }: { match: PublicMatch; act: (fn: () => Promis
 
 /* ---------- scoring (live) ---------- */
 
+/** At innings break the last card innings is the completed one — the next
+ *  innings is always the other team batting. */
+function activeBattingTeamId(
+  status: string,
+  lastInningsBattingId: string | undefined,
+  teamAId: string | undefined,
+  teamBId: string | undefined,
+): string | undefined {
+  if (status !== "inningsBreak" || !lastInningsBattingId) return lastInningsBattingId;
+  return lastInningsBattingId === teamAId ? teamBId : teamAId;
+}
+
 function ScoringPanel({
   match,
   st,
@@ -254,13 +266,14 @@ function ScoringPanel({
 }) {
   const card = st.card;
   const inn = card?.innings.at(-1);
+  const battingTeamId = activeBattingTeamId(match.status, inn?.battingTeamId, match.teamA.id, match.teamB?.id);
   const battingXI = useMemo(
-    () => (inn?.battingTeamId === match.teamA.id ? st.xi.teamA : st.xi.teamB),
-    [inn?.battingTeamId, match.teamA.id, st.xi],
+    () => (battingTeamId === match.teamA.id ? st.xi.teamA : st.xi.teamB),
+    [battingTeamId, match.teamA.id, st.xi],
   );
   const bowlingXI = useMemo(
-    () => (inn?.battingTeamId === match.teamA.id ? st.xi.teamB : st.xi.teamA),
-    [inn?.battingTeamId, match.teamA.id, st.xi],
+    () => (battingTeamId === match.teamA.id ? st.xi.teamB : st.xi.teamA),
+    [battingTeamId, match.teamA.id, st.xi],
   );
 
   // participant picks — default from engine ground truth each resync
@@ -268,10 +281,16 @@ function ScoringPanel({
   const [nonStriker, setNonStriker] = useState("");
   const [bowler, setBowler] = useState("");
   useEffect(() => {
+    if (match.status === "inningsBreak") {
+      setStriker("");
+      setNonStriker("");
+      setBowler("");
+      return;
+    }
     setStriker(card?.current?.strikerId ?? "");
     setNonStriker(card?.current?.nonStrikerId ?? "");
     setBowler(st.lastBowlerId ?? "");
-  }, [st]);
+  }, [st, match.status]);
 
   const send = useCallback(
     (
@@ -337,7 +356,7 @@ function ScoringPanel({
         onChange={(k, v) => (k === "striker" ? setStriker(v) : k === "nonStriker" ? setNonStriker(v) : setBowler(v))}
       />
       <DeliveryPad
-        disabled={needsBatsman || needsBowler || !st.next}
+        disabled={!striker || !nonStriker || !bowler || !st.next}
         freeHit={card.nextBallFreeHit ?? false}
         strikerId={striker}
         nonStrikerId={nonStriker}

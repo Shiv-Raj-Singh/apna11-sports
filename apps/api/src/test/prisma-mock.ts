@@ -180,6 +180,8 @@ export class PrismaMock {
     ballsBowled: 0, runsConceded: 0, wicketsTaken: 0, maidens: 0,
     catches: 0, runOuts: 0, stumpings: 0,
   });
+  paymentRequest = new Table("paymentRequest", { status: "pending" });
+  visitorLog = new Table("visitorLog");
   tournamentStanding = new Table("tournamentStanding", {
     played: 0, won: 0, lost: 0, tied: 0, noResult: 0, points: 0,
     runsFor: 0, ballsFaced: 0, runsAgainst: 0, ballsBowled: 0, qualified: false,

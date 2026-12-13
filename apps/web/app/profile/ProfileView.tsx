@@ -244,10 +244,10 @@ export function ProfileView() {
         bio: form.bio || undefined,
         dob: form.dob || undefined,
       });
-      setMe({ ...updated, profile: p });
+      setMe({ ...me, name: updated.name, profile: p });
       void api.playerStats(p.id).then(setCareer).catch(() => {});
     } else {
-      setMe(updated);
+      setMe({ ...me, name: updated.name });
     }
     setEditing(false);
     setSaved(true);

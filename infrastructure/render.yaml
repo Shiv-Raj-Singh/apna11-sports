@@ -29,6 +29,11 @@ services:
         value: assisted
       - key: OTP_CHANNEL
         value: assisted
+      # Flip OTP_CHANNEL to firebase once Identity Platform Phone sign-in +
+      # Blaze are enabled and a real SMS delivery test passes. Key lives in
+      # the Render dashboard only (sync:false) — never commit it.
+      - key: FIREBASE_API_KEY
+        sync: false
       - key: OTP_SMS_DAILY_CAP
         value: "25"
       - key: COOKIE_SAMESITE

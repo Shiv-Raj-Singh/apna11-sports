@@ -3,6 +3,7 @@ import * as bcrypt from "bcryptjs";
 import { PrismaService } from "../prisma/prisma.service";
 import { PermissionService } from "../auth/permissions";
 import { Errors } from "../common/domain-error";
+import { normalizePhone } from "../common/phone";
 
 /**
  * ADMIN-001..007: superAdmin-gated user management, payment approvals,
@@ -123,7 +124,7 @@ export class AdminService {
 
   async updateUser(
     id: string,
-    data: { name?: string; email?: string; canCreateTournament?: boolean },
+    data: { name?: string; email?: string; phone?: string; canCreateTournament?: boolean },
   ) {
     const user = await this.prisma.user.findUnique({ where: { id } });
     if (!user) throw Errors.notFound("user");
@@ -133,11 +134,19 @@ export class AdminService {
       });
       if (clash) throw Errors.emailTaken();
     }
+    const phone = data.phone !== undefined ? normalizePhone(data.phone) : undefined;
+    if (phone) {
+      const clash = await this.prisma.user.findFirst({
+        where: { phone, NOT: { id } },
+      });
+      if (clash) throw Errors.phoneTaken();
+    }
     return this.prisma.user.update({
       where: { id },
       data: {
         ...(data.name !== undefined ? { name: data.name } : {}),
         ...(data.email !== undefined ? { email: data.email.toLowerCase().trim() } : {}),
+        ...(phone !== undefined ? { phone } : {}),
         ...(data.canCreateTournament !== undefined
           ? { canCreateTournament: data.canCreateTournament }
           : {}),

@@ -211,6 +211,7 @@ function UsersTab({ setError }: { setError: (e: string) => void }) {
                   {t("admin.resetPassword")}
                 </button>
                 <RoleButtons u={u} reload={load} setError={setError} />
+                <EditUserForm u={u} reload={load} setError={setError} />
               </div>
             )}
           </div>
@@ -256,6 +257,54 @@ function RoleButtons({ u, reload, setError }: { u: AdminUserRow; reload: () => v
         </button>
       )}
     </>
+  );
+}
+
+function EditUserForm({ u, reload, setError }: { u: AdminUserRow; reload: () => void; setError: (e: string) => void }) {
+  const [open, setOpen] = useState(false);
+  const [form, setForm] = useState({ name: u.name, email: u.email ?? "", phone: u.phone, canCreateTournament: u.canCreateTournament });
+  const [saving, setSaving] = useState(false);
+  const save = () => {
+    setSaving(true);
+    const d: { name?: string; email?: string; phone?: string; canCreateTournament?: boolean } = {
+      canCreateTournament: form.canCreateTournament,
+    };
+    if (form.name.trim()) d.name = form.name.trim();
+    if (form.email.trim()) d.email = form.email.trim();
+    if (form.phone.trim()) d.phone = form.phone.trim();
+    admin
+      .updateUser(u.id, d)
+      .then(() => {
+        setOpen(false);
+        reload();
+      })
+      .catch((e) => setError(e instanceof ApiError ? e.message : t("auth.somethingWrong")))
+      .finally(() => setSaving(false));
+  };
+  if (!open)
+    return (
+      <button onClick={() => setOpen(true)} className={`${smallBtn} border border-slate-600 text-slate-300`}>
+        {t("admin.edit")}
+      </button>
+    );
+  return (
+    <div className="grid w-full gap-2 rounded-lg border border-slate-700 p-3 sm:grid-cols-2">
+      <input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder={t("register.name")} className={input} />
+      <input value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} placeholder={t("register.phone")} className={input} />
+      <input value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} placeholder={t("register.email")} className={input} />
+      <label className="flex items-center gap-2 text-sm text-slate-300">
+        <input type="checkbox" checked={form.canCreateTournament} onChange={(e) => setForm({ ...form, canCreateTournament: e.target.checked })} />
+        {t("admin.canCreateTournament")}
+      </label>
+      <div className="flex gap-2 sm:col-span-2">
+        <button disabled={saving} onClick={save} className={`${smallBtn} bg-emerald-700 text-white`}>
+          {saving ? "…" : t("admin.save")}
+        </button>
+        <button onClick={() => setOpen(false)} className={`${smallBtn} border border-slate-600 text-slate-300`}>
+          {t("admin.cancel")}
+        </button>
+      </div>
+    </div>
   );
 }
 

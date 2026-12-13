@@ -19,6 +19,7 @@ import { JwtAuthGuard, requireUserId, type AuthedRequest } from "./jwt-auth.guar
 import { RequirePermission } from "./permissions.guard";
 import { PermissionsGuard } from "./permissions.guard";
 import { Errors } from "../common/domain-error";
+import { normalizePhone } from "../common/phone";
 
 class RequestOtpDto {
   @IsString()
@@ -98,11 +99,6 @@ const PAID_ROLE_FEES: Record<string, number> = {
   organizer: 500, // ₹5 incl. tournament capability (FEE-002/009)
 };
 
-function normalizePhone(phone: string): string {
-  const digits = phone.replace(/\D/g, "");
-  if (digits.length === 10) return `+91${digits}`;
-  return `+${digits}`;
-}
 
 @Controller("auth")
 export class AuthController {

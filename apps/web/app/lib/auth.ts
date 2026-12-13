@@ -262,7 +262,7 @@ export const admin = {
   user: (id: string) => call<Record<string, unknown>>(`/admin/users/${id}`),
   createUser: (d: { name: string; phone: string; email?: string; role: string; tempPassword?: string }) =>
     call<{ id: string }>("/admin/users", { method: "POST", body: JSON.stringify(d) }),
-  updateUser: (id: string, d: { name?: string; email?: string; canCreateTournament?: boolean }) =>
+  updateUser: (id: string, d: { name?: string; email?: string; phone?: string; canCreateTournament?: boolean }) =>
     call(`/admin/users/${id}`, { method: "PATCH", body: JSON.stringify(d) }),
   setStatus: (id: string, status: "active" | "suspended" | "removed") =>
     call(`/admin/users/${id}/status`, { method: "POST", body: JSON.stringify({ status }) }),

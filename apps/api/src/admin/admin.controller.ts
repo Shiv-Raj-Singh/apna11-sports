@@ -17,6 +17,7 @@ class CreateUserDto {
 class UpdateUserDto {
   @IsString() @MaxLength(80) @IsOptional() name?: string;
   @IsEmail() @IsOptional() email?: string;
+  @IsString() @Matches(/^\+?\d{10,15}$/) @IsOptional() phone?: string;
   @IsOptional() canCreateTournament?: boolean;
 }
 

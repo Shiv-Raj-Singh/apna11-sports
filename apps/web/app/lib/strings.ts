@@ -10,9 +10,17 @@ type Dict = Record<string, unknown>;
 
 function node(path: string): unknown {
   let cur: unknown = en as Dict;
-  for (const part of path.split(".")) {
+  const parts = path.split(".");
+  for (let i = 0; i < parts.length; i++) {
     if (!cur || typeof cur !== "object") return undefined;
-    cur = (cur as Dict)[part];
+    const dict = cur as Dict;
+    // Sections hold flat dotted keys ("role.viewer" inside "register") —
+    // the remaining path may itself be the key.
+    const rest = parts.slice(i).join(".");
+    if (rest in dict) return dict[rest];
+    const part = parts[i];
+    if (part === undefined) return undefined;
+    cur = dict[part];
   }
   return cur;
 }
